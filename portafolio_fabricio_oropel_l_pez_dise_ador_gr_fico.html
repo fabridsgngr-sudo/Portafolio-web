@@ -5347,6 +5347,545 @@
       border-color: rgba(187, 239, 31, 0.34);
     }
 
+    /* =========================================================================
+       5C. SECCIÓN 4 — DISEÑO DE CAMISETAS / INDUMENTARIA DEPORTIVA (#camisetas)
+       Escenario negro puro #000000 a ventana completa con rotación intercalada
+       ========================================================================= */
+    .jersey-section {
+      position: relative;
+      z-index: 16;
+      background: #000000;
+      color: #EFF8FF;
+      overflow: hidden;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: clamp(68px, 7.5vh, 102px) 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .jersey-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 46% 52% at 72% 50%, rgba(187, 239, 31, 0.045) 0%, transparent 72%),
+        radial-gradient(ellipse 40% 42% at 14% 20%, rgba(129, 22, 224, 0.06) 0%, transparent 68%);
+      z-index: 0;
+    }
+
+    .jersey-section .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1380px;
+      width: 100%;
+    }
+
+    .jersey-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.80fr) minmax(0, 1.20fr);
+      gap: clamp(28px, 4.2vw, 64px);
+      align-items: center;
+    }
+
+    .jersey-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    .jersey-head-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .jersey-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--lime-bright);
+    }
+
+    .jersey-kicker::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--lime-bright);
+      box-shadow: 0 0 12px rgba(208, 255, 0, 0.72);
+    }
+
+    .jersey-title {
+      color: #FEFFFC;
+      line-height: 1.04;
+    }
+
+    .jersey-sub {
+      color: rgba(239, 248, 255, 0.72);
+      font-size: 15px;
+      line-height: 1.62;
+      max-width: 46ch;
+    }
+
+    .jersey-live-card {
+      position: relative;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: rgba(16, 16, 20, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .jersey-live-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .jersey-view-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(208, 255, 0, 0.13);
+      border: 1px solid rgba(208, 255, 0, 0.34);
+      color: var(--lime-bright);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .jersey-view-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--lime-bright);
+      box-shadow: 0 0 8px rgba(208, 255, 0, 0.85);
+    }
+
+    .jersey-view-dot.is-paused {
+      background: var(--crimson);
+      box-shadow: 0 0 8px rgba(255, 0, 85, 0.85);
+    }
+
+    .jersey-counter {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(239, 248, 255, 0.62);
+      letter-spacing: 0.08em;
+    }
+
+    .jersey-live-title {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+    }
+
+    .jersey-live-meta {
+      font-size: 13px;
+      color: rgba(239, 248, 255, 0.68);
+      line-height: 1.45;
+    }
+
+    .jersey-live-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .jersey-swatches {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .jersey-swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .jersey-spec-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(239, 248, 255, 0.50);
+    }
+
+    .jersey-progress-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+
+    .jersey-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--violet) 0%, var(--lime-bright) 100%);
+      transform-origin: left center;
+    }
+
+    .jersey-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .jersey-ctrl-btn {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: #EFF8FF;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .jersey-ctrl-btn:hover {
+      border-color: var(--lime-bright);
+      color: var(--lime-bright);
+      background: rgba(208, 255, 0, 0.08);
+    }
+
+    .jersey-ctrl-btn.is-icon {
+      width: 36px;
+      padding: 0;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .jersey-dots {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .jersey-dot-btn {
+      width: 18px;
+      height: 5px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.24s ease;
+    }
+
+    .jersey-dot-btn:hover {
+      background: rgba(255, 255, 255, 0.48);
+    }
+
+    .jersey-dot-btn.is-active {
+      width: 34px;
+      background: var(--lime-bright);
+      box-shadow: 0 0 12px rgba(208, 255, 0, 0.55);
+    }
+
+    .jersey-cta-btn {
+      align-self: flex-start;
+      padding: 13px 22px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #D0FF00 0%, #BBEF1F 100%);
+      color: #0D0303;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 14px 30px -14px rgba(208, 255, 0, 0.65);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .jersey-cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -10px rgba(208, 255, 0, 0.85);
+    }
+
+    /* Escenario protagonista de camiseta a ventana completa en negro puro #000000 */
+    .jersey-stage-col {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .jersey-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(500px, 78vh, 760px);
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      overflow: hidden;
+      border-radius: 24px;
+      touch-action: pan-y;
+    }
+
+    .jersey-stage-glow {
+      position: absolute;
+      inset: 8% 10%;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.22;
+      filter: blur(72px);
+      transition: background 0.9s ease, opacity 0.6s ease;
+      z-index: 1;
+    }
+
+    #jersey-slides-host {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .jersey-slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 12px 34px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 18px, 0) scale(0.955);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+      will-change: opacity, transform;
+    }
+
+    .jersey-slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0) scale(1);
+      z-index: 4;
+    }
+
+    .jersey-slide.is-exiting {
+      opacity: 0;
+      transform: translate3d(0, -14px, 0) scale(1.025);
+      z-index: 3;
+    }
+
+    .jersey-slide-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+      animation: jerseyFloat 5.2s ease-in-out infinite;
+    }
+
+    .jersey-slide-img.is-studio-blend {
+      -webkit-mask-image: radial-gradient(ellipse 74% 86% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.72) 74%, transparent 96%);
+      mask-image: radial-gradient(ellipse 74% 86% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.72) 74%, transparent 96%);
+    }
+
+    .jersey-slide-img.is-alpha-cutout {
+      filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.88));
+    }
+
+    @keyframes jerseyFloat {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -7px, 0); }
+    }
+
+    .jersey-stage-pill {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(12, 12, 16, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(239, 248, 255, 0.86);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .jersey-stage-pill strong {
+      color: var(--lime-bright);
+    }
+
+    /* Lightbox de camisetas en negro puro */
+    .jersey-lightbox-panel {
+      background: #000000 !important;
+      border-color: rgba(208, 255, 0, 0.30) !important;
+    }
+
+    .jersey-lightbox-wrap {
+      background: #000000 !important;
+    }
+
+    @media (max-width: 960px) {
+      .jersey-section {
+        min-height: auto;
+        padding: 58px 0 64px;
+      }
+      .jersey-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .jersey-stage-col {
+        order: -1;
+      }
+      .jersey-stage {
+        height: min(56vh, 460px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .jersey-section {
+        padding: 72px 0 64px;
+      }
+      .jersey-section .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .jersey-layout {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+      .jersey-info-col {
+        display: contents;
+      }
+      .jersey-head-block {
+        order: 1;
+        gap: 8px;
+      }
+      .jersey-sub {
+        font-size: 13.5px;
+        line-height: 1.48;
+      }
+      .jersey-stage-col {
+        order: 2;
+        width: 100%;
+        align-self: stretch;
+      }
+      .jersey-stage {
+        height: min(47vh, 370px);
+        border-radius: 16px;
+      }
+      .jersey-stage-glow {
+        opacity: 0.16;
+        filter: blur(42px);
+      }
+      .jersey-slide {
+        padding: 4px 4px 28px;
+      }
+      .jersey-slide-img {
+        animation: none;
+      }
+      .jersey-stage-pill {
+        bottom: 6px;
+        padding: 5px 11px;
+        font-size: 9.5px;
+      }
+      .jersey-live-card {
+        order: 3;
+        padding: 13px 14px;
+        border-radius: 14px;
+        gap: 7px;
+      }
+      .jersey-live-title {
+        font-size: 1.08rem;
+      }
+      .jersey-live-meta {
+        font-size: 11.8px;
+      }
+      .jersey-controls-row {
+        order: 4;
+        gap: 6px;
+      }
+      .jersey-ctrl-btn {
+        height: 32px;
+        padding: 0 11px;
+        font-size: 11.2px;
+      }
+      .jersey-ctrl-btn.is-icon {
+        width: 32px;
+      }
+      .jersey-dots {
+        order: 5;
+        gap: 4px;
+      }
+      .jersey-dot-btn {
+        width: 14px;
+        height: 4px;
+      }
+      .jersey-dot-btn.is-active {
+        width: 24px;
+      }
+      .jersey-cta-btn {
+        order: 6;
+        width: 100%;
+        justify-content: center;
+        padding: 11px 16px;
+        font-size: 12.5px;
+      }
+    }
+
     .lightbox-img-wrap {
       border-radius: 16px;
       overflow: hidden;
@@ -10325,6 +10864,7 @@
       <nav class="nav-desktop" aria-label="Navegación principal">
         <a href="#sobre-mi" class="nav-link" data-section="sobre-mi" data-i18n="nav.about">Sobre mí</a>
         <a href="#trabajos" class="nav-link" data-section="trabajos" data-i18n="nav.work">Trabajos</a>
+        <a href="#camisetas" class="nav-link" data-section="camisetas" data-i18n="nav.jerseys">Camisetas</a>
         <a href="#certificaciones" class="nav-link" data-section="certificaciones" data-i18n="nav.certs">Certificaciones</a>
         <a href="#contacto" class="nav-link" data-section="contacto" data-i18n="nav.contact">Contacto</a>
       </nav>
@@ -10347,6 +10887,7 @@
   <nav id="mobile-drawer" class="mobile-drawer" aria-label="Navegación móvil">
     <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
     <a href="#trabajos" data-i18n="nav.work">Trabajos</a>
+    <a href="#camisetas" data-i18n="nav.jerseys">Camisetas</a>
     <a href="#certificaciones" data-i18n="nav.certs">Certificaciones</a>
     <a href="#contacto" data-i18n="nav.contact">Contacto</a>
   </nav>
@@ -10976,7 +11517,80 @@
     </section>
 
     <!-- =======================================================================
-         SECCIÓN 4 — FORMACIÓN ACADÉMICA (#formacion) — PASILLO 3D BACKROOM
+         SECCIÓN 4 — DISEÑO DE CAMISETAS / INDUMENTARIA DEPORTIVA (#camisetas)
+         Escenario negro puro a ventana completa con rotación intercalada
+         ======================================================================= -->
+    <section id="camisetas" class="jersey-section" aria-label="Diseño de camisetas deportivas">
+      <div class="container">
+        <div class="jersey-layout">
+          <div class="jersey-info-col">
+            <div class="jersey-head-block">
+              <span class="jersey-kicker" data-i18n="jerseys.kicker">04 / INDUMENTARIA DEPORTIVA</span>
+              <h2 class="section-title jersey-title">
+                <span data-i18n="jerseys.headStart">Diseño de</span>
+                <span class="hl-lime" data-i18n="jerseys.headAccent">camisetas.</span>
+              </h2>
+              <p class="jersey-sub" data-i18n="jerseys.subtitle">
+                Indumentaria deportiva a medida para clubes y equipos: escudos, tramas geométricas, tipografía dorsal y archivos listos para sublimación.
+              </p>
+            </div>
+
+            <div class="jersey-live-card" aria-live="polite">
+              <div class="jersey-live-top">
+                <span class="jersey-view-badge">
+                  <span id="jersey-view-dot" class="jersey-view-dot"></span>
+                  <span id="jersey-live-angle">VISTA 3/4</span>
+                </span>
+                <span id="jersey-counter" class="jersey-counter">01 / 14</span>
+              </div>
+              <h3 id="jersey-live-title" class="jersey-live-title">La Manada · Edición Titular</h3>
+              <p id="jersey-live-meta" class="jersey-live-meta">Base negra con guarda geométrica y filetes celestes · Sublimación full print</p>
+              <div class="jersey-live-bottom">
+                <div id="jersey-live-swatches" class="jersey-swatches"></div>
+                <span class="jersey-spec-tag" data-i18n="jerseys.specTag">Sublimación · Full Print</span>
+              </div>
+              <div class="jersey-progress-bar" aria-hidden="true">
+                <div id="jersey-progress-fill" class="jersey-progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="jersey-controls-row">
+              <button id="jersey-prev-btn" type="button" class="jersey-ctrl-btn is-icon" aria-label="Camiseta anterior">←</button>
+              <button id="jersey-pause-btn" type="button" class="jersey-ctrl-btn">
+                <span id="jersey-pause-icon">❚❚</span>
+                <span id="jersey-pause-label" data-i18n="work.pause">Pausar</span>
+              </button>
+              <button id="jersey-next-btn" type="button" class="jersey-ctrl-btn is-icon" aria-label="Siguiente camiseta">→</button>
+              <button id="jersey-zoom-btn" type="button" class="jersey-ctrl-btn">
+                <span data-i18n="jerseys.zoomBtn">Ver detalle ↗</span>
+              </button>
+            </div>
+
+            <div id="jersey-dots" class="jersey-dots" role="tablist" aria-label="Selector de camisetas"></div>
+
+            <button id="jersey-consult-btn" type="button" class="jersey-cta-btn">
+              <span data-i18n="jerseys.ctaBtn">Cotizar camiseta para mi equipo</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <div class="jersey-stage-col">
+            <div id="jersey-stage" class="jersey-stage" role="button" tabindex="0" aria-label="Ampliar diseño de camiseta actual">
+              <div id="jersey-stage-glow" class="jersey-stage-glow" aria-hidden="true"></div>
+              <div id="jersey-slides-host"></div>
+              <div class="jersey-stage-pill">
+                <strong id="jersey-stage-team">LA MANADA</strong>
+                <span>·</span>
+                <span id="jersey-stage-hint" data-i18n="jerseys.stageHint">Clic para ampliar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECCIÓN 5 — FORMACIÓN ACADÉMICA (#formacion) — PASILLO 3D BACKROOM
          ======================================================================= -->
     <section id="formacion" class="edu-section" aria-label="Formación profesional">
       <div class="edu-corridor-sticky">
@@ -10987,7 +11601,7 @@
           <!-- Etapa 0: Título principal de Formación Profesional -->
           <div class="edu-corridor-layer" data-edu-idx="0">
             <div class="edu-corridor-intro">
-              <span class="corridor-kicker" data-i18n="edu.kicker">04 / FORMACIÓN</span>
+              <span class="corridor-kicker" data-i18n="edu.kicker">05 / FORMACIÓN</span>
               <h2 class="section-title edu-corridor-title">
                 <span data-i18n="edu.headStart">Formación</span>
                 <span class="hl-violet" data-i18n="edu.headAccent">profesional.</span>
@@ -11124,7 +11738,7 @@
       <div class="container">
         <div class="certs-header-row">
           <div>
-            <span class="kicker kicker--violet" data-i18n="certs.kicker">05 / CERTIFICACIONES</span>
+            <span class="kicker kicker--violet" data-i18n="certs.kicker">06 / CERTIFICACIONES</span>
             <h2 class="section-title">
               <span data-i18n="certs.headStart">Certificaciones</span>
               <span class="hl-violet" data-i18n="certs.headAccent">verificadas.</span>
@@ -11174,7 +11788,7 @@
           <!-- COLUMNA IZQUIERDA: TÍTULO, MAIL + REDES Y ARMADOR RÁPIDO EN UNA SOLA PANTALLA -->
           <div class="contact-left-col">
             <div class="contact-head-block">
-              <span class="kicker kicker--red" data-i18n="contact.kicker">06 / CONTACTO</span>
+              <span class="kicker kicker--red" data-i18n="contact.kicker">07 / CONTACTO</span>
               <h2 class="section-title">
                 <span data-i18n="contact.headStart">¿Tenés un proyecto en mente?</span>
                 <br />
@@ -11609,6 +12223,31 @@
     </div>
   </div>
 
+  <!-- Lightbox ampliable de Diseño de Camisetas en negro puro -->
+  <div id="jersey-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="jm-title">
+    <div class="modal-panel lightbox-panel jersey-lightbox-panel">
+      <button id="jm-close" type="button" class="modal-close" aria-label="Cerrar">×</button>
+      <div class="lightbox-img-wrap jersey-lightbox-wrap">
+        <img id="jm-img" src="" alt="" />
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div>
+          <span id="jm-badge" class="micro-label" style="color:var(--lime-bright);margin-bottom:4px;">CAMISETA 01 / 14</span>
+          <h3 id="jm-title" style="font-family:var(--font-display);font-size:1.2rem;font-weight:800;color:#FEFFFC;"></h3>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="lightbox-nav-row">
+            <button id="jm-prev" type="button" class="lightbox-nav-btn" aria-label="Camiseta anterior">←</button>
+            <button id="jm-next" type="button" class="lightbox-nav-btn" aria-label="Siguiente camiseta">→</button>
+          </div>
+          <button id="jm-quote-btn" type="button" class="prepress-cta-btn" style="padding:9px 15px;font-size:12px;">
+            <span data-i18n="jerseys.modalCta">Cotizar un diseño así →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="toast-pill" class="toast-pill" role="status" aria-live="polite"></div>
 
   <!-- Cursor interactivo con micro-glitch cromático (solo escritorio con puntero fino) -->
@@ -11700,6 +12339,7 @@
           'nav.about': 'Sobre mí',
           'nav.work': 'Trabajos',
           'nav.prepress': 'Preimpresión',
+          'nav.jerseys': 'Camisetas',
           'nav.certs': 'Certificaciones',
           'nav.contact': 'Contacto',
           'hero.eyebrow': 'Diseñador Gráfico',
@@ -11804,9 +12444,18 @@
           'prepress.ctaSub': 'Contame el soporte, formato y cantidad: armamos el arte final listo para producir.',
           'prepress.ctaBtn': 'Consultar servicio de preimpresión',
           'prepress.modalCta': 'Pedir esta solución →',
+          'jerseys.kicker': '04 / INDUMENTARIA DEPORTIVA',
+          'jerseys.headStart': 'Diseño de',
+          'jerseys.headAccent': 'camisetas.',
+          'jerseys.subtitle': 'Indumentaria deportiva a medida para clubes y equipos: escudos, tramas geométricas, tipografía dorsal y archivos listos para sublimación.',
+          'jerseys.specTag': 'Sublimación · Full Print',
+          'jerseys.zoomBtn': 'Ver detalle ↗',
+          'jerseys.ctaBtn': 'Cotizar camiseta para mi equipo',
+          'jerseys.stageHint': 'Clic para ampliar',
+          'jerseys.modalCta': 'Cotizar un diseño así →',
           'brands.title': 'Trabajamos con marcas, emprendimientos y personas',
           'reviews.kicker': 'Lo que dicen quienes trabajaron conmigo',
-          'edu.kicker': '04 / FORMACIÓN',
+          'edu.kicker': '05 / FORMACIÓN',
           'edu.headStart': 'Formación',
           'edu.headAccent': 'profesional.',
           'edu.subtitle': 'Base universitaria sólida combinada con especialización actualizada en ecosistemas digitales y comunicación visual para marcas.',
@@ -11830,7 +12479,7 @@
           'edu.c2Note': 'Diploma en curso · Próximamente disponible',
           'edu.scrollCue': 'Deslizá para ver las carreras ↓',
           'edu.hint': 'Deslizá para avanzar en 3D ↕',
-          'certs.kicker': '05 / CERTIFICACIONES',
+          'certs.kicker': '06 / CERTIFICACIONES',
           'certs.headStart': 'Certificaciones',
           'certs.headAccent': 'verificadas.',
           'certs.subtitle': 'Formación continua en comunicación visual, criterio tipográfico y publicidad en plataformas digitales.',
@@ -11848,7 +12497,7 @@
           'certs.skill2': 'Tipografía Editorial',
           'certs.skill3': 'Social Media & Ads',
           'certs.skill4': 'Motion, Video & Pre-prensa',
-          'contact.kicker': '06 / CONTACTO',
+          'contact.kicker': '07 / CONTACTO',
           'contact.headStart': '¿Tenés un proyecto en mente?',
           'contact.headAccent': 'Trabajemos juntos.',
           'contact.subtitle': 'Disponible para proyectos de identidad visual, motion graphics, edición de video, sistemas para redes sociales, indumentaria y arte final para impresión.',
@@ -11939,6 +12588,7 @@
           'nav.about': 'About',
           'nav.work': 'Projects',
           'nav.prepress': 'Pre-press',
+          'nav.jerseys': 'Jerseys',
           'nav.certs': 'Certifications',
           'nav.contact': 'Contact',
           'hero.eyebrow': 'Graphic Designer',
@@ -12043,9 +12693,18 @@
           'prepress.ctaSub': 'Tell me the substrate, size, and format—we build press-ready files ready to run.',
           'prepress.ctaBtn': 'Ask about pre-press services',
           'prepress.modalCta': 'Request this solution →',
+          'jerseys.kicker': '04 / SPORTSWEAR & KITS',
+          'jerseys.headStart': 'Custom',
+          'jerseys.headAccent': 'jersey design.',
+          'jerseys.subtitle': 'Bespoke matchday kits for clubs and teams: custom crests, geometric patterns, dorsal typography, and sublimation-ready artwork.',
+          'jerseys.specTag': 'Sublimation · Full Print',
+          'jerseys.zoomBtn': 'Inspect ↗',
+          'jerseys.ctaBtn': 'Quote a kit for my team',
+          'jerseys.stageHint': 'Click to inspect',
+          'jerseys.modalCta': 'Request a similar kit →',
           'brands.title': 'Working with brands, ventures, and people',
           'reviews.kicker': 'What clients say about working together',
-          'edu.kicker': '04 / EDUCATION',
+          'edu.kicker': '05 / EDUCATION',
           'edu.headStart': 'Academic',
           'edu.headAccent': 'background.',
           'edu.subtitle': 'Strong university foundation paired with specialized training in digital ecosystems and visual brand communication.',
@@ -12069,7 +12728,7 @@
           'edu.c2Note': 'Diploma in progress · Credential coming soon',
           'edu.scrollCue': 'Scroll down to view degrees ↓',
           'edu.hint': 'Scroll to travel in 3D ↕',
-          'certs.kicker': '05 / CERTIFICATIONS',
+          'certs.kicker': '06 / CERTIFICATIONS',
           'certs.headStart': 'Verified',
           'certs.headAccent': 'certifications.',
           'certs.subtitle': 'Ongoing training in visual communication, typographic precision, and digital advertising.',
@@ -12087,7 +12746,7 @@
           'certs.skill2': 'Editorial Typography',
           'certs.skill3': 'Social Media & Ads',
           'certs.skill4': 'Motion, Video & Pre-press',
-          'contact.kicker': '06 / CONTACT',
+          'contact.kicker': '07 / CONTACT',
           'contact.headStart': 'Have a project in mind?',
           'contact.headAccent': "Let's work together.",
           'contact.subtitle': 'Available for brand identity, motion graphics, video editing, social media design systems, sportswear visuals, and print artwork.',
@@ -12338,8 +12997,144 @@
           '</svg>'
         },
         {
-          id: 'suplemento-wembley',
+          id: 'cafe-black',
           num: '03',
+          category: 'branding',
+          catLabel: { es: 'Branding', en: 'Branding' },
+          year: '2025',
+          title: 'Café Black · Identidad Visual',
+          bg: 'linear-gradient(135deg, #12100E 0%, #241F1C 56%, #9E2E1A 100%)',
+          palette: ['#1D1D1B', '#FFFFFF', '#9E2E1A', '#5C4332'],
+          tools: ['ai', 'ps', 'id'],
+          cardPreviewIndices: [0, 1, 7, 2],
+          gallery: [
+            {
+              key: 'cb01',
+              label: { es: 'Aplicaciones Reales · Máquina Espresso, Vajilla & Ploteo de Van', en: 'Real-World Applications · Espresso Machine, Cups & Fleet Van' },
+              url: './Proyectos/Caf%C3%A9%20Black/CAFE%20BLACK-comprimido_page-0001.webp'
+            },
+            {
+              key: 'cb02',
+              label: { es: 'Manual de Marca · Positivo/Negativo, Línea Ondulada, Tipografías & Color', en: 'Brand System · Positive/Negative, Wave Motif, Type & Palette' },
+              url: './Proyectos/Caf%C3%A9%20Black/tp%20cafe%20black-comprimido_page-0001.webp'
+            },
+            {
+              key: 'cb03',
+              label: { es: 'Desarrollo de Sistema 02 · Usos & Composición Gráfica', en: 'Brand System 02 · Usage & Graphic Composition' },
+              url: './Proyectos/Caf%C3%A9%20Black/tp%20cafe%20black-comprimido_page-0002.webp'
+            },
+            {
+              key: 'cb04',
+              label: { es: 'Desarrollo de Sistema 03 · Piezas & Soportes', en: 'Brand System 03 · Collateral & Touchpoints' },
+              url: './Proyectos/Caf%C3%A9%20Black/tp%20cafe%20black-comprimido_page-0003.webp'
+            },
+            {
+              key: 'cb05',
+              label: { es: 'Desarrollo de Sistema 04 · Packaging & Papelería', en: 'Brand System 04 · Packaging & Stationery' },
+              url: './Proyectos/Caf%C3%A9%20Black/tp%20cafe%20black-comprimido_page-0004.webp'
+            },
+            {
+              key: 'cb06',
+              label: { es: 'Desarrollo de Sistema 05 · Cierre de Identidad', en: 'Brand System 05 · Identity Rollout' },
+              url: './Proyectos/Caf%C3%A9%20Black/tp%20cafe%20black-comprimido_page-0005.webp'
+            },
+            {
+              key: 'cb07',
+              label: { es: 'Presentación Comercial 01 · Aplicaciones de Marca', en: 'Commercial Showcase 01 · Brand Applications' },
+              url: './Proyectos/Caf%C3%A9%20Black/CAFE%20BLACK-comprimido_page-0006.webp'
+            },
+            {
+              key: 'cb08',
+              label: { es: 'Presentación Comercial 02 · Sistema en Contexto', en: 'Commercial Showcase 02 · In-Context Rollout' },
+              url: './Proyectos/Caf%C3%A9%20Black/CAFE%20BLACK-comprimido_page-0007.webp'
+            }
+          ],
+          summary: {
+            es: 'Identidad visual sobria y sensorial para Café Black ("Frescura que se siente"), con manual de marca y aplicaciones reales.',
+            en: 'Refined, sensory brand identity for Café Black ("Freshness you can feel") with brand guidelines and real-world applications.'
+          },
+          desc: {
+            es: 'Sistema integral de branding para Café Black en Tucumán. Construido sobre una paleta de negro espresso (#1D1D1B), blanco limpio (#FFFFFF) y acento terracota tostado (#9E2E1A), combina tipografía Epilogue + DM Sans con un recurso gráfico ondulado que evoca el aroma ascendente del café recién molido, aplicado a máquinas espresso, vajilla, vehículos, empaques y papelería.',
+            en: 'Complete brand identity system for Café Black in Tucumán. Built on espresso black (#1D1D1B), crisp white (#FFFFFF), and roasted terracotta (#9E2E1A), pairing Epilogue + DM Sans with an organic wave motif evoking rising coffee aroma across espresso machines, ceramics, delivery vans, and packaging.'
+          },
+          quote: {
+            es: 'Café Black: minimalismo con aroma a espresso, ploteo de van y sistema de marca súper consistente. ☕🖤',
+            en: 'Café Black: crisp espresso minimalism, fleet van wrap, and a cohesive brand system! ☕🖤'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(158,46,26,0.16)" stroke="rgba(255,255,255,0.34)"/>' +
+            '<text x="85" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="900">Black</text>' +
+            '<text x="85" y="83" text-anchor="middle" fill="#D99B8A" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" letter-spacing="1.6">CAFÉ · BRANDING</text>' +
+          '</svg>'
+        },
+        {
+          id: 'pack-snacki',
+          num: '04',
+          category: 'packaging',
+          catLabel: { es: 'Packaging', en: 'Packaging' },
+          year: '2025',
+          title: 'Packaging Snacki · De otro planeta',
+          bg: 'linear-gradient(135deg, #1E132E 0%, #50387E 50%, #E86F2C 100%)',
+          palette: ['#E86F2C', '#18A849', '#50387E', '#181818'],
+          tools: ['ai', 'ps'],
+          cardPreviewIndices: [0, 1, 2, 3],
+          gallery: [
+            {
+              key: 'sn00',
+              label: { es: 'Línea Completa 3D · Cheddar, Extra Hot & Clásico', en: 'Full 3D Lineup · Cheddar, Extra Hot & Classic' },
+              url: './Proyectos/Pack%20Sancki/snacki_mockup_3_variantes_v7.webp'
+            },
+            {
+              key: 'sn01',
+              label: { es: 'Lámina 01 · Concepto & Desarrollo de Marca Snacki', en: 'Plate 01 · Snacki Brand Concept & Strategy' },
+              url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0001.webp'
+            },
+            {
+              key: 'sn02',
+              label: { es: 'Lámina 02 · Sistema Gráfico & Codificación de Sabores', en: 'Plate 02 · Graphic System & Flavor Coding' },
+              url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0002.webp'
+            },
+            {
+              key: 'sn03',
+              label: { es: 'Lámina 03 · Variante Sabor Cheddar', en: 'Plate 03 · Cheddar Flavor Packaging' },
+              url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0003.webp'
+            },
+            {
+              key: 'sn04',
+              label: { es: 'Lámina 04 · Variante Sabor Extra Hot', en: 'Plate 04 · Extra Hot Flavor Packaging' },
+              url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0004.webp'
+            },
+            {
+              key: 'sn05',
+              label: { es: 'Lámina 05 · Variante Sabor Clásico', en: 'Plate 05 · Classic Flavor Packaging' },
+              url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0005.webp'
+            },
+            {
+              key: 'sn06',
+              label: { es: 'Lámina 06 · Troquel & Presentación Final de Góndola', en: 'Plate 06 · Die-Line & Final Shelf Presentation' },
+              url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0006.webp'
+            }
+          ],
+          summary: {
+            es: 'Diseño integral de packaging, identidad lúdica y renders 3D en 3 sabores (Cheddar, Extra Hot y Clásico) para Snacki.',
+            en: 'Playful snack packaging system, custom brand mark, and 3D mockups across 3 flavors (Cheddar, Extra Hot & Classic) for Snacki.'
+          },
+          desc: {
+            es: 'Desarrollo de identidad y línea de packaging para "Snacki · De otro planeta", snacks con forma espacial diferenciados en tres sabores de alto impacto en góndola: Cheddar (naranja cremoso), Extra Hot (negro volcánico y fuego) y Clásico (violeta cósmico). Incluye logotipo personalizado, ilustración de producto, arquitectura de caja, troquelado y render 3D grupal.',
+            en: 'Packaging and visual identity for "Snacki · Out of This World," space-themed snacks coded across three punchy shelf variants: Cheddar (creamy orange), Extra Hot (volcanic black & flame), and Classic (cosmic violet). Includes custom wordmark, product illustration, structural layout, and 3D lineup renders.'
+          },
+          quote: {
+            es: 'Snacki "De otro planeta": 3 variantes de sabor con toda la fuerza visual para dominar la góndola. 🛸🔥',
+            en: 'Snacki "Out of This World": 3 vibrant flavor packs engineered to pop right off the shelf! 🛸🔥'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(80,56,126,0.22)" stroke="rgba(232,111,44,0.55)"/>' +
+            '<text x="85" y="65" text-anchor="middle" fill="#18A849" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="900">SNACKI</text>' +
+          '</svg>'
+        },
+        {
+          id: 'suplemento-wembley',
+          num: '05',
           category: 'editorial',
           catLabel: { es: 'Editorial', en: 'Editorial' },
           year: '2025',
@@ -12419,221 +13214,8 @@
           '</svg>'
         },
         {
-          id: 'radio-activa',
-          num: '04',
-          category: 'branding',
-          catLabel: { es: 'Branding', en: 'Branding' },
-          year: '2025',
-          title: 'Radio Activa FM 103.1',
-          bg: 'linear-gradient(135deg, #1E1904 0%, #3E3306 52%, #C9A20A 100%)',
-          palette: ['#F8D019', '#141414', '#FFFFFF', '#F1E60D'],
-          tools: ['ai', 'ps'],
-          cardPreviewIndices: [0, 1, 2, 3],
-          gallery: [
-            {
-              key: 'ra01',
-              label: { es: 'Portada · Rediseño Radio Activa FM 103.1', en: 'Cover · Radio Activa FM 103.1 Redesign' },
-              url: './Proyectos/RadioActiva/Mesa%20de%20trabajo%201.webp'
-            },
-            {
-              key: 'ra02',
-              label: { es: 'Evolución · Antiguo Logo vs. Nuevo Logo', en: 'Evolution · Old Logo vs. New Logo' },
-              url: './Proyectos/RadioActiva/Mesa%20de%20trabajo%202.webp'
-            },
-            {
-              key: 'ra03',
-              label: { es: 'Ajuste cromático, Tipografía (Akzidenz-Grotesk Next) & Nuevo Símbolo', en: 'Color Refinement, Typography (Akzidenz-Grotesk Next) & New Symbol' },
-              url: './Proyectos/RadioActiva/Mesa%20de%20trabajo%203.webp'
-            },
-            {
-              key: 'ra04',
-              label: { es: 'Área de resguardo y construcción del logotipo', en: 'Clear Space & Logo Construction Grid' },
-              url: './Proyectos/RadioActiva/Mesa%20de%20trabajo%204.webp'
-            }
-          ],
-          summary: {
-            es: 'Rediseño completo del logotipo de Radio Activa FM 103.1: volumen, ajuste cromático, tipografía y nuevo símbolo.',
-            en: 'Complete logo redesign for Radio Activa FM 103.1: 3D depth, refined color palette, typography, and updated symbol.'
-          },
-          desc: {
-            es: 'Proyecto de rediseño de identidad para Radio Activa FM 103.1. Se modernizó el logotipo original sumando cohesión formal en bloque inclinado con volumen 3D, ajuste cromático en amarillo vibrante y negro sólido, renovación tipográfica con Akzidenz-Grotesk Next, redibujo limpio del símbolo radiactivo e integración prolija del dial FM 103.1 con normativa de área de resguardo.',
-            en: 'Brand logo redesign for Radio Activa FM 103.1. Modernizes the legacy wordmark into a cohesive tilted block with crisp 3D extrusion, calibrated yellow-and-black palette, Akzidenz-Grotesk Next typography, a sharper radiation icon, clean FM 103.1 dial integration, and clear-space construction guidelines.'
-          },
-          quote: {
-            es: 'Mirá el antes y después de Radio Activa FM 103.1: mucho más carácter, volumen y lectura al instante. 🎙️',
-            en: 'Check out the before-and-after for Radio Activa FM 103.1—bolder volume, sharper icon, instant impact! 🎙️'
-          },
-          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
-            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(248,208,25,0.12)" stroke="rgba(248,208,25,0.45)"/>' +
-            '<text x="85" y="56" text-anchor="middle" fill="#F8D019" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="900">RADIO</text>' +
-            '<text x="85" y="78" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="900">ACTIVA</text>' +
-          '</svg>'
-        },
-        {
-          id: 'aniversario-shaggy',
-          num: '05',
-          category: 'flyers',
-          isFlyerGroup: true,
-          catLabel: { es: 'Flyers & Afiches', en: 'Flyers & Posters' },
-          year: '2025',
-          title: 'Flyer Evento Aniversario Shaggy Barbería',
-          bg: 'linear-gradient(135deg, #041A08 0%, #073811 52%, #060A06 100%)',
-          palette: ['#00FF2A', '#0A6E1E', '#FFFFFF', '#060D07'],
-          tools: ['ps', 'ai'],
-          gallery: [
-            {
-              key: 'aniversario1',
-              label: { es: 'Aniversario Shaggy Barbería · Principal', en: 'Aniversario Shaggy Barbería · Main' },
-              url: './Proyectos/Aniversario%20shaggy/Aniversario-Shaggy.webp'
-            },
-            {
-              key: 'aniversario2',
-              label: { es: 'Aniversario Shaggy Barbería · Lluvia de latas & Sorteo', en: 'Aniversario Shaggy Barbería · Giveaway & Promo' },
-              url: './Proyectos/Aniversario%20shaggy/Aniversario-Shaggy2.webp'
-            },
-            {
-              key: 'aniversario3',
-              label: { es: 'Aniversario Shaggy Barbería · No te quedes afuera', en: 'Aniversario Shaggy Barbería · Don’t Miss Out' },
-              url: './Proyectos/Aniversario%20shaggy/Aniversario-Shaggy3.webp'
-            },
-            {
-              key: 'djAgustin',
-              label: { es: 'Aniversario Shaggy Barbería · DJ Agustín', en: 'Aniversario Shaggy Barbería · DJ Agustín' },
-              url: './Proyectos/Aniversario%20shaggy/SHAGGY-DJ-AGUST%C3%8DN.webp'
-            }
-          ],
-          summary: {
-            es: 'Serie de 4 flyers diseñados para la campaña del evento Aniversario Shaggy Barbería en Blow Eventos, incluyendo anuncio de DJ Agustín.',
-            en: 'Series of 4 event flyers crafted for the Aniversario Shaggy Barbería campaign at Blow Eventos, including the DJ Agustín spotlight.'
-          },
-          desc: {
-            es: 'Sistema gráfico compuesto por 4 flyers pensados para promocionar la noche aniversario de Shaggy Barbería en Blow Eventos: pieza principal de lanzamiento, promo de lluvia de latas y sorteo, llamado final de entradas y flyer destacado de line-up para DJ Agustín, manteniendo coherencia en verde neón, impacto nocturno y lectura inmediata en pantalla.',
-            en: 'Graphic campaign of 4 event flyers crafted for Shaggy Barbería’s anniversary night at Blow Eventos: lead launch poster, giveaway promo, final ticket call-to-action, and a dedicated line-up spotlight for DJ Agustín—unifying neon-green energy, nightlife atmosphere, and instant mobile readability.'
-          },
-          quote: {
-            es: '¡4 flyers en una sola campaña! Abrí Aniversario Shaggy Barbería y mirá toda la serie completa. 🎉',
-            en: '4 flyers in one campaign! Open Aniversario Shaggy Barbería to browse the full series. 🎉'
-          },
-          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
-            '<rect x="52" y="10" width="66" height="96" rx="11" fill="rgba(13,3,3,0.78)" stroke="#00FF2A" stroke-width="1.8"/>' +
-            '<text x="85" y="63" text-anchor="middle" fill="#00FF2A" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">SHAGGY</text>' +
-          '</svg>'
-        },
-        {
-          id: 'valu',
-          num: '06',
-          category: 'social',
-          catLabel: { es: 'Social & Digital', en: 'Social & Digital' },
-          year: '2026',
-          title: 'Valu Nails',
-          bg: 'linear-gradient(135deg, #1F1A22 0%, #421952 56%, #9E7F9B 100%)',
-          palette: ['#421952', '#E3CCA6', '#9E7F9B', '#1F1A22'],
-          tools: ['ai', 'ps'],
-          cardPreviewIndices: [0, 40, 41, 17],
-          gallery: (function () {
-            var namedSlides = {
-              1: { es: 'Portada · Identidad Valu Nails', en: 'Cover · Valu Nails Identity' },
-              8: { es: 'Fundamentos Estratégicos · Buyer Persona', en: 'Strategic Foundations · Buyer Persona' },
-              13: { es: 'Identidad de la Marca · Moodboard', en: 'Brand Identity · Moodboard' },
-              14: { es: 'Logotipo · Construcción de la Marca', en: 'Logo · Brand Construction' },
-              15: { es: 'Logotipo · El Isotipo (V)', en: 'Logo · The Monogram (V)' },
-              16: { es: 'Logotipo, Isotipo & Reducción Mínima', en: 'Wordmark, Monogram & Minimum Size' },
-              18: { es: 'Logotipo · Ejemplos de Contrastes', en: 'Logo · Contrast Applications' },
-              19: { es: 'Paleta de Colores · Principales', en: 'Color Palette · Primary Colors' },
-              20: { es: 'Paleta de Colores · Secundarios', en: 'Color Palette · Secondary Colors' },
-              21: { es: 'Aplicaciones de Paleta & Gift Voucher', en: 'Palette Applications & Gift Voucher' },
-              24: { es: 'Jerarquía Tipográfica · Aplicación', en: 'Typographic Hierarchy · Showcase' },
-              25: { es: 'Identidad de la Marca · Estilo Visual', en: 'Brand Identity · Visual Direction' },
-              41: { es: 'Dossier Gráfico · Plantillas para el Feed', en: 'Graphic Dossier · Feed Templates' },
-              42: { es: 'Dossier Gráfico · Plantillas para Story', en: 'Graphic Dossier · Story Templates' },
-              43: { es: 'Dossier Gráfico · Portadas Stories Destacadas', en: 'Graphic Dossier · Highlight Covers' },
-              44: { es: 'Dossier Gráfico · Feed de Instagram', en: 'Graphic Dossier · Instagram Feed' },
-              45: { es: 'Cierre · Proyecto Integrador Valu Nails', en: 'Closing · Valu Nails Showcase' }
-            };
-            var items = [];
-            for (var n = 1; n <= 45; n++) {
-              var nn = n < 10 ? '0' + n : String(n);
-              items.push({
-                key: 'vn' + nn,
-                label: namedSlides[n] || {
-                  es: 'Lámina ' + nn + ' · Valu Nails',
-                  en: 'Slide ' + nn + ' · Valu Nails'
-                },
-                url: './Proyectos/Valu%20Nails/Tp%20Valu%20(4)-' + nn + '.webp'
-              });
-            }
-            return items;
-          })(),
-          summary: {
-            es: 'Identidad visual integral y sistema gráfico de redes sociales para el estudio de estética de uñas Valu Nails.',
-            en: 'Full brand identity and social media visual system for Valu Nails beauty studio.'
-          },
-          desc: {
-            es: 'Proyecto integrador completo (45 láminas) desarrollado para Valu Nails, estudio de estética de uñas en Tucumán. Abarca investigación estratégica, buyer personas, moodboard, construcción del logotipo e isotipo a medida sobre Chronicle Display, paleta oficial en morado profundo (#421952) y beige cálido (#E3CCA6), jerarquía tipográfica, estilo visual y dossier gráfico completo con plantillas para feed, stories, portadas destacadas y grilla de Instagram.',
-            en: 'Comprehensive 45-slide brand and social media project crafted for Valu Nails, a nail aesthetics studio in Tucumán. Covers strategic foundations, buyer personas, moodboard, custom wordmark and monogram built on Chronicle Display, official deep plum (#421952) and warm beige (#E3CCA6) palette, typographic hierarchy, visual direction, and a full graphic dossier with feed templates, stories, highlight covers, and Instagram grid.'
-          },
-          quote: {
-            es: 'Valu Nails: 45 láminas completas desde el logotipo hasta el feed de Instagram. ¡Abrilo para verlo en grande! 💅✨',
-            en: 'Valu Nails: 45 complete slides from custom wordmark to Instagram feed—open to explore! 💅✨'
-          },
-          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
-            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(227,204,166,0.12)" stroke="rgba(227,204,166,0.36)"/>' +
-            '<text x="85" y="64" text-anchor="middle" fill="#E3CCA6" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="900" letter-spacing="1.4">VALU</text>' +
-          '</svg>'
-        },
-        {
-          id: 'revista-alan',
-          num: '07',
-          category: 'editorial',
-          catLabel: { es: 'Editorial', en: 'Editorial' },
-          year: '2024',
-          title: 'Revista Alan · Tecnología y Sociedad',
-          bg: 'linear-gradient(135deg, #0D0B1F 0%, #3B0B52 52%, #00B8D9 100%)',
-          palette: ['#FF1FA8', '#00E5FF', '#00F5A0', '#D4A843'],
-          tools: ['id', 'ps', 'ai', 'ia'],
-          cardPreviewIndices: [0, 1, 2, 3],
-          gallery: [
-            {
-              key: 'al01',
-              label: { es: 'Edición 01 · Mayo 2024 — TikTok & Influencers creados con IA', en: 'Issue 01 · May 2024 — TikTok & AI-Generated Influencers' },
-              url: './Proyectos/Tapas%20de%20revista%20Alan/tapa%201.webp'
-            },
-            {
-              key: 'al02',
-              label: { es: 'Edición 02 · Junio 2024 — Sam Altman & el pulso de la IA', en: 'Issue 02 · June 2024 — Sam Altman & the Pulse of AI' },
-              url: './Proyectos/Tapas%20de%20revista%20Alan/tapa%202.5.webp'
-            },
-            {
-              key: 'al03',
-              label: { es: 'Edición 03 · Julio 2024 — Animación Digital, Cine y Modelado 3D', en: 'Issue 03 · July 2024 — Digital Animation, Film & 3D Modeling' },
-              url: './Proyectos/Tapas%20de%20revista%20Alan/tapa%203.webp'
-            },
-            {
-              key: 'al04',
-              label: { es: 'Edición 04 · Julio 2024 — Finanzas Digitales & Bitcoin en Latam', en: 'Issue 04 · July 2024 — Digital Finance & Bitcoin in LatAm' },
-              url: './Proyectos/Tapas%20de%20revista%20Alan/tapa%203.5%20copia.webp'
-            }
-          ],
-          summary: {
-            es: 'Serie de 4 tapas de revista con cabezal propio, dirección fotográfica y jerarquía tipográfica para Alan.',
-            en: 'Series of 4 magazine covers featuring a custom masthead, art direction, and sharp typographic hierarchy for Alan.'
-          },
-          desc: {
-            es: 'Diseño editorial de 4 portadas para la revista "Alan · Tecnología Emergente y Sociedad". Incluye creación del cabezal tipográfico de alto contraste, sistema modular de bajadas y llamados laterales, integración de fotografía e ilustración 3D con acentos cromáticos específicos por número (avatares IA, Sam Altman, animación digital y finanzas cripto).',
-            en: 'Editorial cover design for 4 issues of "Alan · Emerging Tech & Society" magazine. Features a custom high-contrast masthead, modular cover-line grid, and tailored photography and 3D visuals across themes including AI influencers, Sam Altman, 3D animation, and digital finance.'
-          },
-          quote: {
-            es: '4 tapas distintas para Revista Alan: cabezal propio, color y ritmo editorial de primera. 📖✨',
-            en: '4 magazine covers for Alan—custom masthead, punchy color, and sharp editorial hierarchy! 📖✨'
-          },
-          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
-            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(0,229,255,0.10)" stroke="rgba(255,31,168,0.42)"/>' +
-            '<text x="85" y="66" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="26" font-weight="900">Alan</text>' +
-          '</svg>'
-        },
-        {
           id: 'cerveza-goat',
-          num: '08',
+          num: '06',
           category: 'packaging',
           catLabel: { es: 'Packaging', en: 'Packaging' },
           year: '2024',
@@ -12667,19 +13249,74 @@
               key: 'gt05',
               label: { es: 'Variedad 03 · Cerveza Artesanal IPA 354ml', en: 'Variety 03 · Craft IPA 354ml' },
               url: './Proyectos/Cerveza%20GOAT/Mesa%20de%20trabajo%203%20copia%202.webp'
+            },
+            {
+              key: 'gt06',
+              label: { es: 'Brief de Packaging · Concepto, Gráfica Continua & Materiales', en: 'Packaging Brief · Concept, Continuous Graphic & Materials' },
+              url: './Proyectos/Cerveza%20GOAT/brief%20pack_page-0001.webp'
+            },
+            {
+              key: 'gt07',
+              label: { es: 'Brief Técnico · Especificaciones de Producción', en: 'Technical Brief · Production Specs' },
+              url: './Proyectos/Cerveza%20GOAT/brief%20pack_page-0002.webp'
+            },
+            {
+              key: 'gt08',
+              label: { es: 'Arte Final Etiqueta A4 · Variedad 01', en: 'Print-Ready A4 Label · Style 01' },
+              url: './Proyectos/Cerveza%20GOAT/ETIQUETAa4_page-0001.webp'
+            },
+            {
+              key: 'gt09',
+              label: { es: 'Arte Final Etiqueta A4 · Variedad 02', en: 'Print-Ready A4 Label · Style 02' },
+              url: './Proyectos/Cerveza%20GOAT/ETIQUETAa4_page-0002.webp'
+            },
+            {
+              key: 'gt10',
+              label: { es: 'Arte Final Etiqueta A4 · Variedad 03', en: 'Print-Ready A4 Label · Style 03' },
+              url: './Proyectos/Cerveza%20GOAT/ETIQUETAa4_page-0003.webp'
+            },
+            {
+              key: 'gt11',
+              label: { es: 'Troquelado Estuche Pack · Variante 01 (IPA)', en: 'Pack Carton Die-Line · Style 01 (IPA)' },
+              url: './Proyectos/Cerveza%20GOAT/PACKAGING_page-0001.webp'
+            },
+            {
+              key: 'gt12',
+              label: { es: 'Troquelado Estuche Pack · Variante 02', en: 'Pack Carton Die-Line · Style 02' },
+              url: './Proyectos/Cerveza%20GOAT/PACKAGING_page-0002.webp'
+            },
+            {
+              key: 'gt13',
+              label: { es: 'Troquelado Estuche Pack · Variante 03', en: 'Pack Carton Die-Line · Style 03' },
+              url: './Proyectos/Cerveza%20GOAT/PACKAGING_page-0003.webp'
+            },
+            {
+              key: 'gt14',
+              label: { es: 'Troquelado Individual con Ilustración · Variante 01 (IPA)', en: 'Single Carton Die-Line with Glass Illustration · Style 01 (IPA)' },
+              url: './Proyectos/Cerveza%20GOAT/PACKAGING%20INDIVIDEUAL_page-0001.webp'
+            },
+            {
+              key: 'gt15',
+              label: { es: 'Troquelado Individual con Ilustración · Variante 02', en: 'Single Carton Die-Line · Style 02' },
+              url: './Proyectos/Cerveza%20GOAT/PACKAGING%20INDIVIDEUAL_page-0002.webp'
+            },
+            {
+              key: 'gt16',
+              label: { es: 'Troquelado Individual con Ilustración · Variante 03', en: 'Single Carton Die-Line · Style 03' },
+              url: './Proyectos/Cerveza%20GOAT/PACKAGING%20INDIVIDEUAL_page-0003.webp'
             }
           ],
           summary: {
-            es: 'Identidad visual, isotipo geométrico y línea de latas negras mate en 3 variedades (Brown Ale, Amber Ale e IPA) para Cerveza Artesanal GOAT.',
-            en: 'Brand identity, geometric ram emblem, and matte-black can line across 3 craft styles (Brown Ale, Amber Ale & IPA) for GOAT Craft Beer.'
+            es: 'Identidad, latas negras mate 354ml (Brown Ale, Amber Ale e IPA), etiquetas A4 y troquelados completos de pack para GOAT.',
+            en: 'Brand identity, 354ml matte-black cans (Brown Ale, Amber Ale & IPA), A4 labels, and complete carton die-lines for GOAT.'
           },
           desc: {
-            es: 'Proyecto de branding y packaging para Cerveza Artesanal GOAT en latas de 354 ml, desarrollado en 3 estilos cerveceros diferenciados cromáticamente: Brown Ale (bordó profundo), Amber Ale (ámbar cobrizo) e IPA (dorado intenso). Combina un logotipo geométrico de carácter fuerte, isotipo minimalista de cabra, concepto naviero y estética oscura con gotas de condensación fotorrealistas.',
-            en: 'Branding and 354ml can packaging system for GOAT Craft Beer across 3 color-coded craft styles: Brown Ale (deep crimson), Amber Ale (burnt amber), and IPA (rich gold). Pairs a sharp geometric wordmark and minimalist goat emblem with maritime art direction, matte-black finishes, and realistic condensation.'
+            es: 'Sistema integral de branding y packaging para Cerveza Artesanal GOAT en latas de 354 ml (16 piezas): 3 estilos diferenciados cromáticamente —Brown Ale (bordó), Amber Ale (ámbar cobrizo) e IPA (dorado intenso)— con gráfica continua al alinear los envases, brief de materiales (papel ilustración 300 g y autoadhesivo), etiquetas A4 listas para imprenta y troquelados individuales y de pack.',
+            en: 'Full 16-piece branding and 354ml packaging suite for GOAT Craft Beer across 3 color-coded styles—Brown Ale, Amber Ale, and IPA—with a continuous panoramic shelf graphic, material brief, print-ready A4 labels, and both multi-pack and single-can carton die-lines.'
           },
           quote: {
-            es: 'Cerveza GOAT: packaging negro mate con carácter y presencia en góndola. 🍺🔥',
-            en: 'GOAT Craft Beer: matte-black can packaging built to dominate the shelf! 🍺🔥'
+            es: 'Cerveza GOAT: ahora con 16 piezas completas desde los renders hasta las etiquetas A4 y troquelados de caja. 🍺🔥',
+            en: 'GOAT Craft Beer: now 16 full pieces from matte-black renders to A4 print labels and carton die-lines! 🍺🔥'
           },
           svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
             '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(140,29,24,0.14)" stroke="rgba(212,212,212,0.34)"/>' +
@@ -12687,8 +13324,73 @@
           '</svg>'
         },
         {
+          id: 'ecoride',
+          num: '07',
+          category: 'branding',
+          catLabel: { es: 'Branding', en: 'Branding' },
+          year: '2025',
+          title: 'EcoRide · Identidad & Movilidad',
+          bg: 'linear-gradient(135deg, #101226 0%, #181934 52%, #66B873 100%)',
+          palette: ['#66B873', '#181934', '#344697', '#FFFFFF'],
+          tools: ['ai', 'ps', 'id'],
+          cardPreviewIndices: [0, 5, 1, 3],
+          gallery: [
+            {
+              key: 'er01',
+              label: { es: 'Manual de Identidad · Isotipo, Reducción, Cromática & Tipografía Bilo', en: 'Identity Manual · Mark, Reduction, Palette & Bilo Type' },
+              url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0001.webp'
+            },
+            {
+              key: 'er02',
+              label: { es: 'Lámina 02 · Sistema Gráfico & Tramas de Movilidad', en: 'Plate 02 · Graphic System & Mobility Patterns' },
+              url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0002.webp'
+            },
+            {
+              key: 'er03',
+              label: { es: 'Lámina 03 · Aplicaciones Corporativas & Papelería', en: 'Plate 03 · Corporate Applications & Stationery' },
+              url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0003.webp'
+            },
+            {
+              key: 'er04',
+              label: { es: 'Lámina 04 · Señalética & Equipamiento Urbano', en: 'Plate 04 · Signage & Urban Equipment' },
+              url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0004.webp'
+            },
+            {
+              key: 'er05',
+              label: { es: 'Lámina 05 · Experiencia Digital & App EcoRide', en: 'Plate 05 · Digital Experience & EcoRide App' },
+              url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0005.webp'
+            },
+            {
+              key: 'er06',
+              label: { es: 'Piezas Publicitarias · Vía Pública, MUPI & Campaña "Movete Seguro"', en: 'Advertising Suite · Outdoor Billboards, MUPI & Campaign' },
+              url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0006.webp'
+            },
+            {
+              key: 'er07',
+              label: { es: 'Lámina 07 · Despliegue Final de Marca', en: 'Plate 07 · Final Brand Rollout' },
+              url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0007.webp'
+            }
+          ],
+          summary: {
+            es: 'Identidad visual completa, sistema modular, tipografía Bilo y campaña de vía pública para la marca de movilidad eléctrica EcoRide.',
+            en: 'Comprehensive visual identity, modular pattern system, Bilo typography, and outdoor campaign for electric mobility brand EcoRide.'
+          },
+          desc: {
+            es: 'Desarrollo integral de identidad visual para EcoRide, plataforma de movilidad urbana ecológica en monopatines eléctricos (7 láminas). Incluye construcción y área de resguardo del isotipo "e", versiones cromáticas en verde eco (#66B873), azul noche (#181934) y azul eléctrico (#344697), trama dinámica de sistema, familia tipográfica Bilo y piezas publicitarias en vallas y MUPIs urbanos.',
+            en: 'Full 7-plate visual identity for EcoRide, a sustainable urban e-scooter mobility brand. Covers geometric "e" symbol construction, reduction and clear-space specs, eco green (#66B873) and midnight navy (#181934) palette, dynamic ribbon patterns, Bilo type system, and outdoor billboard & street MUPI campaigns.'
+          },
+          quote: {
+            es: 'EcoRide: identidad urbana limpia, sostenible y desplegada desde el manual hasta la vía pública. 🛴🌿',
+            en: 'EcoRide: fresh sustainable urban mobility identity built from brand manual to street MUPIs! 🛴🌿'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(102,184,115,0.14)" stroke="rgba(102,184,115,0.48)"/>' +
+            '<text x="85" y="65" text-anchor="middle" fill="#66B873" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="900">ecoride</text>' +
+          '</svg>'
+        },
+        {
           id: 'camiseta-la-manada',
-          num: '09',
+          num: '08',
           category: 'social',
           catLabel: { es: 'Social & Digital', en: 'Social & Digital' },
           year: '2025',
@@ -12742,168 +13444,103 @@
           '</svg>'
         },
         {
-          id: 'flamenco-arg',
-          num: '10',
-          category: 'flyers',
-          catLabel: { es: 'Flyers & Afiches', en: 'Flyers & Posters' },
-          year: '2024',
-          title: 'FlamencoARG · Teatro Mercedes Sosa',
-          bg: 'linear-gradient(135deg, #1B0407 0%, #5C0E18 54%, #9E2430 100%)',
-          palette: ['#7A1520', '#16090B', '#F2A39B', '#F7F3F0'],
-          tools: ['ps', 'ai'],
-          cardPreviewIndices: [0, 3, 1, 4],
-          gallery: [
-            {
-              key: 'fl01',
-              label: { es: 'Afiche Oficial · FlamencoARG — Teatro Mercedes Sosa (18 Dic)', en: 'Official Poster · FlamencoARG — Teatro Mercedes Sosa' },
-              url: './Proyectos/FlamencoARG/Mesa%20de%20trabajo%201.webp'
-            },
-            {
-              key: 'fl02',
-              label: { es: 'Díptico Programa · Interior Abierto & Grilla de Academias', en: 'Program Diptych · Open Interior & Academy Lineup' },
-              url: './Proyectos/FlamencoARG/slides/02-diptico-interior.jpg'
-            },
-            {
-              key: 'fl03',
-              label: { es: 'Díptico Programa · Portada Exterior FlamencoARG', en: 'Program Diptych · Exterior Cover FlamencoARG' },
-              url: './Proyectos/FlamencoARG/slides/03-diptico-portada.jpg'
-            },
-            {
-              key: 'fl04',
-              label: { es: 'Aplicación en Vía Pública · Mockup MUPI Urbano', en: 'Outdoor Placement · Urban Street MUPI Mockup' },
-              url: './Proyectos/FlamencoARG/slides/04-mupi-urbano.jpg'
-            },
-            {
-              key: 'fl05',
-              label: { es: 'Mockup 3D · Díptico Impreso Abierto', en: '3D Print Mockup · Open Folded Diptych' },
-              url: './Proyectos/FlamencoARG/slides/05-mockup-diptico-abierto.jpg'
-            },
-            {
-              key: 'fl06',
-              label: { es: 'Mockup 3D · Díptico Impreso Exterior', en: '3D Print Mockup · Exterior Folded Diptych' },
-              url: './Proyectos/FlamencoARG/slides/06-mockup-diptico-exterior.jpg'
-            }
-          ],
-          summary: {
-            es: 'Afiche ilustrado, programa díptico y aplicación en vía pública para el espectáculo cultural FlamencoARG.',
-            en: 'Painterly illustrated poster, event program diptych, and street MUPI for FlamencoARG cultural showcase.'
-          },
-          desc: {
-            es: 'Dirección artística e ilustración pictórica para "FlamencoARG · Una celebración de la pasión y el arte flamenco" en el Teatro Mercedes Sosa (Tucumán). Combina pinceladas expresivas en carmesí profundo y negro, tipografía limpia de alto contraste, díptico informativo de academias y presentación en MUPI de vía pública.',
-            en: 'Art direction and expressive painterly illustration for "FlamencoARG" at Teatro Mercedes Sosa (Tucumán). Combines rich crimson brushwork, crisp high-contrast typography, an event program diptych, and outdoor street MUPI presentation.'
-          },
-          quote: {
-            es: 'FlamencoARG: ilustración pictórica, afiche cultural y folletería lista para teatro y calle. 💃🎭',
-            en: 'FlamencoARG: expressive painterly poster, program diptych, and outdoor MUPI! 💃🎭'
-          },
-          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
-            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(158,36,48,0.16)" stroke="rgba(242,163,155,0.42)"/>' +
-            '<text x="85" y="64" text-anchor="middle" fill="#F7F3F0" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800">FLAMENCOARG</text>' +
-          '</svg>'
-        },
-        {
-          id: 'clips-pack',
-          num: '11',
-          category: 'packaging',
-          catLabel: { es: 'Packaging', en: 'Packaging' },
-          year: '2024',
-          title: 'Packaging DBT Clips!',
-          bg: 'linear-gradient(135deg, #121B42 0%, #24346B 56%, #F3921F 100%)',
-          palette: ['#24346B', '#F3921F', '#008C5E', '#1CA4D8'],
-          tools: ['ai', 'ps'],
-          cardPreviewIndices: [0, 1],
-          gallery: [
-            {
-              key: 'cp01',
-              label: { es: 'Arte Plano & Mockup Doypack · DBT Clips! N°650', en: 'Flat Artwork & Doypack Mockup · DBT Clips! N°650' },
-              url: './Proyectos/Clips%20Pack/Oropel_Fabricio.webp'
-            },
-            {
-              key: 'cp02',
-              label: { es: 'Presentación 3D · Envase DBT Clips! (100 Unidades)', en: '3D Presentation · DBT Clips! Pouch (100 Units)' },
-              url: './Proyectos/Clips%20Pack/Oropel_Fabricio_01.webp'
-            }
-          ],
-          summary: {
-            es: 'Diseño de packaging doypack, sistema tipográfico y mockup 3D de producto para DBT Clips! N°650.',
-            en: 'Doypack pouch packaging design, bold retail hierarchy, and 3D product mockup for DBT Clips! N°650.'
-          },
-          desc: {
-            es: 'Diseño de envase flexible tipo doypack para ganchos sujetadores DBT Clips! N°650 (100 unidades). Resuelve jerarquía comercial de lectura rápida en góndola con contraste azul profundo y naranja vibrante, patrón geométrico sutil, franja técnica de beneficios y exhibición directa del producto en su ventana inferior.',
-            en: 'Flexible doypack pouch design for DBT Clips! N°650 paperclips (100 count). Built for instant shelf standout using deep navy and vibrant orange contrast, subtle geometric background pattern, clear benefit callouts, and an inviting bottom window display.'
-          },
-          quote: {
-            es: 'DBT Clips!: packaging comercial pensado para sobresalir desde el primer vistazo en librería. 📦✨',
-            en: 'DBT Clips!: sharp retail doypack packaging designed to pop on the shelf! 📦✨'
-          },
-          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
-            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(36,52,107,0.28)" stroke="rgba(243,146,31,0.52)"/>' +
-            '<text x="85" y="66" text-anchor="middle" fill="#F3921F" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="900">CLIPS!</text>' +
-          '</svg>'
-        },
-        {
-          id: 'gorillaz-editorial',
-          num: '12',
-          category: 'editorial',
-          catLabel: { es: 'Editorial', en: 'Editorial' },
-          year: '2024',
-          title: 'Dossier Editorial Gorillaz',
-          bg: 'linear-gradient(135deg, #210619 0%, #6D0B4B 52%, #E6007E 100%)',
-          palette: ['#E6007E', '#111111', '#3FA9F5', '#FFFFFF'],
-          tools: ['id', 'ps', 'ai'],
+          id: 'elepants',
+          num: '09',
+          category: 'branding',
+          catLabel: { es: 'Branding', en: 'Branding' },
+          year: '2025',
+          title: 'Elepants · Rediseño de Marca',
+          bg: 'linear-gradient(135deg, #1E141B 0%, #5C153B 54%, #DF3C8D 100%)',
+          palette: ['#DF3C8D', '#1A1A1A', '#F2F2F2', '#8A2457'],
+          tools: ['ai', 'ps', 'id'],
           cardPreviewIndices: [0, 1, 2, 3],
           gallery: [
             {
-              key: 'gz01',
-              label: { es: 'Presentación Editorial 01 · Doble Página Limpia (Mockup Completo)', en: 'Editorial Showcase 01 · Clean Double Spread (Full Mockup)' },
-              url: './Proyectos/Gorillaz/Mesa%20de%20trabajo%201.webp'
+              key: 'ep01',
+              label: { es: 'Portada & Brief · Rediseño de Marca Textil Elepants', en: 'Cover & Brief · Elepants Apparel Rebrand' },
+              url: './Proyectos/Elepants/el1.webp'
             },
             {
-              key: 'gz02',
-              label: { es: 'Presentación Editorial 02 · Variante Magenta Limpia (Mockup Completo)', en: 'Editorial Showcase 02 · Clean Magenta Spread (Full Mockup)' },
-              url: './Proyectos/Gorillaz/Mesa%20de%20trabajo%202.webp'
+              key: 'ep02',
+              label: { es: 'Nuevo Isotipo & Logotipo · Elefante Geométrico Fucsia', en: 'New Monogram & Wordmark · Geometric Magenta Elephant' },
+              url: './Proyectos/Elepants/elepants-comprimido_page-0001.webp'
             },
             {
-              key: 'gz03',
-              label: { es: 'Zoom Revista 01 · Doble Página Limpia en Detalle', en: 'Magazine Zoom 01 · Clean Spread Close-Up' },
-              url: './Proyectos/Gorillaz/slides/03-zoom-revista-1.jpg'
+              key: 'ep03',
+              label: { es: 'Lámina 02 · Análisis & Proceso de Rediseño', en: 'Plate 02 · Analysis & Redesign Process' },
+              url: './Proyectos/Elepants/el2.webp'
             },
             {
-              key: 'gz04',
-              label: { es: 'Zoom Revista 02 · Doble Página Magenta Limpia en Detalle', en: 'Magazine Zoom 02 · Clean Magenta Close-Up' },
-              url: './Proyectos/Gorillaz/slides/04-zoom-revista-2.jpg'
+              key: 'ep04',
+              label: { es: 'Lámina 03 · Construcción Geométrica & Retícula', en: 'Plate 03 · Geometric Construction & Grid' },
+              url: './Proyectos/Elepants/el3.webp'
             },
             {
-              key: 'gz05',
-              label: { es: 'Grilla Constructiva 01 · Pliego Pleno con Retícula Editorial', en: 'Editorial Grid 01 · Full Spread with Grid Structure' },
-              url: './Proyectos/Gorillaz/slides/01-pliego-pleno-1.jpg'
+              key: 'ep05',
+              label: { es: 'Lámina 04 · Paleta Cromática & Variantes de Uso', en: 'Plate 04 · Color Palette & Brand Variants' },
+              url: './Proyectos/Elepants/el4.webp'
             },
             {
-              key: 'gz06',
-              label: { es: 'Grilla Constructiva 02 · Pliego Magenta con Retícula Editorial', en: 'Editorial Grid 02 · Magenta Spread with Grid Structure' },
-              url: './Proyectos/Gorillaz/slides/02-pliego-pleno-2.jpg'
+              key: 'ep06',
+              label: { es: 'Manual 02 · Sistema Gráfico & Normativa', en: 'Manual 02 · Graphic System & Guidelines' },
+              url: './Proyectos/Elepants/elepants-comprimido_page-0002.webp'
+            },
+            {
+              key: 'ep07',
+              label: { es: 'Manual 03 · Aplicaciones en Indumentaria & Etiquetas', en: 'Manual 03 · Apparel & Hang-Tag Applications' },
+              url: './Proyectos/Elepants/elepants-comprimido_page-0003.webp'
+            },
+            {
+              key: 'ep08',
+              label: { es: 'Manual 04 · Packaging & Locales Comerciales', en: 'Manual 04 · Packaging & Retail Storefronts' },
+              url: './Proyectos/Elepants/elepants-comprimido_page-0004.webp'
+            },
+            {
+              key: 'ep09',
+              label: { es: 'Manual 05 · Campaña & Cierre de Identidad', en: 'Manual 05 · Campaign & Brand Closing' },
+              url: './Proyectos/Elepants/elepants-comprimido_page-0005.webp'
+            },
+            {
+              key: 'ep10',
+              label: { es: 'Aplicación Textil & Mockup 05', en: 'Apparel & Brand Mockup 05' },
+              url: './Proyectos/Elepants/el5.webp'
+            },
+            {
+              key: 'ep11',
+              label: { es: 'Aplicación & Mockup 06', en: 'Brand Application & Mockup 06' },
+              url: './Proyectos/Elepants/el6.webp'
+            },
+            {
+              key: 'ep12',
+              label: { es: 'Aplicación & Mockup 07', en: 'Brand Application & Mockup 07' },
+              url: './Proyectos/Elepants/el7.webp'
+            },
+            {
+              key: 'ep13',
+              label: { es: 'Aplicación & Mockup 08', en: 'Brand Application & Mockup 08' },
+              url: './Proyectos/Elepants/el8.webp'
             }
           ],
           summary: {
-            es: 'Maquetación de revista musical a doble página sobre Gorillaz en Argentina, integrando ilustración, fotografía y magenta vibrante.',
-            en: 'Double-page music magazine spreads covering Gorillaz in Argentina with expressive illustration and bold magenta accents.'
+            es: 'Rediseño integral de identidad, isotipo geométrico fucsia y sistema textil para la marca argentina Elepants.',
+            en: 'Complete brand redesign, bold geometric magenta elephant icon, and retail apparel system for Argentine brand Elepants.'
           },
           desc: {
-            es: 'Diseño editorial de 4 propuestas a doble página para nota de música sobre el show de Gorillaz en Buenos Aires y su colaboración con Trueno. Explora ritmos dinámicos de lectura, recorte de personajes invadiendo el margen, bloques destacados en magenta neón y contraste limpio entre tipografía editorial y fotografía de recital.',
-            en: 'Editorial layout exploration across 4 double-page music spreads covering Gorillaz live in Buenos Aires. Blends dynamic multi-column pacing, cut-out characters breaking the grid, vivid magenta feature boxes, and crisp concert photography.'
+            es: 'Proyecto de rediseño de marca (13 láminas) para la firma textil argentina Elepants, orientada al público joven desestructurado. Sintetiza la figura del elefante en un isotipo geométrico de trazo contundente en fucsia vibrante (#DF3C8D) y negro carbón (#1A1A1A), con máxima legibilidad en etiquetas tejidas, estampas, bolsas, locales y comunicación digital.',
+            en: '13-plate brand overhaul for Argentine youth apparel label Elepants. Distills the elephant motif into a punchy geometric emblem in vibrant magenta (#DF3C8D) and carbon black (#1A1A1A), built for high impact across woven garment labels, prints, retail bags, storefronts, and social campaigns.'
           },
           quote: {
-            es: 'Gorillaz en revista: dobles páginas explosivas con magenta eléctrico e ilustración saliendo del margen. 🎸⚡',
-            en: 'Gorillaz magazine spreads: punchy neon magenta layouts with illustrated characters breaking the frame! 🎸⚡'
+            es: 'Elepants: rediseño textil con un isotipo geométrico en fucsia y negro imposible de pasar por alto. 🐘🩷',
+            en: 'Elepants: bold geometric magenta-and-black apparel rebrand built to stand out everywhere! 🐘🩷'
           },
           svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
-            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(230,0,126,0.16)" stroke="rgba(230,0,126,0.48)"/>' +
-            '<text x="85" y="66" text-anchor="middle" fill="#FF3BA7" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="900">GORILLAZ</text>' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(223,60,141,0.16)" stroke="rgba(223,60,141,0.52)"/>' +
+            '<text x="85" y="65" text-anchor="middle" fill="#DF3C8D" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="900" letter-spacing="1.4">ELEPANTS</text>' +
           '</svg>'
         },
         {
           id: 'harumi-editorial',
-          num: '13',
+          num: '10',
           category: 'editorial',
           catLabel: { es: 'Editorial', en: 'Editorial' },
           year: '2024',
@@ -12911,8 +13548,18 @@
           bg: 'linear-gradient(135deg, #21190B 0%, #594418 54%, #B5923D 100%)',
           palette: ['#B5923D', '#1A1A1A', '#F6F4EF', '#7D5C38'],
           tools: ['id', 'ps', 'ai', 'ia'],
-          cardPreviewIndices: [0, 1, 2, 3],
+          cardPreviewIndices: [0, 1, 2, 5],
           gallery: [
+            {
+              key: 'hr00a',
+              label: { es: 'Mockup Editorial 3D · Catálogo Impreso Harumi (Portada)', en: '3D Print Mockup · Harumi Printed Catalog (Cover Stack)' },
+              url: './Proyectos/Harumi/slides/Mockup%202.webp'
+            },
+            {
+              key: 'hr00b',
+              label: { es: 'Mockup Editorial 3D · Doble Página Abierta & Contratapa QR', en: '3D Print Mockup · Open Feature Spread & Back Cover QR' },
+              url: './Proyectos/Harumi/slides/Mockup%201.webp'
+            },
             {
               key: 'hr01',
               label: { es: 'Portada · Porfolio 2023 HARUMI — Fragancias & Esencias', en: 'Cover · HARUMI 2023 Brand Portfolio' },
@@ -12985,16 +13632,16 @@
             }
           ],
           summary: {
-            es: 'Diseño de catálogo editorial y retícula constructiva para la marca de esencias y aromaterapia Harumi.',
-            en: 'Editorial catalog design and structural grid system for Harumi home fragrances and essences.'
+            es: 'Catálogo editorial, mockups impresos 3D y retícula constructiva para la marca de esencias y aromaterapia Harumi.',
+            en: 'Editorial catalog, 3D print mockups, and structural grid system for Harumi home fragrances and essences.'
           },
           desc: {
-            es: 'Maquetación de catálogo corporativo y portafolio de marca para Harumi (esencias y fragancias artesanales). Desarrollado sobre una retícula editorial limpia con amplio aire tipográfico, serif clásica elegante, fotografía botánica cálida, índice visual numerado y muestra técnica de construcción reticular.',
-            en: 'Brand catalog and editorial portfolio crafted for Harumi artisanal fragrances. Built on an airy editorial grid featuring refined serif typography, warm botanical photography, numbered feature spreads, and a structural grid breakdown.'
+            es: 'Maquetación de catálogo corporativo y portafolio de marca para Harumi (16 piezas), ahora con mockups impresos 3D de tapa y doble página abierta. Desarrollado sobre una retícula editorial limpia con amplio aire tipográfico, serif clásica elegante, fotografía botánica cálida, índice visual numerado y muestra técnica de construcción reticular.',
+            en: '16-piece brand catalog and editorial portfolio for Harumi artisanal fragrances, opening with 3D printed book mockups. Built on an airy editorial grid featuring refined serif typography, warm botanical photography, numbered feature spreads, and a full structural grid breakdown.'
           },
           quote: {
-            es: 'Harumi: elegancia editorial, aire limpio y retícula de precisión de principio a fin. 🌿✨',
-            en: 'Harumi: clean editorial elegance, refined serif hierarchy, and precision grid craft! 🌿✨'
+            es: 'Harumi: ahora con mockups impresos 3D, elegancia editorial y retícula de precisión de principio a fin. 🌿✨',
+            en: 'Harumi: now with 3D print mockups, clean editorial elegance, and precision grid craft! 🌿✨'
           },
           svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
             '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(181,146,61,0.16)" stroke="rgba(181,146,61,0.44)"/>' +
@@ -13002,8 +13649,869 @@
           '</svg>'
         },
         {
-          id: 'personajes-ten',
+          id: 'poster-pipa',
+          num: '11',
+          category: 'flyers',
+          catLabel: { es: 'Flyers & Afiches', en: 'Flyers & Posters' },
+          year: '2025',
+          title: 'Pósters Conceptuales · Película PIPA',
+          bg: 'linear-gradient(135deg, #0E1826 0%, #1C4B82 48%, #D99B26 100%)',
+          palette: ['#D99B26', '#1B4B8A', '#D63E26', '#121212'],
+          tools: ['ps', 'ai'],
+          cardPreviewIndices: [0, 1, 2],
+          gallery: [
+            {
+              key: 'pp01',
+              label: { es: 'Póster Conceptual 01 · Paisaje del Norte & Tipografía Monumental', en: 'Concept Poster 01 · Northern Landscape & Monumental Type' },
+              url: './Proyectos/Poster%20pelicula%20PIPA/Mesa%20de%20trabajo%201.webp'
+            },
+            {
+              key: 'pp02',
+              label: { es: 'Póster Conceptual 02 · Fuego Tipográfico & Síntesis Simbólica', en: 'Concept Poster 02 · Flaming Typography & Symbolic Icon' },
+              url: './Proyectos/Poster%20pelicula%20PIPA/Mesa%20de%20trabajo%202.webp'
+            },
+            {
+              key: 'pp03',
+              label: { es: 'Póster Conceptual 03 · Salar, Puma & Composición Surrealista', en: 'Concept Poster 03 · Salt Flat, Puma & Surreal Composition' },
+              url: './Proyectos/Poster%20pelicula%20PIPA/Mesa%20de%20trabajo%202-1.webp'
+            }
+          ],
+          summary: {
+            es: 'Trilogía de pósters cinematográficos conceptuales para la película argentina PIPA, explorando fotomontaje, síntesis e ilustración.',
+            en: 'Trilogy of conceptual movie posters for the Argentine thriller PIPA, exploring composite photography, fiery type, and surreal symbolism.'
+          },
+          desc: {
+            es: 'Serie de 3 afiches conceptuales alternativos para la película "PIPA" (dirigida por Alejandro Montiel). Cada propuesta explora un lenguaje cinematográfico distinto: integración monumental del título entre las montañas y nubes del norte argentino, síntesis gráfica oscura con tipografía en llamas y composición atmosférica en salar con sombras proyectadas y créditos estándar de cine.',
+            en: 'Series of 3 alternative conceptual movie posters for the Argentine film "PIPA" (directed by Alejandro Montiel). Explores three distinct visual languages: monumental title integration across northern Argentine mountains, bold dark flaming-lettering symbolism, and an atmospheric salt-flat surrealist composition with classic billing blocks.'
+          },
+          quote: {
+            es: 'Película PIPA: 3 pósters cinematográficos conceptuales con distinta atmósfera, fotomontaje e ilustración. 🎬🔥',
+            en: 'PIPA Movie: 3 distinct conceptual film posters blending dramatic compositing and symbolic typography! 🎬🔥'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(217,155,38,0.14)" stroke="rgba(217,155,38,0.52)"/>' +
+            '<text x="85" y="66" text-anchor="middle" fill="#D99B26" font-family="Plus Jakarta Sans, sans-serif" font-size="26" font-weight="900" letter-spacing="4">PIPA</text>' +
+          '</svg>'
+        },
+        {
+          id: 'pack-mates',
+          num: '12',
+          category: 'packaging',
+          catLabel: { es: 'Packaging', en: 'Packaging' },
+          year: '2025',
+          title: 'TucuMates · Troquelado & Preimpresión',
+          bg: 'linear-gradient(135deg, #24150B 0%, #5C3418 54%, #B3834E 100%)',
+          palette: ['#5C3418', '#B3834E', '#3B2F27', '#E8E8E6'],
+          tools: ['ai', 'id'],
+          cardPreviewIndices: [0, 1, 4, 5],
+          gallery: [
+            {
+              key: 'tm01',
+              label: { es: 'Troquelado Completo · Estuche Mate + Bombilla (Super A3)', en: 'Full Die-Line · Mate + Bombilla Box (Super A3)' },
+              url: './Proyectos/Pack%20Mates/TROQUEL%20PACKAGING%20DISE%C3%91O%20SUPER%20A3_page-0001.webp'
+            },
+            {
+              key: 'tm02',
+              label: { es: 'Afiche Preimpresión 01 · Marcas de Corte y Registro (A3)', en: 'Pre-Press Poster 01 · Crop & Registration Marks (A3)' },
+              url: './Proyectos/Pack%20Mates/AFICHES%20MATES%20A3_page-0001.webp'
+            },
+            {
+              key: 'tm03',
+              label: { es: 'Afiche Preimpresión 02 · Campaña #MateBienTucumano (A3)', en: 'Pre-Press Poster 02 · #MateBienTucumano Campaign (A3)' },
+              url: './Proyectos/Pack%20Mates/AFICHES%20MATES%20A3_page-0002.webp'
+            },
+            {
+              key: 'tm04',
+              label: { es: 'Afiche Preimpresión 03 · Sistema Gráfico Regional (A3)', en: 'Pre-Press Poster 03 · Regional Graphic System (A3)' },
+              url: './Proyectos/Pack%20Mates/AFICHES%20MATES%20A3_page-0003.webp'
+            },
+            {
+              key: 'tm05',
+              label: { es: 'Plano Técnico de Troquel · Líneas de Corte y Doblez (A3)', en: 'Technical Die-Cut Blueprint · Cut & Fold Lines (A3)' },
+              url: './Proyectos/Pack%20Mates/TROQUEL%20PACKAGING%20A3_page-0001.webp'
+            },
+            {
+              key: 'tm06',
+              label: { es: 'Troquelado Pack Yerba · Corte Centrado (A4)', en: 'Yerba Pack Die-Line · Center-Cut Edition (A4)' },
+              url: './Proyectos/Pack%20Mates/TROQUEL%20YERBA%20CORTE%20CENTRADO%20A4_page-0001.webp'
+            },
+            {
+              key: 'tm07',
+              label: { es: 'Troquelado Pack Yerba · Variante Ilustración (A4)', en: 'Yerba Pack Die-Line · Illustrated Edition (A4)' },
+              url: './Proyectos/Pack%20Mates/TROQUEL%20YERBA%20ILUSTRACION%20DELGADO%20A4_page-0001.webp'
+            }
+          ],
+          summary: {
+            es: 'Desarrollo técnico de troquelados, empaques para kit de mate y yerba y afiches de preimpresión con marcas de registro para TucuMates.',
+            en: 'Technical die-lines, structural box layouts for mate & yerba kits, and press-ready posters with crop marks for TucuMates.'
+          },
+          desc: {
+            es: 'Proyecto técnico de packaging y preimpresión para TucuMates ("El sabor auténtico de la tradición en cada sorbo · #MateBienTucumano"). Abarca el armado completo de planos de troquelado estructural en formatos A3, Super A3 y A4 (estuche Mate + Bombilla y packs de yerba con solapas de encastre) junto con 3 afiches A3 preparados con demasías y marcas de registro y corte listos para taller.',
+            en: 'Technical packaging and pre-press suite for TucuMates ("#MateBienTucumano"). Includes structural die-cut blueprints in A3, Super A3, and A4 formats (Mate + Bombilla box and interlocking yerba packs) paired with 3 press-ready A3 posters featuring full bleeds, crop marks, and registration targets.'
+          },
+          quote: {
+            es: 'TucuMates: ingeniería de troquelado, guarda andina y archivos A3/Super A3 listos para entrar directo a imprenta. 🧉📐',
+            en: 'TucuMates: precision die-cut engineering, Andean motifs, and A3/Super A3 press-ready files! 🧉📐'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(179,131,78,0.16)" stroke="rgba(179,131,78,0.48)"/>' +
+            '<text x="85" y="64" text-anchor="middle" fill="#B3834E" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="900" letter-spacing="1.2">TUCUMATES</text>' +
+          '</svg>'
+        },
+        {
+          id: 'walnuss',
+          num: '13',
+          category: 'branding',
+          catLabel: { es: 'Branding', en: 'Branding' },
+          year: '2025',
+          title: 'Walnuss · Cerveza Artesanal',
+          bg: 'linear-gradient(135deg, #0D2D1E 0%, #11884D 50%, #A35B2B 100%)',
+          palette: ['#A35B2B', '#567D86', '#11884D', '#E32626'],
+          tools: ['ai', 'ps'],
+          cardPreviewIndices: [0, 1, 2],
+          gallery: [
+            {
+              key: 'wn01',
+              label: { es: 'Identidad de Marca · Símbolo W, Paleta Veraniega & Tipografías', en: 'Brand Identity · W Emblem, Summer Palette & Typography' },
+              url: './Proyectos/Walnuss/walnuss%20-%20Identidad-comprimido_page-0001.webp'
+            },
+            {
+              key: 'wn02',
+              label: { es: 'Medios Digitales · Posts IG, Stories & Landing Page de Verano', en: 'Digital Ecosystem · IG Posts, Stories & Summer Landing Page' },
+              url: './Proyectos/Walnuss/walnuss%20-%20Identidad-comprimido_page-0002.webp'
+            },
+            {
+              key: 'wn03',
+              label: { es: 'Aplicaciones & Campaña · "Viví el Verano Walnuss"', en: 'Applications & Campaign · "Live the Walnuss Summer"' },
+              url: './Proyectos/Walnuss/walnuss%20-%20Identidad-comprimido_page-0003.webp'
+            }
+          ],
+          summary: {
+            es: 'Identidad visual veraniega, paleta artesanal y campaña digital (redes + landing page) para Cerveza Artesanal Walnuss.',
+            en: 'Summer-driven brand identity, earthy craft palette, and digital campaign (social + landing page) for Walnuss Craft Beer.'
+          },
+          desc: {
+            es: 'Sistema de identidad y campaña de temporada para Cerveza Artesanal Walnuss (producto tucumano). Articula una paleta cálida y fresca en marrón artesanal, azul cadete y verde vital junto a tipografías Bello Caps Pro + Bilo, desplegada en latas (Cream Ale, Scottish, English Porter), feed de Instagram, stories promocionales y diseño de landing page.',
+            en: 'Brand identity and summer campaign for Walnuss Craft Beer (Tucumán). Combines an earthy-fresh palette of craft brown, cadet blue, and vibrant green with Bello Caps Pro + Bilo typography across cans (Cream Ale, Scottish, English Porter), Instagram posts, stories, and a summer landing page.'
+          },
+          quote: {
+            es: 'Walnuss: branding cervecero tucumano pensado para el verano, de las latas a la landing page. 🍻☀️',
+            en: 'Walnuss: fresh craft beer branding built for summer—from cans to social and landing page! 🍻☀️'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(17,136,77,0.18)" stroke="rgba(227,38,38,0.52)"/>' +
+            '<text x="85" y="65" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="900" letter-spacing="1.6">WALNUSS</text>' +
+          '</svg>'
+        },
+        {
+          id: 'flamenco-arg',
           num: '14',
+          category: 'flyers',
+          catLabel: { es: 'Flyers & Afiches', en: 'Flyers & Posters' },
+          year: '2024',
+          title: 'FlamencoARG · Teatro Mercedes Sosa',
+          bg: 'linear-gradient(135deg, #1B0407 0%, #5C0E18 54%, #9E2430 100%)',
+          palette: ['#7A1520', '#16090B', '#F2A39B', '#F7F3F0'],
+          tools: ['ps', 'ai'],
+          cardPreviewIndices: [0, 3, 1, 4],
+          gallery: [
+            {
+              key: 'fl01',
+              label: { es: 'Afiche Oficial · FlamencoARG — Teatro Mercedes Sosa (18 Dic)', en: 'Official Poster · FlamencoARG — Teatro Mercedes Sosa' },
+              url: './Proyectos/FlamencoARG/Mesa%20de%20trabajo%201.webp'
+            },
+            {
+              key: 'fl02',
+              label: { es: 'Díptico Programa · Interior Abierto & Grilla de Academias', en: 'Program Diptych · Open Interior & Academy Lineup' },
+              url: './Proyectos/FlamencoARG/slides/02-diptico-interior.jpg'
+            },
+            {
+              key: 'fl03',
+              label: { es: 'Díptico Programa · Portada Exterior FlamencoARG', en: 'Program Diptych · Exterior Cover FlamencoARG' },
+              url: './Proyectos/FlamencoARG/slides/03-diptico-portada.jpg'
+            },
+            {
+              key: 'fl04',
+              label: { es: 'Aplicación en Vía Pública · Mockup MUPI Urbano', en: 'Outdoor Placement · Urban Street MUPI Mockup' },
+              url: './Proyectos/FlamencoARG/slides/04-mupi-urbano.jpg'
+            },
+            {
+              key: 'fl05',
+              label: { es: 'Mockup 3D · Díptico Impreso Abierto', en: '3D Print Mockup · Open Folded Diptych' },
+              url: './Proyectos/FlamencoARG/slides/05-mockup-diptico-abierto.jpg'
+            },
+            {
+              key: 'fl06',
+              label: { es: 'Mockup 3D · Díptico Impreso Exterior', en: '3D Print Mockup · Exterior Folded Diptych' },
+              url: './Proyectos/FlamencoARG/slides/06-mockup-diptico-exterior.jpg'
+            }
+          ],
+          summary: {
+            es: 'Afiche ilustrado, programa díptico y aplicación en vía pública para el espectáculo cultural FlamencoARG.',
+            en: 'Painterly illustrated poster, event program diptych, and street MUPI for FlamencoARG cultural showcase.'
+          },
+          desc: {
+            es: 'Dirección artística e ilustración pictórica para "FlamencoARG · Una celebración de la pasión y el arte flamenco" en el Teatro Mercedes Sosa (Tucumán). Combina pinceladas expresivas en carmesí profundo y negro, tipografía limpia de alto contraste, díptico informativo de academias y presentación en MUPI de vía pública.',
+            en: 'Art direction and expressive painterly illustration for "FlamencoARG" at Teatro Mercedes Sosa (Tucumán). Combines rich crimson brushwork, crisp high-contrast typography, an event program diptych, and outdoor street MUPI presentation.'
+          },
+          quote: {
+            es: 'FlamencoARG: ilustración pictórica, afiche cultural y folletería lista para teatro y calle. 💃🎭',
+            en: 'FlamencoARG: expressive painterly poster, program diptych, and outdoor MUPI! 💃🎭'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(158,36,48,0.16)" stroke="rgba(242,163,155,0.42)"/>' +
+            '<text x="85" y="64" text-anchor="middle" fill="#F7F3F0" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="800">FLAMENCOARG</text>' +
+          '</svg>'
+        },
+        {
+          id: 'fanzine-fashion-revolution',
+          num: '15',
+          category: 'editorial',
+          catLabel: { es: 'Editorial', en: 'Editorial' },
+          year: '2025',
+          title: 'Fanzine Fashion Revolution',
+          bg: 'linear-gradient(135deg, #1A080A 0%, #5E1117 52%, #D92B36 100%)',
+          palette: ['#D92B36', '#141414', '#E4E7E8', '#8C1D1D'],
+          tools: ['id', 'ps', 'ai'],
+          cardPreviewIndices: [0, 1, 2, 3],
+          gallery: [
+            {
+              key: 'fr01',
+              label: { es: 'Portada · "El Precio de la Moda" — Fashion Revolution', en: 'Cover · "The Price of Fashion" — Fashion Revolution' },
+              url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final.webp'
+            },
+            {
+              key: 'fr02',
+              label: { es: 'Pliego 02 · Collage Editorial & Narrativa Visual', en: 'Spread 02 · Editorial Collage & Visual Narrative' },
+              url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final2.webp'
+            },
+            {
+              key: 'fr03',
+              label: { es: 'Pliego 03 · Impacto de la Industria Textil', en: 'Spread 03 · Fashion Industry Impact' },
+              url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final3.webp'
+            },
+            {
+              key: 'fr04',
+              label: { es: 'Pliego 04 · Tipografía Expresiva & Fotomontaje', en: 'Spread 04 · Expressive Type & Photomontage' },
+              url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final4.webp'
+            },
+            {
+              key: 'fr05',
+              label: { es: 'Pliego 05 · Crónica & Concientización', en: 'Spread 05 · Awareness Feature' },
+              url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final5.webp'
+            },
+            {
+              key: 'fr06',
+              label: { es: 'Pliego 06 · Doble Página Central de Alto Contraste', en: 'Spread 06 · High-Contrast Center Spread' },
+              url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final6.webp'
+            },
+            {
+              key: 'fr07',
+              label: { es: 'Pliego 07 · Desarrollo Visual & Datos', en: 'Spread 07 · Visual Storytelling & Facts' },
+              url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final7.webp'
+            },
+            {
+              key: 'fr08',
+              label: { es: 'Pliego 08 · Manifiesto & Llamado a la Acción', en: 'Spread 08 · Manifesto & Call to Action' },
+              url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final8.webp'
+            },
+            {
+              key: 'fr09',
+              label: { es: 'Contratapa · Cierre Fanzine Fashion Revolution', en: 'Back Cover · Fashion Revolution Zine Closing' },
+              url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final9.webp'
+            }
+          ],
+          summary: {
+            es: 'Fanzine editorial independiente de 9 piezas para Fashion Revolution ("El Precio de la Moda"), con estética collage rojo y negro.',
+            en: '9-piece independent activist zine for Fashion Revolution ("The Price of Fashion") built with raw red-and-black editorial collage.'
+          },
+          desc: {
+            es: 'Publicación editorial independiente de concientización para el movimiento Fashion Revolution ("El Precio de la Moda"). Explora el lenguaje crudo del fanzine mediante fotomontaje, texturas de papel rasgado, contrastes intensos en rojo carmesí, negro y gris cemento, y una narrativa tipográfica directa orientada a cuestionar el costo oculto del fast fashion.',
+            en: 'Independent awareness zine crafted for the Fashion Revolution movement ("The Price of Fashion"). Embraces raw zine aesthetics through tactile photomontage, distressed paper textures, stark crimson-black-and-concrete contrast, and punchy typographic pacing challenging fast fashion.'
+          },
+          quote: {
+            es: 'Fanzine Fashion Revolution: 9 páginas de diseño editorial activista con mucha fuerza visual y collage. ✂️🩸',
+            en: 'Fashion Revolution Zine: 9 pages of raw activist editorial collage and high-contrast typography! ✂️🩸'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(217,43,54,0.16)" stroke="rgba(217,43,54,0.52)"/>' +
+            '<text x="85" y="58" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="900">FASHION</text>' +
+            '<text x="85" y="76" text-anchor="middle" fill="#D92B36" font-family="JetBrains Mono, monospace" font-size="10" font-weight="800" letter-spacing="1.4">FANZINE</text>' +
+          '</svg>'
+        },
+        {
+          id: 'clips-pack',
+          num: '16',
+          category: 'packaging',
+          catLabel: { es: 'Packaging', en: 'Packaging' },
+          year: '2024',
+          title: 'Packaging DBT Clips!',
+          bg: 'linear-gradient(135deg, #121B42 0%, #24346B 56%, #F3921F 100%)',
+          palette: ['#24346B', '#F3921F', '#008C5E', '#1CA4D8'],
+          tools: ['ai', 'ps'],
+          cardPreviewIndices: [0, 1, 2, 3],
+          gallery: [
+            {
+              key: 'cp01',
+              label: { es: 'Arte Plano & Mockup Doypack · DBT Clips! N°650', en: 'Flat Artwork & Doypack Mockup · DBT Clips! N°650' },
+              url: './Proyectos/Clips%20Pack/Oropel_Fabricio.webp'
+            },
+            {
+              key: 'cp02',
+              label: { es: 'Presentación 3D · Envase DBT Clips! (100 Unidades)', en: '3D Presentation · DBT Clips! Pouch (100 Units)' },
+              url: './Proyectos/Clips%20Pack/Oropel_Fabricio_01.webp'
+            },
+            {
+              key: 'cp03',
+              label: { es: 'Línea Alternativa 01 · Doypack Azul & Naranja (Plano + Mockup)', en: 'Variant Line 01 · Blue & Orange Doypack (Flat + Mockup)' },
+              url: './Proyectos/Clips%20Pack/packagin-comprimido_page-0002.webp'
+            },
+            {
+              key: 'cp04',
+              label: { es: 'Línea Alternativa 02 · Doypack Negro & Clips Multicolor', en: 'Variant Line 02 · Black Pouch & Multicolor Clips' },
+              url: './Proyectos/Clips%20Pack/packagin-comprimido_page-0005.webp'
+            }
+          ],
+          summary: {
+            es: 'Diseño de packaging doypack en múltiples variantes, sistema tipográfico y mockups 3D para DBT Clips! N°650.',
+            en: 'Multi-variant doypack pouch packaging design, bold retail hierarchy, and 3D product mockups for DBT Clips! N°650.'
+          },
+          desc: {
+            es: 'Diseño de familia de envases flexibles tipo doypack para ganchos sujetadores DBT Clips! N°650 (100 unidades), ahora con 4 láminas que incluyen variantes cromáticas azul/naranja y edición negra con clips multicolor. Resuelve jerarquía comercial de lectura rápida en góndola, patrón geométrico de clips y franja técnica de beneficios.',
+            en: 'Multi-variant flexible doypack pouch system for DBT Clips! N°650 paperclips (100 count), now expanded to 4 showcase plates including blue/orange and black multicolor editions. Built for instant shelf standout with bold retail typography, custom paperclip patterns, and clear benefit callouts.'
+          },
+          quote: {
+            es: 'DBT Clips!: familia completa de packaging doypack con variantes de color pensadas para destacarse en librería. 📦✨',
+            en: 'DBT Clips!: expanded retail doypack family with bold color variants built to pop on the shelf! 📦✨'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(36,52,107,0.28)" stroke="rgba(243,146,31,0.52)"/>' +
+            '<text x="85" y="66" text-anchor="middle" fill="#F3921F" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="900">CLIPS!</text>' +
+          '</svg>'
+        },
+        {
+          id: 'fiesta-azteca',
+          num: '17',
+          category: 'flyers',
+          catLabel: { es: 'Flyers & Afiches', en: 'Flyers & Posters' },
+          year: '2025',
+          title: 'Fiesta Azteca · Supr Bar',
+          bg: 'linear-gradient(135deg, #170C05 0%, #542307 52%, #E87A14 100%)',
+          palette: ['#E87A14', '#D92B2B', '#18A4B8', '#0D0805'],
+          tools: ['ps', 'ia'],
+          cardPreviewIndices: [0],
+          gallery: [
+            {
+              key: 'fa01',
+              label: { es: 'Afiche & Banner Nocturno · Fiesta Azteca — Supr Bar', en: 'Event Poster & Banner · Fiesta Azteca — Supr Bar' },
+              url: './Proyectos/Fiesta%20Azteca/AZTECA.webp'
+            }
+          ],
+          summary: {
+            es: 'Afiche y banner temático de alto impacto visual para Fiesta Azteca en Supr Bar, integrando dirección lumínica y fotomontaje.',
+            en: 'High-impact nightlife event poster and banner for Fiesta Azteca at Supr Bar featuring dramatic lighting and compositing.'
+          },
+          desc: {
+            es: 'Pieza gráfica principal para el evento temático "Fiesta Azteca" en Supr Bar (DJ Keko / DJ Lino). Compone un retrato ceremonial con penacho de plumas en fuego y oro, calendario azteca tallado en piedra, columnas laterales con vegetación y atmósfera cinematográfica con tipografía ritual de alto contraste.',
+            en: 'Lead promotional poster for the themed nightlife event "Fiesta Azteca" at Supr Bar (DJ Keko / DJ Lino). Combines a ceremonial portrait with vibrant fiery plumage, carved Aztec stone medallion, atmospheric temple framing, and sharp display lettering.'
+          },
+          quote: {
+            es: 'Fiesta Azteca: fotomontaje épico, luz cálida y atmósfera nocturna diseñada para frenar el scroll. 🔥🏛️',
+            en: 'Fiesta Azteca: epic nightlife compositing, rich golden light, and scroll-stopping event impact! 🔥🏛️'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(232,122,20,0.16)" stroke="rgba(232,122,20,0.52)"/>' +
+            '<text x="85" y="65" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="900" letter-spacing="3">AZTECA</text>' +
+          '</svg>'
+        },
+        {
+          id: 'jt-import',
+          num: '18',
+          category: 'social',
+          catLabel: { es: 'Social & Digital', en: 'Social & Digital' },
+          year: '2025',
+          title: 'J&T Import · Campaña Social Tech',
+          bg: 'linear-gradient(135deg, #0D051A 0%, #3E1266 52%, #2374AB 100%)',
+          palette: ['#7B2CBF', '#2374AB', '#FFFFFF', '#090412'],
+          tools: ['ps', 'ai'],
+          cardPreviewIndices: [0, 2, 3, 5],
+          gallery: [
+            {
+              key: 'jt01',
+              label: { es: 'Destacado · Sony PS5 — "La Tecnología de Hoy"', en: 'Featured · Sony PS5 — Today’s Technology' },
+              url: './Proyectos/J%26T%20Import/POST%20PS5.webp'
+            },
+            {
+              key: 'jt02',
+              label: { es: 'Campaña Promo · PlayStation 5 Edición Especial', en: 'Promo Campaign · PlayStation 5 Special Offer' },
+              url: './Proyectos/J%26T%20Import/promo%20ps5%20POST.webp'
+            },
+            {
+              key: 'jt03',
+              label: { es: 'Campaña Sorteo · Experiencia Realidad Virtual (VR)', en: 'Giveaway Campaign · Virtual Reality (VR) Headset' },
+              url: './Proyectos/J%26T%20Import/sorteo%20vr%20POST.webp'
+            },
+            {
+              key: 'jt04',
+              label: { es: 'Catálogo Social · Smartphones Importados', en: 'Social Catalog · Imported Smartphones' },
+              url: './Proyectos/J%26T%20Import/POST%20CELU.webp'
+            },
+            {
+              key: 'jt05',
+              label: { es: 'Catálogo Social · Auriculares & Accesorios Tech', en: 'Social Catalog · Headsets & Tech Accessories' },
+              url: './Proyectos/J%26T%20Import/POST%20CASCO.webp'
+            },
+            {
+              key: 'jt06',
+              label: { es: 'Placa Promocional · Oferta Relámpago', en: 'Promotional Post · Flash Offer' },
+              url: './Proyectos/J%26T%20Import/POST%20OFERTA.webp'
+            },
+            {
+              key: 'jt07',
+              label: { es: 'Post Fijado 01 · Presentación de Tienda', en: 'Pinned Post 01 · Store Introduction' },
+              url: './Proyectos/J%26T%20Import/POST%20FIJADO%201.webp'
+            },
+            {
+              key: 'jt08',
+              label: { es: 'Post Fijado 02 · Medios de Pago & Garantía', en: 'Pinned Post 02 · Payments & Warranty' },
+              url: './Proyectos/J%26T%20Import/POST%20FIJADO%202.webp'
+            },
+            {
+              key: 'jt09',
+              label: { es: 'Post Fijado 03 · Envíos & Atención Directa', en: 'Pinned Post 03 · Shipping & Direct Support' },
+              url: './Proyectos/J%26T%20Import/POST%20FIJADO%203.webp'
+            }
+          ],
+          summary: {
+            es: 'Sistema gráfico de 9 piezas para redes sociales de J&T Import: consolas PS5, smartphones, sorteos VR y posts fijados.',
+            en: '9-piece social media visual system for tech importer J&T Import covering PS5, smartphones, VR giveaways, and pinned posts.'
+          },
+          desc: {
+            es: 'Diseño de ecosistema visual para Instagram de J&T Import, tienda de tecnología importada. Combina iluminación neón violeta y azul cobalto, tarjetas translúcidas glassmorphism, retoque limpio de producto (Sony PS5, smartphones, headsets y cascos VR) y una serie de 3 posts fijados cohesivos pensados para convertir consultas en ventas.',
+            en: 'Instagram visual system for J&T Import, an imported tech retailer. Pairs violet and cobalt neon lighting, frosted glass callout cards, crisp product compositing (PS5, smartphones, headsets, VR gear), and a cohesive trio of pinned posts engineered for conversion.'
+          },
+          quote: {
+            es: 'J&T Import: 9 placas tech con estética gamer, vidrio translúcido y producto protagonista listas para vender. 🎮📱',
+            en: 'J&T Import: 9 sleek tech social plates with neon violet lighting and conversion-focused product hierarchy! 🎮📱'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(123,44,191,0.18)" stroke="rgba(35,116,171,0.55)"/>' +
+            '<text x="85" y="65" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="20" font-weight="900">J&amp;T</text>' +
+          '</svg>'
+        },
+        {
+          id: 'gorillaz-editorial',
+          num: '19',
+          category: 'editorial',
+          catLabel: { es: 'Editorial', en: 'Editorial' },
+          year: '2024',
+          title: 'Dossier Editorial Gorillaz',
+          bg: 'linear-gradient(135deg, #210619 0%, #6D0B4B 52%, #E6007E 100%)',
+          palette: ['#E6007E', '#111111', '#3FA9F5', '#FFFFFF'],
+          tools: ['id', 'ps', 'ai'],
+          cardPreviewIndices: [0, 1, 2, 3],
+          gallery: [
+            {
+              key: 'gz01',
+              label: { es: 'Presentación Editorial 01 · Doble Página Limpia (Mockup Completo)', en: 'Editorial Showcase 01 · Clean Double Spread (Full Mockup)' },
+              url: './Proyectos/Gorillaz/Mesa%20de%20trabajo%201.webp'
+            },
+            {
+              key: 'gz02',
+              label: { es: 'Presentación Editorial 02 · Variante Magenta Limpia (Mockup Completo)', en: 'Editorial Showcase 02 · Clean Magenta Spread (Full Mockup)' },
+              url: './Proyectos/Gorillaz/Mesa%20de%20trabajo%202.webp'
+            },
+            {
+              key: 'gz03',
+              label: { es: 'Zoom Revista 01 · Doble Página Limpia en Detalle', en: 'Magazine Zoom 01 · Clean Spread Close-Up' },
+              url: './Proyectos/Gorillaz/slides/03-zoom-revista-1.jpg'
+            },
+            {
+              key: 'gz04',
+              label: { es: 'Zoom Revista 02 · Doble Página Magenta Limpia en Detalle', en: 'Magazine Zoom 02 · Clean Magenta Close-Up' },
+              url: './Proyectos/Gorillaz/slides/04-zoom-revista-2.jpg'
+            },
+            {
+              key: 'gz05',
+              label: { es: 'Grilla Constructiva 01 · Pliego Pleno con Retícula Editorial', en: 'Editorial Grid 01 · Full Spread with Grid Structure' },
+              url: './Proyectos/Gorillaz/slides/01-pliego-pleno-1.jpg'
+            },
+            {
+              key: 'gz06',
+              label: { es: 'Grilla Constructiva 02 · Pliego Magenta con Retícula Editorial', en: 'Editorial Grid 02 · Magenta Spread with Grid Structure' },
+              url: './Proyectos/Gorillaz/slides/02-pliego-pleno-2.jpg'
+            }
+          ],
+          summary: {
+            es: 'Maquetación de revista musical a doble página sobre Gorillaz en Argentina, integrando ilustración, fotografía y magenta vibrante.',
+            en: 'Double-page music magazine spreads covering Gorillaz in Argentina with expressive illustration and bold magenta accents.'
+          },
+          desc: {
+            es: 'Diseño editorial de 4 propuestas a doble página para nota de música sobre el show de Gorillaz en Buenos Aires y su colaboración con Trueno. Explora ritmos dinámicos de lectura, recorte de personajes invadiendo el margen, bloques destacados en magenta neón y contraste limpio entre tipografía editorial y fotografía de recital.',
+            en: 'Editorial layout exploration across 4 double-page music spreads covering Gorillaz live in Buenos Aires. Blends dynamic multi-column pacing, cut-out characters breaking the grid, vivid magenta feature boxes, and crisp concert photography.'
+          },
+          quote: {
+            es: 'Gorillaz en revista: dobles páginas explosivas con magenta eléctrico e ilustración saliendo del margen. 🎸⚡',
+            en: 'Gorillaz magazine spreads: punchy neon magenta layouts with illustrated characters breaking the frame! 🎸⚡'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(230,0,126,0.16)" stroke="rgba(230,0,126,0.48)"/>' +
+            '<text x="85" y="66" text-anchor="middle" fill="#FF3BA7" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="900">GORILLAZ</text>' +
+          '</svg>'
+        },
+        {
+          id: 'valu',
+          num: '20',
+          category: 'social',
+          catLabel: { es: 'Social & Digital', en: 'Social & Digital' },
+          year: '2026',
+          title: 'Valu Nails',
+          bg: 'linear-gradient(135deg, #1F1A22 0%, #421952 56%, #9E7F9B 100%)',
+          palette: ['#421952', '#E3CCA6', '#9E7F9B', '#1F1A22'],
+          tools: ['ai', 'ps'],
+          cardPreviewIndices: [0, 40, 41, 17],
+          gallery: (function () {
+            var namedSlides = {
+              1: { es: 'Portada · Identidad Valu Nails', en: 'Cover · Valu Nails Identity' },
+              8: { es: 'Fundamentos Estratégicos · Buyer Persona', en: 'Strategic Foundations · Buyer Persona' },
+              13: { es: 'Identidad de la Marca · Moodboard', en: 'Brand Identity · Moodboard' },
+              14: { es: 'Logotipo · Construcción de la Marca', en: 'Logo · Brand Construction' },
+              15: { es: 'Logotipo · El Isotipo (V)', en: 'Logo · The Monogram (V)' },
+              16: { es: 'Logotipo, Isotipo & Reducción Mínima', en: 'Wordmark, Monogram & Minimum Size' },
+              18: { es: 'Logotipo · Ejemplos de Contrastes', en: 'Logo · Contrast Applications' },
+              19: { es: 'Paleta de Colores · Principales', en: 'Color Palette · Primary Colors' },
+              20: { es: 'Paleta de Colores · Secundarios', en: 'Color Palette · Secondary Colors' },
+              21: { es: 'Aplicaciones de Paleta & Gift Voucher', en: 'Palette Applications & Gift Voucher' },
+              24: { es: 'Jerarquía Tipográfica · Aplicación', en: 'Typographic Hierarchy · Showcase' },
+              25: { es: 'Identidad de la Marca · Estilo Visual', en: 'Brand Identity · Visual Direction' },
+              41: { es: 'Dossier Gráfico · Plantillas para el Feed', en: 'Graphic Dossier · Feed Templates' },
+              42: { es: 'Dossier Gráfico · Plantillas para Story', en: 'Graphic Dossier · Story Templates' },
+              43: { es: 'Dossier Gráfico · Portadas Stories Destacadas', en: 'Graphic Dossier · Highlight Covers' },
+              44: { es: 'Dossier Gráfico · Feed de Instagram', en: 'Graphic Dossier · Instagram Feed' },
+              45: { es: 'Cierre · Proyecto Integrador Valu Nails', en: 'Closing · Valu Nails Showcase' }
+            };
+            var items = [];
+            for (var n = 1; n <= 45; n++) {
+              var nn = n < 10 ? '0' + n : String(n);
+              items.push({
+                key: 'vn' + nn,
+                label: namedSlides[n] || {
+                  es: 'Lámina ' + nn + ' · Valu Nails',
+                  en: 'Slide ' + nn + ' · Valu Nails'
+                },
+                url: './Proyectos/Valu%20Nails/Tp%20Valu%20(4)-' + nn + '.webp'
+              });
+            }
+            return items;
+          })(),
+          summary: {
+            es: 'Identidad visual integral y sistema gráfico de redes sociales para el estudio de estética de uñas Valu Nails.',
+            en: 'Full brand identity and social media visual system for Valu Nails beauty studio.'
+          },
+          desc: {
+            es: 'Proyecto integrador completo (45 láminas) desarrollado para Valu Nails, estudio de estética de uñas en Tucumán. Abarca investigación estratégica, buyer personas, moodboard, construcción del logotipo e isotipo a medida sobre Chronicle Display, paleta oficial en morado profundo (#421952) y beige cálido (#E3CCA6), jerarquía tipográfica, estilo visual y dossier gráfico completo con plantillas para feed, stories, portadas destacadas y grilla de Instagram.',
+            en: 'Comprehensive 45-slide brand and social media project crafted for Valu Nails, a nail aesthetics studio in Tucumán. Covers strategic foundations, buyer personas, moodboard, custom wordmark and monogram built on Chronicle Display, official deep plum (#421952) and warm beige (#E3CCA6) palette, typographic hierarchy, visual direction, and a full graphic dossier with feed templates, stories, highlight covers, and Instagram grid.'
+          },
+          quote: {
+            es: 'Valu Nails: 45 láminas completas desde el logotipo hasta el feed de Instagram. ¡Abrilo para verlo en grande! 💅✨',
+            en: 'Valu Nails: 45 complete slides from custom wordmark to Instagram feed—open to explore! 💅✨'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(227,204,166,0.12)" stroke="rgba(227,204,166,0.36)"/>' +
+            '<text x="85" y="64" text-anchor="middle" fill="#E3CCA6" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="900" letter-spacing="1.4">VALU</text>' +
+          '</svg>'
+        },
+        {
+          id: 'local-network',
+          num: '21',
+          category: 'social',
+          catLabel: { es: 'Social & Digital', en: 'Social & Digital' },
+          year: '2025',
+          title: 'Local Network SRL · Conectividad',
+          bg: 'linear-gradient(135deg, #0D1012 0%, #1C2612 52%, #9CE022 100%)',
+          palette: ['#A6F026', '#121316', '#FFFFFF', '#4D7317'],
+          tools: ['ps', 'ai'],
+          cardPreviewIndices: [0, 1, 2, 3],
+          gallery: [
+            {
+              key: 'ln01',
+              label: { es: 'Campaña Starlink · "Starlink en tu Hogar" — Libertad Digital', en: 'Starlink Campaign · "Starlink at Home" — Digital Freedom' },
+              url: './Proyectos/Local%20Network%20SRL/Starlink%20en%20tu%20hogar.webp'
+            },
+            {
+              key: 'ln02',
+              label: { es: 'Campaña Starlink · "Starlink en tu Vehículo" — Internet en Movimiento', en: 'Starlink Campaign · "Starlink in Your Vehicle" — Mobile Internet' },
+              url: './Proyectos/Local%20Network%20SRL/Starlink%20en%20tu%20vehiculo.webp'
+            },
+            {
+              key: 'ln03',
+              label: { es: 'Servicio Técnico · Instalación de Redes LAN', en: 'Tech Service · Enterprise LAN Network Setup' },
+              url: './Proyectos/Local%20Network%20SRL/Red%20LAN.webp'
+            },
+            {
+              key: 'ln04',
+              label: { es: 'Servicio Técnico · Configuramos tu Wi-Fi', en: 'Tech Service · Custom Wi-Fi Optimization' },
+              url: './Proyectos/Local%20Network%20SRL/Configuramos%20tu%20wifi.webp'
+            },
+            {
+              key: 'ln05',
+              label: { es: 'Placa Institucional 01 · Local Network SRL', en: 'Corporate Plate 01 · Local Network SRL' },
+              url: './Proyectos/Local%20Network%20SRL/LocalNetworkSRL.webp'
+            },
+            {
+              key: 'ln06',
+              label: { es: 'Placa Institucional 02 · Soluciones Integrales', en: 'Corporate Plate 02 · End-to-End Connectivity' },
+              url: './Proyectos/Local%20Network%20SRL/LocalNetworkSRL%20copia.webp'
+            }
+          ],
+          summary: {
+            es: 'Sistema gráfico digital en verde lima y negro para Local Network SRL: instalaciones Starlink, Wi-Fi y redes LAN.',
+            en: 'Crisp lime-and-black digital media suite for Local Network SRL covering Starlink installations, Wi-Fi, and LAN infrastructure.'
+          },
+          desc: {
+            es: 'Sistema de comunicación para redes sociales de Local Network SRL (6 piezas). Construido con estética tecnológica limpia sobre fondo oscuro mate, acentos verde lima (#A6F026), ondas vectoriales de señal, recorte prolijo de equipamiento Starlink y pie unificado de contacto directo para potenciar consultas comerciales.',
+            en: '6-piece social media communication suite for Local Network SRL. Built with crisp tech-forward dark backgrounds, electric lime highlights (#A6F026), signal wave motifs, clean Starlink hardware cut-outs, and a unified contact footer bar designed to drive direct inquiries.'
+          },
+          quote: {
+            es: 'Local Network SRL: placas súper limpias y tecnológicas para servicios de Starlink, Wi-Fi y redes. 📡💚',
+            en: 'Local Network SRL: ultra-clean tech social pieces for Starlink, Wi-Fi, and LAN services! 📡💚'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(166,240,38,0.12)" stroke="rgba(166,240,38,0.48)"/>' +
+            '<text x="85" y="58" text-anchor="middle" fill="#A6F026" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="900">LOCAL</text>' +
+            '<text x="85" y="76" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">NETWORK</text>' +
+          '</svg>'
+        },
+        {
+          id: 'reserva-horco-molle',
+          num: '22',
+          category: 'flyers',
+          catLabel: { es: 'Flyers & Afiches', en: 'Flyers & Posters' },
+          year: '2025',
+          title: 'Reserva Experimental Horco Molle',
+          bg: 'linear-gradient(135deg, #1E3A12 0%, #3E6B24 54%, #B8CC52 100%)',
+          palette: ['#3E6B24', '#C4D459', '#E6AD3E', '#1A1A1A'],
+          tools: ['ai'],
+          cardPreviewIndices: [0, 1],
+          gallery: [
+            {
+              key: 'hm01',
+              label: { es: 'Afiche Ilustrado · "Vení a conocer nuestros animales" + Código QR', en: 'Illustrated Poster · "Come Meet Our Animals" + QR Code' },
+              url: './Proyectos/Reserva%20Horco%20Molle/Flyer%20Horco%20Molle_page-0001.webp'
+            },
+            {
+              key: 'hm02',
+              label: { es: 'Brief del Proyecto · Reserva Experimental Horco Molle (Yerba Buena)', en: 'Project Brief · Horco Molle Experimental Reserve (Tucumán)' },
+              url: './Proyectos/Reserva%20Horco%20Molle/Flyer%20Horco%20Molle_page-0002.webp'
+            }
+          ],
+          summary: {
+            es: 'Afiche ilustrado 100% vectorial con fauna nativa tucumana y QR interactivo para la Reserva Experimental Horco Molle.',
+            en: '100% vector illustrated poster featuring native Tucumán wildlife and integrated QR code for Horco Molle Reserve.'
+          },
+          desc: {
+            es: 'Afiche promocional e ilustración vectorial original para la Reserva Experimental Horco Molle (Yerba Buena, Tucumán), orientado al público infantil y familiar. Protagonizado por fauna autóctona ilustrada con trazos amigables (tucán, tapir, ñandú, zorro y tortuga), paleta natural de verdes yungas y código QR integrado orgánicamente en la composición.',
+            en: 'Original vector illustration and promotional poster for the Horco Molle Experimental Reserve (Yerba Buena, Tucumán), tailored to children and families. Showcases friendly custom illustrations of native wildlife (toucan, tapir, rhea, fox, and tortoise), lush yunga greens, and a seamlessly framed location QR code.'
+          },
+          quote: {
+            es: 'Reserva Horco Molle: ilustración vectorial propia de nuestra fauna tucumana en un afiche súper cálido. 🦜🌿',
+            en: 'Horco Molle Reserve: custom vector illustration of native wildlife in an inviting family poster! 🦜🌿'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(62,107,36,0.22)" stroke="rgba(196,212,89,0.52)"/>' +
+            '<text x="85" y="58" text-anchor="middle" fill="#C4D459" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="900">HORCO</text>' +
+            '<text x="85" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="900">MOLLE</text>' +
+          '</svg>'
+        },
+        {
+          id: 'afiche-messi',
+          num: '23',
+          category: 'flyers',
+          catLabel: { es: 'Flyers & Afiches', en: 'Flyers & Posters' },
+          year: '2024',
+          title: 'Afiche Budweiser × Lionel Messi',
+          bg: 'linear-gradient(135deg, #240710 0%, #6B162C 54%, #B58732 100%)',
+          palette: ['#8C1D38', '#C6973C', '#2B5B84', '#F3ECE4'],
+          tools: ['ps'],
+          cardPreviewIndices: [0],
+          gallery: [
+            {
+              key: 'ms01',
+              label: { es: 'Afiche Edición Especial · Budweiser × Lionel Messi', en: 'Special Edition Poster · Budweiser × Lionel Messi' },
+              url: './Proyectos/Afiche%20Messi/historia.webp'
+            }
+          ],
+          summary: {
+            es: 'Afiche conmemorativo estilo vintage pictórico con ornamentos dorados para Budweiser Edición Especial Lionel Messi.',
+            en: 'Vintage painterly tribute poster with gold filigree framing for Budweiser Special Edition Lionel Messi.'
+          },
+          desc: {
+            es: 'Pieza gráfica de edición especial para Budweiser × Lionel Messi. Fusiona estética de afiche clásico y fileteado ornamental en marco oval dorado, tratamiento pictórico al óleo del retrato con camiseta retro blaugrana, trama floral bordó de fondo e integración protagónica de la botella conmemorativa N°10.',
+            en: 'Special-edition graphic poster for Budweiser × Lionel Messi. Blends vintage ornamental framing, an oil-painted retro kit portrait inside a golden oval medallion, intricate burgundy damask texture, and a centerpiece #10 commemorative bottle.'
+          },
+          quote: {
+            es: 'Edición Especial Budweiser × Messi: afiche vintage al óleo con ornamentos dorados y mucho detalle. 👑⚽',
+            en: 'Budweiser × Messi Special Edition: vintage painterly poster with ornate gold framing! 👑⚽'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(198,151,50,0.16)" stroke="rgba(198,151,50,0.50)"/>' +
+            '<text x="85" y="66" text-anchor="middle" fill="#F3ECE4" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="900">MESSI · 10</text>' +
+          '</svg>'
+        },
+        {
+          id: 'revista-alan',
+          num: '24',
+          category: 'editorial',
+          catLabel: { es: 'Editorial', en: 'Editorial' },
+          year: '2024',
+          title: 'Revista Alan · Tecnología y Sociedad',
+          bg: 'linear-gradient(135deg, #0D0B1F 0%, #3B0B52 52%, #00B8D9 100%)',
+          palette: ['#FF1FA8', '#00E5FF', '#00F5A0', '#D4A843'],
+          tools: ['id', 'ps', 'ai', 'ia'],
+          cardPreviewIndices: [0, 1, 2, 3],
+          gallery: [
+            {
+              key: 'al01',
+              label: { es: 'Edición 01 · Mayo 2024 — TikTok & Influencers creados con IA', en: 'Issue 01 · May 2024 — TikTok & AI-Generated Influencers' },
+              url: './Proyectos/Tapas%20de%20revista%20Alan/tapa%201.webp'
+            },
+            {
+              key: 'al02',
+              label: { es: 'Edición 02 · Junio 2024 — Sam Altman & el pulso de la IA', en: 'Issue 02 · June 2024 — Sam Altman & the Pulse of AI' },
+              url: './Proyectos/Tapas%20de%20revista%20Alan/tapa%202.5.webp'
+            },
+            {
+              key: 'al03',
+              label: { es: 'Edición 03 · Julio 2024 — Animación Digital, Cine y Modelado 3D', en: 'Issue 03 · July 2024 — Digital Animation, Film & 3D Modeling' },
+              url: './Proyectos/Tapas%20de%20revista%20Alan/tapa%203.webp'
+            },
+            {
+              key: 'al04',
+              label: { es: 'Edición 04 · Julio 2024 — Finanzas Digitales & Bitcoin en Latam', en: 'Issue 04 · July 2024 — Digital Finance & Bitcoin in LatAm' },
+              url: './Proyectos/Tapas%20de%20revista%20Alan/tapa%203.5%20copia.webp'
+            }
+          ],
+          summary: {
+            es: 'Serie de 4 tapas de revista con cabezal propio, dirección fotográfica y jerarquía tipográfica para Alan.',
+            en: 'Series of 4 magazine covers featuring a custom masthead, art direction, and sharp typographic hierarchy for Alan.'
+          },
+          desc: {
+            es: 'Diseño editorial de 4 portadas para la revista "Alan · Tecnología Emergente y Sociedad". Incluye creación del cabezal tipográfico de alto contraste, sistema modular de bajadas y llamados laterales, integración de fotografía e ilustración 3D con acentos cromáticos específicos por número (avatares IA, Sam Altman, animación digital y finanzas cripto).',
+            en: 'Editorial cover design for 4 issues of "Alan · Emerging Tech & Society" magazine. Features a custom high-contrast masthead, modular cover-line grid, and tailored photography and 3D visuals across themes including AI influencers, Sam Altman, 3D animation, and digital finance.'
+          },
+          quote: {
+            es: '4 tapas distintas para Revista Alan: cabezal propio, color y ritmo editorial de primera. 📖✨',
+            en: '4 magazine covers for Alan—custom masthead, punchy color, and sharp editorial hierarchy! 📖✨'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(0,229,255,0.10)" stroke="rgba(255,31,168,0.42)"/>' +
+            '<text x="85" y="66" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="26" font-weight="900">Alan</text>' +
+          '</svg>'
+        },
+        {
+          id: 'aniversario-shaggy',
+          num: '25',
+          category: 'flyers',
+          isFlyerGroup: true,
+          catLabel: { es: 'Flyers & Afiches', en: 'Flyers & Posters' },
+          year: '2025',
+          title: 'Flyer Evento Aniversario Shaggy Barbería',
+          bg: 'linear-gradient(135deg, #041A08 0%, #073811 52%, #060A06 100%)',
+          palette: ['#00FF2A', '#0A6E1E', '#FFFFFF', '#060D07'],
+          tools: ['ps', 'ai'],
+          gallery: [
+            {
+              key: 'aniversario1',
+              label: { es: 'Aniversario Shaggy Barbería · Principal', en: 'Aniversario Shaggy Barbería · Main' },
+              url: './Proyectos/Aniversario%20shaggy/Aniversario-Shaggy.webp'
+            },
+            {
+              key: 'aniversario2',
+              label: { es: 'Aniversario Shaggy Barbería · Lluvia de latas & Sorteo', en: 'Aniversario Shaggy Barbería · Giveaway & Promo' },
+              url: './Proyectos/Aniversario%20shaggy/Aniversario-Shaggy2.webp'
+            },
+            {
+              key: 'aniversario3',
+              label: { es: 'Aniversario Shaggy Barbería · No te quedes afuera', en: 'Aniversario Shaggy Barbería · Don’t Miss Out' },
+              url: './Proyectos/Aniversario%20shaggy/Aniversario-Shaggy3.webp'
+            },
+            {
+              key: 'djAgustin',
+              label: { es: 'Aniversario Shaggy Barbería · DJ Agustín', en: 'Aniversario Shaggy Barbería · DJ Agustín' },
+              url: './Proyectos/Aniversario%20shaggy/SHAGGY-DJ-AGUST%C3%8DN.webp'
+            }
+          ],
+          summary: {
+            es: 'Serie de 4 flyers diseñados para la campaña del evento Aniversario Shaggy Barbería en Blow Eventos, incluyendo anuncio de DJ Agustín.',
+            en: 'Series of 4 event flyers crafted for the Aniversario Shaggy Barbería campaign at Blow Eventos, including the DJ Agustín spotlight.'
+          },
+          desc: {
+            es: 'Sistema gráfico compuesto por 4 flyers pensados para promocionar la noche aniversario de Shaggy Barbería en Blow Eventos: pieza principal de lanzamiento, promo de lluvia de latas y sorteo, llamado final de entradas y flyer destacado de line-up para DJ Agustín, manteniendo coherencia en verde neón, impacto nocturno y lectura inmediata en pantalla.',
+            en: 'Graphic campaign of 4 event flyers crafted for Shaggy Barbería’s anniversary night at Blow Eventos: lead launch poster, giveaway promo, final ticket call-to-action, and a dedicated line-up spotlight for DJ Agustín—unifying neon-green energy, nightlife atmosphere, and instant mobile readability.'
+          },
+          quote: {
+            es: '¡4 flyers en una sola campaña! Abrí Aniversario Shaggy Barbería y mirá toda la serie completa. 🎉',
+            en: '4 flyers in one campaign! Open Aniversario Shaggy Barbería to browse the full series. 🎉'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="52" y="10" width="66" height="96" rx="11" fill="rgba(13,3,3,0.78)" stroke="#00FF2A" stroke-width="1.8"/>' +
+            '<text x="85" y="63" text-anchor="middle" fill="#00FF2A" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">SHAGGY</text>' +
+          '</svg>'
+        },
+        {
+          id: 'radio-activa',
+          num: '26',
+          category: 'branding',
+          catLabel: { es: 'Branding', en: 'Branding' },
+          year: '2025',
+          title: 'Radio Activa FM 103.1',
+          bg: 'linear-gradient(135deg, #1E1904 0%, #3E3306 52%, #C9A20A 100%)',
+          palette: ['#F8D019', '#141414', '#FFFFFF', '#F1E60D'],
+          tools: ['ai', 'ps'],
+          cardPreviewIndices: [0, 1, 2, 3],
+          gallery: [
+            {
+              key: 'ra01',
+              label: { es: 'Portada · Rediseño Radio Activa FM 103.1', en: 'Cover · Radio Activa FM 103.1 Redesign' },
+              url: './Proyectos/RadioActiva/Mesa%20de%20trabajo%201.webp'
+            },
+            {
+              key: 'ra02',
+              label: { es: 'Evolución · Antiguo Logo vs. Nuevo Logo', en: 'Evolution · Old Logo vs. New Logo' },
+              url: './Proyectos/RadioActiva/Mesa%20de%20trabajo%202.webp'
+            },
+            {
+              key: 'ra03',
+              label: { es: 'Ajuste cromático, Tipografía (Akzidenz-Grotesk Next) & Nuevo Símbolo', en: 'Color Refinement, Typography (Akzidenz-Grotesk Next) & New Symbol' },
+              url: './Proyectos/RadioActiva/Mesa%20de%20trabajo%203.webp'
+            },
+            {
+              key: 'ra04',
+              label: { es: 'Área de resguardo y construcción del logotipo', en: 'Clear Space & Logo Construction Grid' },
+              url: './Proyectos/RadioActiva/Mesa%20de%20trabajo%204.webp'
+            }
+          ],
+          summary: {
+            es: 'Rediseño completo del logotipo de Radio Activa FM 103.1: volumen, ajuste cromático, tipografía y nuevo símbolo.',
+            en: 'Complete logo redesign for Radio Activa FM 103.1: 3D depth, refined color palette, typography, and updated symbol.'
+          },
+          desc: {
+            es: 'Proyecto de rediseño de identidad para Radio Activa FM 103.1. Se modernizó el logotipo original sumando cohesión formal en bloque inclinado con volumen 3D, ajuste cromático en amarillo vibrante y negro sólido, renovación tipográfica con Akzidenz-Grotesk Next, redibujo limpio del símbolo radiactivo e integración prolija del dial FM 103.1 con normativa de área de resguardo.',
+            en: 'Brand logo redesign for Radio Activa FM 103.1. Modernizes the legacy wordmark into a cohesive tilted block with crisp 3D extrusion, calibrated yellow-and-black palette, Akzidenz-Grotesk Next typography, a sharper radiation icon, clean FM 103.1 dial integration, and clear-space construction guidelines.'
+          },
+          quote: {
+            es: 'Mirá el antes y después de Radio Activa FM 103.1: mucho más carácter, volumen y lectura al instante. 🎙️',
+            en: 'Check out the before-and-after for Radio Activa FM 103.1—bolder volume, sharper icon, instant impact! 🎙️'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(248,208,25,0.12)" stroke="rgba(248,208,25,0.45)"/>' +
+            '<text x="85" y="56" text-anchor="middle" fill="#F8D019" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="900">RADIO</text>' +
+            '<text x="85" y="78" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="900">ACTIVA</text>' +
+          '</svg>'
+        },
+        {
+          id: 'personajes-ten',
+          num: '27',
           category: 'branding',
           catLabel: { es: 'Branding', en: 'Branding' },
           year: '2024',
@@ -13063,7 +14571,7 @@
         },
         {
           id: 'publicidad-web-tbs',
-          num: '15',
+          num: '28',
           category: 'social',
           catLabel: { es: 'Social & Digital', en: 'Social & Digital' },
           year: '2024',
@@ -13119,41 +14627,6 @@
           svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
             '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(255,225,0,0.14)" stroke="rgba(255,225,0,0.52)"/>' +
             '<text x="85" y="66" text-anchor="middle" fill="#FFE100" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="900">TBS</text>' +
-          '</svg>'
-        },
-        {
-          id: 'afiche-messi',
-          num: '16',
-          category: 'flyers',
-          catLabel: { es: 'Flyers & Afiches', en: 'Flyers & Posters' },
-          year: '2024',
-          title: 'Afiche Budweiser × Lionel Messi',
-          bg: 'linear-gradient(135deg, #240710 0%, #6B162C 54%, #B58732 100%)',
-          palette: ['#8C1D38', '#C6973C', '#2B5B84', '#F3ECE4'],
-          tools: ['ps'],
-          cardPreviewIndices: [0],
-          gallery: [
-            {
-              key: 'ms01',
-              label: { es: 'Afiche Edición Especial · Budweiser × Lionel Messi', en: 'Special Edition Poster · Budweiser × Lionel Messi' },
-              url: './Proyectos/Afiche%20Messi/historia.webp'
-            }
-          ],
-          summary: {
-            es: 'Afiche conmemorativo estilo vintage pictórico con ornamentos dorados para Budweiser Edición Especial Lionel Messi.',
-            en: 'Vintage painterly tribute poster with gold filigree framing for Budweiser Special Edition Lionel Messi.'
-          },
-          desc: {
-            es: 'Pieza gráfica de edición especial para Budweiser × Lionel Messi. Fusiona estética de afiche clásico y fileteado ornamental en marco oval dorado, tratamiento pictórico al óleo del retrato con camiseta retro blaugrana, trama floral bordó de fondo e integración protagónica de la botella conmemorativa N°10.',
-            en: 'Special-edition graphic poster for Budweiser × Lionel Messi. Blends vintage ornamental framing, an oil-painted retro kit portrait inside a golden oval medallion, intricate burgundy damask texture, and a centerpiece #10 commemorative bottle.'
-          },
-          quote: {
-            es: 'Edición Especial Budweiser × Messi: afiche vintage al óleo con ornamentos dorados y mucho detalle. 👑⚽',
-            en: 'Budweiser × Messi Special Edition: vintage painterly poster with ornate gold framing! 👑⚽'
-          },
-          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
-            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(198,151,50,0.16)" stroke="rgba(198,151,50,0.50)"/>' +
-            '<text x="85" y="66" text-anchor="middle" fill="#F3ECE4" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="900">MESSI · 10</text>' +
           '</svg>'
         }
       ];
@@ -13336,6 +14809,7 @@
         'sobre-mi': false,
         trabajos: false,
         preimpresion: false,
+        camisetas: false,
         'marcas-strip': false,
         'resenas-strip': false,
         formacion: false,
@@ -13615,7 +15089,7 @@
         var menuBtn = document.getElementById('menu-toggle');
         var drawer = document.getElementById('mobile-drawer');
         var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link[data-section]'));
-        var sectionIds = ['hero', 'sobre-mi', 'trabajos', 'marcas-strip', 'preimpresion', 'formacion', 'certificaciones', 'contacto', 'valoracion', 'resenas-strip'];
+        var sectionIds = ['hero', 'sobre-mi', 'trabajos', 'marcas-strip', 'preimpresion', 'camisetas', 'formacion', 'certificaciones', 'contacto', 'valoracion', 'resenas-strip'];
 
         if (menuBtn && drawer) {
           menuBtn.addEventListener('click', function () {
@@ -18264,9 +19738,16 @@
             }
 
             var isDenseOrbit = count > 10;
-            var op = isHovered ? 1 : (isFrontHalf ? 1 : (g.isSmall ? (0.22 + (depth / 0.5) * 0.46) : (isDenseOrbit ? (0.34 + (depth / 0.5) * 0.52) : (0.58 + (depth / 0.5) * 0.36))));
-            var blurPx = (g.isSmall || isHovered || isFrontHalf) ? 0 : (1 - depth / 0.5) * (isDenseOrbit ? 2.1 : 1.4);
-            var bright = isHovered ? 1.06 : (isFrontHalf ? (0.90 + (depth - 0.5) * 0.20) : (0.56 + (depth / 0.5) * 0.30));
+            var isVeryDenseOrbit = count > 18;
+            var op = isHovered
+              ? 1
+              : (isFrontHalf
+                ? (isVeryDenseOrbit ? (0.78 + (depth - 0.5) * 0.44) : 1)
+                : (g.isSmall
+                  ? (isVeryDenseOrbit ? (0.12 + (depth / 0.5) * 0.34) : (0.22 + (depth / 0.5) * 0.46))
+                  : (isVeryDenseOrbit ? (0.16 + (depth / 0.5) * 0.52) : (isDenseOrbit ? (0.34 + (depth / 0.5) * 0.52) : (0.58 + (depth / 0.5) * 0.36)))));
+            var blurPx = (g.isSmall || isHovered || isFrontHalf) ? 0 : (1 - depth / 0.5) * (isVeryDenseOrbit ? 2.4 : (isDenseOrbit ? 2.1 : 1.4));
+            var bright = isHovered ? 1.06 : (isFrontHalf ? (0.86 + (depth - 0.5) * 0.28) : (0.50 + (depth / 0.5) * 0.30));
 
             card.style.zIndex = String(zIdx);
             card.style.pointerEvents = depth < 0.20 ? 'none' : 'auto';
@@ -19159,6 +20640,417 @@
         document.addEventListener('visibilitychange', ensurePrepressRunning);
         ensurePrepressRunning();
         fetchPrepressFromGitHub();
+      }
+
+      /* -----------------------------------------------------------------------
+         8B. DISEÑO DE CAMISETAS: ROTACIÓN INTERCALADA EN ESCENARIO NEGRO PURO
+         ----------------------------------------------------------------------- */
+      var JERSEY_SHOWCASE = [
+        {
+          file: '3_4 (1).webp',
+          team: 'La Manada',
+          title: { es: 'La Manada · Edición Titular', en: 'La Manada · Home Edition' },
+          angle: { es: 'VISTA 3/4 · NEGRO & CELESTE', en: '3/4 VIEW · BLACK & CYAN' },
+          meta: { es: 'Base negra con guarda geométrica vertical y vivos celestes · Sponsor Quilmes', en: 'Matte black base with vertical geometric motif & cyan pinstripes · Quilmes' },
+          palette: ['#0E0E10', '#1EA7E1', '#383A3E', '#FFFFFF'],
+          glow: 'radial-gradient(circle, rgba(30, 167, 225, 0.55) 0%, transparent 72%)',
+          isAlpha: false
+        },
+        {
+          file: 'FRONTAL.webp',
+          team: 'Old School FC',
+          title: { es: 'Old School FC · Edición Dorada', en: 'Old School FC · Gold Edition' },
+          angle: { es: 'FRENTE · BLANCO & ORO', en: 'FRONT · WHITE & GOLD' },
+          meta: { es: 'Escudo león coronado, paneles dorados laterales y sponsor Gym Old School', en: 'Crowned lion crest, golden side panels, and Gym Old School sponsor' },
+          palette: ['#F4F4F4', '#B79333', '#222222', '#E2C97E'],
+          glow: 'radial-gradient(circle, rgba(196, 158, 56, 0.52) 0%, transparent 72%)',
+          isAlpha: false
+        },
+        {
+          file: 'FRONTAL (2).webp',
+          team: 'San Francisco FC',
+          title: { es: 'San Francisco FC · Titular', en: 'San Francisco FC · Home Kit' },
+          angle: { es: 'FRENTE · NEGRO & ROJO', en: 'FRONT · BLACK & CRIMSON' },
+          meta: { es: 'Trama tipográfica diagonal "San Francisco", escudo circular y paleta #CC1417', en: 'Diagonal typographic pattern, circular crest, and #CC1417 crimson accents' },
+          palette: ['#CC1417', '#0D0D0D', '#FFFFFF', '#7A0D10'],
+          glow: 'radial-gradient(circle, rgba(204, 20, 23, 0.58) 0%, transparent 72%)',
+          isAlpha: false
+        },
+        {
+          file: 'FRONTAL (1).webp',
+          team: 'San Francis FC',
+          title: { es: 'San Francis FC · Alternativa', en: 'San Francis FC · Away Kit' },
+          angle: { es: 'FRENTE · DEGRADÉ ROJO-AZUL', en: 'FRONT · RED-TO-BLUE SASH' },
+          meta: { es: 'Textura orgánica oscura con banda degradada rojo-azul y sponsor Don Albert', en: 'Dark tonal texture with red-to-blue chest gradient and Don Albert sponsor' },
+          palette: ['#D92B48', '#2A80C9', '#121214', '#FFFFFF'],
+          glow: 'radial-gradient(circle, rgba(128, 72, 186, 0.54) 0%, transparent 72%)',
+          isAlpha: false
+        },
+        {
+          file: 'FRONTAL (3).webp',
+          team: 'La Manada',
+          title: { es: 'La Manada · Edición Alternativa', en: 'La Manada · Away Edition' },
+          angle: { es: 'FRENTE · BLANCO, AZUL & ORO', en: 'FRONT · WHITE, NAVY & GOLD' },
+          meta: { es: 'Base blanca a bastones sutiles con franja azul marina y guarda dorada Velmart', en: 'Crisp white pinstripes with navy chest band, gold trim, and Velmart mark' },
+          palette: ['#FFFFFF', '#183673', '#B59643', '#141A24'],
+          glow: 'radial-gradient(circle, rgba(46, 102, 204, 0.48) 0%, transparent 72%)',
+          isAlpha: true
+        },
+        {
+          file: 'ESPALDA.webp',
+          team: 'Old School FC',
+          title: { es: 'Old School FC · Edición Dorada', en: 'Old School FC · Gold Edition' },
+          angle: { es: 'ESPALDA · DORSAL 10', en: 'BACK · NUMBER 10' },
+          meta: { es: 'Tipografía numérica custom en oro mate, parches en mangas y sponsor inferior', en: 'Custom matte-gold dorsal numbering, sleeve patches, and lower-back mark' },
+          palette: ['#F4F4F4', '#B79333', '#222222', '#E2C97E'],
+          glow: 'radial-gradient(circle, rgba(196, 158, 56, 0.50) 0%, transparent 72%)',
+          isAlpha: false
+        },
+        {
+          file: 'ESPALDA (2).webp',
+          team: 'San Francisco FC',
+          title: { es: 'San Francisco FC · Titular', en: 'San Francisco FC · Home Kit' },
+          angle: { es: 'ESPALDA · DORSAL 9', en: 'BACK · NUMBER 9' },
+          meta: { es: 'Número geométrico rojo sangre, trama tipográfica trasera y recorte en arco', en: 'Bold crimson geometric numeral, full back typographic weave, and curved panels' },
+          palette: ['#CC1417', '#0D0D0D', '#FFFFFF', '#7A0D10'],
+          glow: 'radial-gradient(circle, rgba(204, 20, 23, 0.56) 0%, transparent 72%)',
+          isAlpha: false
+        },
+        {
+          file: 'ESPALDA +.webp',
+          team: 'La Manada',
+          title: { es: 'La Manada · Edición Titular', en: 'La Manada · Home Edition' },
+          angle: { es: 'ESPALDA · DORSAL 5', en: 'BACK · NUMBER 5' },
+          meta: { es: 'Continuidad de bastones geométricos oscuros, filetes celestes y dorsal blanco', en: 'Continuous dark geometric stripes, cyan accents, and crisp white dorsal numeral' },
+          palette: ['#0E0E10', '#1EA7E1', '#FFFFFF', '#383A3E'],
+          glow: 'radial-gradient(circle, rgba(30, 167, 225, 0.54) 0%, transparent 72%)',
+          isAlpha: false
+        },
+        {
+          file: '3_4.webp',
+          team: 'San Francis FC',
+          title: { es: 'San Francis FC · Alternativa', en: 'San Francis FC · Away Kit' },
+          angle: { es: 'VISTA 3/4 · DETALLE MANGAS', en: '3/4 VIEW · SLEEVE DETAIL' },
+          meta: { es: 'Destellos rojos y celestes en hombros con parche de radio en manga izquierda', en: 'Red & cyan shoulder accents paired with left-sleeve media sponsor patch' },
+          palette: ['#D92B48', '#2A80C9', '#121214', '#FFFFFF'],
+          glow: 'radial-gradient(circle, rgba(42, 128, 201, 0.52) 0%, transparent 72%)',
+          isAlpha: false
+        },
+        {
+          file: 'LATERAL.webp',
+          team: 'Old School FC',
+          title: { es: 'Old School FC · Edición Dorada', en: 'Old School FC · Gold Edition' },
+          angle: { es: 'VISTA 3/4 · PANELES ORO', en: '3/4 VIEW · GOLD PANELS' },
+          meta: { es: 'Recortes anatómicos laterales dorados y detalle de insignia circular en manga', en: 'Anatomical golden side curves and circular sponsor insignia on sleeve' },
+          palette: ['#F4F4F4', '#B79333', '#222222', '#E2C97E'],
+          glow: 'radial-gradient(circle, rgba(196, 158, 56, 0.50) 0%, transparent 72%)',
+          isAlpha: false
+        },
+        {
+          file: 'colores.webp',
+          team: 'La Manada',
+          title: { es: 'La Manada · Ficha Cromática', en: 'La Manada · Color Spec' },
+          angle: { es: 'FRENTE · PALETA CMYK / RGB', en: 'FRONT · CMYK / RGB SPEC' },
+          meta: { es: 'Calibración técnica de tintas (#266EA3 · #343434 · #000001) lista para taller', en: 'Press-calibrated ink specification (#266EA3 · #343434 · #000001) ready to print' },
+          palette: ['#266EA3', '#343434', '#080808', '#FFFFFF'],
+          glow: 'radial-gradient(circle, rgba(38, 110, 163, 0.56) 0%, transparent 72%)',
+          isAlpha: false
+        },
+        {
+          file: 'LATERAL (1).webp',
+          team: 'San Francisco FC',
+          title: { es: 'San Francisco FC · Titular', en: 'San Francisco FC · Home Kit' },
+          angle: { es: 'VISTA 3/4 · CORTE ROJO', en: '3/4 VIEW · CRIMSON CUT' },
+          meta: { es: 'Perspectiva lateral destacando mangas negras, puños rojos y detalle de textura', en: 'Angled studio view highlighting black sleeves, red cuffs, and tonal typography' },
+          palette: ['#CC1417', '#0D0D0D', '#FFFFFF', '#7A0D10'],
+          glow: 'radial-gradient(circle, rgba(204, 20, 23, 0.54) 0%, transparent 72%)',
+          isAlpha: false
+        },
+        {
+          file: 'ESPALDA (1).webp',
+          team: 'San Francis FC',
+          title: { es: 'San Francis FC · Alternativa', en: 'San Francis FC · Away Kit' },
+          angle: { es: 'ESPALDA · DORSAL 10', en: 'BACK · NUMBER 10' },
+          meta: { es: 'Dorsal blanco contorneado de alta lectura, nombre del club y sponsors integrados', en: 'High-visibility outlined white numeral with club typography and lower sponsor' },
+          palette: ['#D92B48', '#2A80C9', '#121214', '#FFFFFF'],
+          glow: 'radial-gradient(circle, rgba(128, 72, 186, 0.50) 0%, transparent 72%)',
+          isAlpha: false
+        },
+        {
+          file: 'ESPALDA (3).webp',
+          team: 'La Manada',
+          title: { es: 'La Manada · Edición Alternativa', en: 'La Manada · Away Edition' },
+          angle: { es: 'ESPALDA · DORSAL 10 & LOBO', en: 'BACK · NUMBER 10 & WOLF' },
+          meta: { es: 'Detalle de escudo del lobo en la nuca y tipografía dorsal negra de alto contraste', en: 'Wolf crest emblem at the collar nape with crisp high-contrast black numbering' },
+          palette: ['#FFFFFF', '#183673', '#121212', '#B59643'],
+          glow: 'radial-gradient(circle, rgba(46, 102, 204, 0.46) 0%, transparent 72%)',
+          isAlpha: true
+        }
+      ];
+
+      var jerseyState = {
+        idx: 0,
+        isPaused: false,
+        isHovered: false,
+        modalOpen: false,
+        timer: null,
+        durationMs: 3600
+      };
+
+      function jumpToJerseyContact(kitName) {
+        var contacto = document.getElementById('contacto');
+        var chips = document.querySelectorAll('#service-chips .service-chip');
+        chips.forEach(function (c) {
+          var isOther = c.getAttribute('data-service') === 'Impresión / Otro';
+          c.classList.toggle('is-active', isOther);
+          if (isOther) state.selectedService = c.textContent.trim();
+        });
+        var msgInput = document.getElementById('c-msg');
+        if (msgInput) {
+          msgInput.value = state.lang === 'en'
+            ? 'Hi! I would love to design custom jerseys for my team' + (kitName ? ' (inspired by ' + kitName + ')' : '') + '.'
+            : '¡Hola! Quiero consultar por diseño de camisetas personalizadas para mi equipo' + (kitName ? ' (estilo ' + kitName + ')' : '') + '.';
+        }
+        if (contacto) contacto.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function renderJerseyMeta() {
+        var item = JERSEY_SHOWCASE[jerseyState.idx];
+        if (!item) return;
+        var lang = state.lang || 'es';
+        var total = JERSEY_SHOWCASE.length;
+        var numStr = jerseyState.idx < 9 ? '0' + (jerseyState.idx + 1) : String(jerseyState.idx + 1);
+        var totStr = total < 10 ? '0' + total : String(total);
+
+        var angleEl = document.getElementById('jersey-live-angle');
+        var counterEl = document.getElementById('jersey-counter');
+        var titleEl = document.getElementById('jersey-live-title');
+        var metaEl = document.getElementById('jersey-live-meta');
+        var swatchesEl = document.getElementById('jersey-live-swatches');
+        var glowEl = document.getElementById('jersey-stage-glow');
+        var teamEl = document.getElementById('jersey-stage-team');
+        var dotEl = document.getElementById('jersey-view-dot');
+        var pIcon = document.getElementById('jersey-pause-icon');
+        var pLbl = document.getElementById('jersey-pause-label');
+
+        if (angleEl) angleEl.textContent = item.angle[lang] || item.angle.es;
+        if (counterEl) counterEl.textContent = numStr + ' / ' + totStr;
+        if (titleEl) titleEl.textContent = item.title[lang] || item.title.es;
+        if (metaEl) metaEl.textContent = item.meta[lang] || item.meta.es;
+        if (teamEl) teamEl.textContent = item.team.toUpperCase();
+        if (glowEl) glowEl.style.background = item.glow;
+        if (swatchesEl) {
+          swatchesEl.innerHTML = item.palette.map(function (hex) {
+            return '<span class="jersey-swatch-dot" style="background:' + escapeHtml(hex) + ';" title="' + escapeHtml(hex) + '"></span>';
+          }).join('');
+        }
+        if (dotEl) dotEl.classList.toggle('is-paused', jerseyState.isPaused || jerseyState.isHovered);
+        if (pIcon) pIcon.textContent = jerseyState.isPaused ? '▶' : '❚❚';
+        if (pLbl) pLbl.textContent = jerseyState.isPaused ? t('work.play') : t('work.pause');
+
+        if (jerseyState.modalOpen) {
+          syncJerseyModalContent();
+        }
+      }
+
+      function restartJerseyProgress() {
+        var fill = document.getElementById('jersey-progress-fill');
+        if (!fill) return;
+        fill.style.transition = 'none';
+        fill.style.width = '0%';
+        void fill.offsetWidth;
+        if (!jerseyState.isPaused && !jerseyState.isHovered && !jerseyState.modalOpen && sectionVisible.camisetas) {
+          fill.style.transition = 'width ' + jerseyState.durationMs + 'ms linear';
+          fill.style.width = '100%';
+        }
+      }
+
+      function setJerseySlide(nextIdx) {
+        var total = JERSEY_SHOWCASE.length;
+        if (!total) return;
+        var prevIdx = jerseyState.idx;
+        var safeIdx = ((nextIdx % total) + total) % total;
+        jerseyState.idx = safeIdx;
+
+        var slides = document.querySelectorAll('#jersey-slides-host .jersey-slide');
+        slides.forEach(function (sl, i) {
+          var isAct = i === safeIdx;
+          var isExit = i === prevIdx && prevIdx !== safeIdx;
+          sl.classList.toggle('is-active', isAct);
+          sl.classList.toggle('is-exiting', isExit);
+        });
+
+        var dots = document.querySelectorAll('#jersey-dots .jersey-dot-btn');
+        dots.forEach(function (d, i) {
+          d.classList.toggle('is-active', i === safeIdx);
+          d.setAttribute('aria-selected', i === safeIdx ? 'true' : 'false');
+        });
+
+        renderJerseyMeta();
+        restartJerseyProgress();
+      }
+
+      function syncJerseyModalContent() {
+        var item = JERSEY_SHOWCASE[jerseyState.idx];
+        if (!item) return;
+        var lang = state.lang || 'es';
+        var total = JERSEY_SHOWCASE.length;
+        var numStr = jerseyState.idx < 9 ? '0' + (jerseyState.idx + 1) : String(jerseyState.idx + 1);
+        var totStr = total < 10 ? '0' + total : String(total);
+        var img = document.getElementById('jm-img');
+        var badge = document.getElementById('jm-badge');
+        var title = document.getElementById('jm-title');
+        if (img) {
+          img.src = encodeLocalPath('Diseño de camisetas/' + item.file);
+          img.alt = item.title[lang] || item.title.es;
+        }
+        if (badge) badge.textContent = numStr + ' / ' + totStr + ' · ' + (item.angle[lang] || item.angle.es);
+        if (title) title.textContent = item.title[lang] || item.title.es;
+      }
+
+      function openJerseyModal(idx) {
+        if (typeof idx === 'number') setJerseySlide(idx);
+        jerseyState.modalOpen = true;
+        syncJerseyModalContent();
+        var modal = document.getElementById('jersey-modal');
+        if (modal) modal.classList.add('is-open');
+        restartJerseyProgress();
+      }
+
+      function closeJerseyModal() {
+        jerseyState.modalOpen = false;
+        var modal = document.getElementById('jersey-modal');
+        if (modal) modal.classList.remove('is-open');
+        restartJerseyProgress();
+      }
+
+      function initJerseyShowcase() {
+        var host = document.getElementById('jersey-slides-host');
+        var dotsHost = document.getElementById('jersey-dots');
+        var stage = document.getElementById('jersey-stage');
+        var prevBtn = document.getElementById('jersey-prev-btn');
+        var nextBtn = document.getElementById('jersey-next-btn');
+        var pauseBtn = document.getElementById('jersey-pause-btn');
+        var zoomBtn = document.getElementById('jersey-zoom-btn');
+        var consultBtn = document.getElementById('jersey-consult-btn');
+        var modal = document.getElementById('jersey-modal');
+        var jmClose = document.getElementById('jm-close');
+        var jmPrev = document.getElementById('jm-prev');
+        var jmNext = document.getElementById('jm-next');
+        var jmQuote = document.getElementById('jm-quote-btn');
+        if (!host || !dotsHost) return;
+
+        host.innerHTML = JERSEY_SHOWCASE.map(function (item, i) {
+          var src = encodeLocalPath('Diseño de camisetas/' + item.file);
+          var cls = item.isAlpha ? 'jersey-slide-img is-alpha-cutout' : 'jersey-slide-img is-studio-blend';
+          return '<div class="jersey-slide' + (i === 0 ? ' is-active' : '') + '">' +
+            '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(item.title.es) + '" class="' + cls + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '" decoding="async" />' +
+          '</div>';
+        }).join('');
+
+        dotsHost.innerHTML = JERSEY_SHOWCASE.map(function (item, i) {
+          return '<button type="button" class="jersey-dot-btn' + (i === 0 ? ' is-active' : '') + '" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') + '" aria-label="' + escapeHtml(item.title.es) + '" data-j-idx="' + i + '"></button>';
+        }).join('');
+
+        dotsHost.querySelectorAll('.jersey-dot-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setJerseySlide(Number(btn.getAttribute('data-j-idx')));
+            resetJerseyTimer();
+          });
+        });
+
+        function resetJerseyTimer() {
+          clearInterval(jerseyState.timer);
+          jerseyState.timer = setInterval(function () {
+            if (jerseyState.isPaused || jerseyState.isHovered || jerseyState.modalOpen || document.hidden || !sectionVisible.camisetas) return;
+            setJerseySlide(jerseyState.idx + 1);
+          }, jerseyState.durationMs);
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', function () { setJerseySlide(jerseyState.idx - 1); resetJerseyTimer(); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { setJerseySlide(jerseyState.idx + 1); resetJerseyTimer(); });
+        if (pauseBtn) {
+          pauseBtn.addEventListener('click', function () {
+            jerseyState.isPaused = !jerseyState.isPaused;
+            renderJerseyMeta();
+            restartJerseyProgress();
+          });
+        }
+        if (zoomBtn) zoomBtn.addEventListener('click', function () { openJerseyModal(jerseyState.idx); });
+        if (consultBtn) {
+          consultBtn.addEventListener('click', function () {
+            var cur = JERSEY_SHOWCASE[jerseyState.idx];
+            jumpToJerseyContact(cur ? (cur.title[state.lang] || cur.title.es) : '');
+          });
+        }
+
+        if (stage) {
+          stage.addEventListener('mouseenter', function () {
+            jerseyState.isHovered = true;
+            renderJerseyMeta();
+            restartJerseyProgress();
+          });
+          stage.addEventListener('mouseleave', function () {
+            jerseyState.isHovered = false;
+            renderJerseyMeta();
+            restartJerseyProgress();
+          });
+          stage.addEventListener('click', function () { openJerseyModal(jerseyState.idx); });
+          stage.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openJerseyModal(jerseyState.idx);
+            }
+          });
+
+          var jTouchX = 0;
+          var jTouchY = 0;
+          stage.addEventListener('touchstart', function (e) {
+            if (!e.touches || !e.touches.length) return;
+            jTouchX = e.touches[0].clientX;
+            jTouchY = e.touches[0].clientY;
+          }, { passive: true });
+          stage.addEventListener('touchend', function (e) {
+            if (!e.changedTouches || !e.changedTouches.length) return;
+            var dx = e.changedTouches[0].clientX - jTouchX;
+            var dy = e.changedTouches[0].clientY - jTouchY;
+            if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+              setJerseySlide(jerseyState.idx + (dx < 0 ? 1 : -1));
+              resetJerseyTimer();
+            }
+          }, { passive: true });
+        }
+
+        if (jmClose) jmClose.addEventListener('click', closeJerseyModal);
+        if (modal) {
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeJerseyModal();
+          });
+        }
+        if (jmPrev) jmPrev.addEventListener('click', function () { setJerseySlide(jerseyState.idx - 1); syncJerseyModalContent(); });
+        if (jmNext) jmNext.addEventListener('click', function () { setJerseySlide(jerseyState.idx + 1); syncJerseyModalContent(); });
+        if (jmQuote) {
+          jmQuote.addEventListener('click', function () {
+            var cur = JERSEY_SHOWCASE[jerseyState.idx];
+            closeJerseyModal();
+            jumpToJerseyContact(cur ? (cur.title[state.lang] || cur.title.es) : '');
+          });
+        }
+
+        window.addEventListener('keydown', function (e) {
+          if (!jerseyState.modalOpen) return;
+          if (e.key === 'Escape') closeJerseyModal();
+          if (e.key === 'ArrowLeft') { setJerseySlide(jerseyState.idx - 1); syncJerseyModalContent(); }
+          if (e.key === 'ArrowRight') { setJerseySlide(jerseyState.idx + 1); syncJerseyModalContent(); }
+        });
+
+        onSectionVisibility('camisetas', function (vis) {
+          if (vis) restartJerseyProgress();
+        });
+
+        renderJerseyMeta();
+        restartJerseyProgress();
+        resetJerseyTimer();
       }
 
       /* -----------------------------------------------------------------------
@@ -20596,6 +22488,7 @@
         renderFilters();
         renderProjects();
         renderPrepressGallery();
+        renderJerseyMeta();
         renderReviewsMarquee();
         renderCertifications();
         if (window.__renderFeedbackNotes) window.__renderFeedbackNotes();
@@ -20629,6 +22522,7 @@
         initHeroVintageTVs();
         initShowcaseControls();
         initPrepressGallery();
+        initJerseyShowcase();
         renderBrandsMarquee();
         initCertsMotion();
         initModals();
@@ -20672,6 +22566,7 @@
         'corredor-3d': 'Deslizá la ruedita para recorrer el pasillo 3D hacia mis proyectos. 🌀',
         trabajos: '¿Te gustó algún estilo? ¡Charlamos tu proyecto por WhatsApp!',
         preimpresion: 'CMYK, demasías y corte perfecto: tus archivos salen listos para imprenta. 🖨️',
+        camisetas: 'Camisetas deportivas 100% personalizadas: escudos, tramas y dorsales listos para sublimar. ⚽🔥',
         'marcas-strip': 'Marcas, emprendimientos y personas que ya confiaron en mi trabajo. ✨',
         'resenas-strip': '¡Mirá lo que dicen quienes ya confiaron en mi trabajo! 💬✨',
         formacion: 'Licenciatura en Diseño Gráfico (UNSTA) y Diplomatura en redes en curso. ¡Siempre sumando criterio! 🎓',
@@ -20685,6 +22580,7 @@
         'corredor-3d': 'Scroll the wheel to travel through the 3D corridor into my projects. 🌀',
         trabajos: 'Like what you see? Let’s chat about your project on WhatsApp!',
         preimpresion: 'CMYK, bleeds & crisp cuts: artwork built print-ready from day one. 🖨️',
+        camisetas: '100% custom matchday jerseys: bespoke crests, patterns & numbering ready for sublimation! ⚽🔥',
         'marcas-strip': 'Brands, ventures, and people with a distinct visual identity. ✨',
         'resenas-strip': 'See what clients say about working together! 💬✨',
         formacion: 'Pursuing my Graphic Design degree at UNSTA plus Social Media diploma! 🎓',
