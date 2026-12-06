@@ -1799,15 +1799,20 @@
         font-size: 13px;
         line-height: 1.44;
         margin-top: 8px;
+        text-shadow: 0 2px 12px rgba(4, 2, 10, 0.88);
       }
       .hero-subject-depth {
-        padding-bottom: 1vh;
+        padding-bottom: 5vh;
         align-items: flex-end;
       }
       .hero-subject-frame {
-        height: min(71vh, 575px);
+        height: min(82vh, 690px);
+        max-width: none;
       }
       .hero-subject-img {
+        max-width: none;
+        width: auto;
+        height: 100%;
         filter: brightness(1.01) contrast(1.04) saturate(1.02) drop-shadow(0 10px 16px rgba(0, 0, 0, 0.46));
       }
       .orbit-card {
@@ -4882,39 +4887,6 @@
       margin-top: 2px;
     }
 
-    @media (max-width: 768px) {
-      .prepress-specs-bar {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .prepress-spec-pill {
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
-        gap: 6px;
-        padding: 10px 10px 11px;
-        border-radius: 13px;
-        min-height: 102px;
-      }
-      .prepress-spec-icon {
-        width: auto;
-        min-width: 40px;
-        height: 24px;
-        padding: 0 7px;
-        border-radius: 7px;
-        font-size: 9px;
-      }
-      .prepress-spec-title {
-        font-size: 11.8px;
-        line-height: 1.18;
-      }
-      .prepress-spec-sub {
-        font-size: 10px;
-        line-height: 1.32;
-        margin-top: 2px;
-      }
-    }
-
     .prepress-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -5269,6 +5241,102 @@
     .prepress-cta-btn:hover {
       transform: translateY(-2px);
       box-shadow: 0 14px 30px -10px rgba(208, 255, 0, 0.80);
+    }
+
+    @media (max-width: 768px) {
+      .prepress-section {
+        padding: 56px 0 60px;
+      }
+      .prepress-section .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .prepress-split {
+        gap: 18px;
+      }
+      .prepress-left-col {
+        gap: 12px;
+      }
+      .prepress-header-row {
+        gap: 10px;
+      }
+      .prepress-sub {
+        font-size: 13.5px;
+        line-height: 1.48;
+        margin-top: 8px;
+      }
+      .cmyk-register-badge {
+        padding: 6px 11px;
+        font-size: 9.5px;
+        gap: 7px;
+      }
+      .prepress-specs-bar {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .prepress-spec-pill {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        justify-content: flex-start;
+        gap: 5px;
+        padding: 8px 3px 9px;
+        border-radius: 11px;
+        min-height: 0;
+      }
+      .prepress-spec-pill > div {
+        min-width: 0;
+        width: 100%;
+      }
+      .prepress-spec-icon {
+        width: auto;
+        min-width: 36px;
+        height: 20px;
+        padding: 0 5px;
+        border-radius: 6px;
+        font-size: 8.2px;
+        letter-spacing: 0.02em;
+      }
+      .prepress-spec-title {
+        font-size: 9.8px;
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+        overflow-wrap: break-word;
+      }
+      .prepress-spec-sub {
+        display: none;
+      }
+      .prepress-toolbar {
+        padding: 8px 10px;
+        gap: 7px;
+        border-radius: 12px;
+      }
+      .prepress-status {
+        font-size: 11.2px;
+        gap: 7px;
+      }
+      .prepress-ctrl-btn {
+        height: 29px;
+        padding: 0 10px;
+        font-size: 11px;
+      }
+      .prepress-cta-banner {
+        padding: 14px 15px;
+        gap: 10px;
+        border-radius: 15px;
+      }
+      .prepress-cta-title {
+        font-size: 1rem;
+        line-height: 1.22;
+      }
+      .prepress-cta-sub {
+        font-size: 11.8px;
+        line-height: 1.38;
+      }
+      .prepress-cta-btn {
+        padding: 9px 15px;
+        font-size: 12px;
+      }
     }
 
     .lightbox-panel {
@@ -13686,9 +13754,9 @@
           var ox = heroOrbitOffset.x;
           var oy = heroOrbitOffset.y - sp * 18;
           var cx = (isSmall ? w * 0.50 : w * 0.50) + ox;
-          var cy = (isSmall ? h * 0.56 : h * 0.54) + oy;
-          var rx = (isSmall ? Math.min(w * 0.29, 108) : Math.min(w * 0.185, 248)) * orbitZoom;
-          var ry = Math.round(rx * (isSmall ? 0.36 : 0.48));
+          var cy = (isSmall ? h * 0.43 : h * 0.54) + oy;
+          var rx = (isSmall ? Math.min(w * 0.36, 140) : Math.min(w * 0.185, 248)) * orbitZoom;
+          var ry = Math.round(rx * (isSmall ? 0.40 : 0.48));
           var tiltDeg = -7 + sp * 4.5;
           var tilt = tiltDeg * (Math.PI / 180);
           var cosT = Math.cos(tilt);
