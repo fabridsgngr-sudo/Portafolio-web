@@ -4882,6 +4882,39 @@
       margin-top: 2px;
     }
 
+    @media (max-width: 768px) {
+      .prepress-specs-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .prepress-spec-pill {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 6px;
+        padding: 10px 10px 11px;
+        border-radius: 13px;
+        min-height: 102px;
+      }
+      .prepress-spec-icon {
+        width: auto;
+        min-width: 40px;
+        height: 24px;
+        padding: 0 7px;
+        border-radius: 7px;
+        font-size: 9px;
+      }
+      .prepress-spec-title {
+        font-size: 11.8px;
+        line-height: 1.18;
+      }
+      .prepress-spec-sub {
+        font-size: 10px;
+        line-height: 1.32;
+        margin-top: 2px;
+      }
+    }
+
     .prepress-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -7197,7 +7230,8 @@
 
     @media (max-width: 420px) {
       .socials-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
       }
     }
 
@@ -7339,6 +7373,136 @@
     .field-textarea {
       resize: vertical;
       min-height: 68px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-phone-stage {
+        min-height: 0;
+        height: auto;
+        padding: 6px 0 10px;
+      }
+      .phone-ambient-glow {
+        width: 240px;
+        height: 260px;
+        filter: blur(22px);
+      }
+      .phone-3d-wrap {
+        animation: none;
+      }
+      .phone-3d-shell {
+        width: min(246px, 68vw);
+        height: 396px;
+        border-radius: 34px;
+        padding: 8px;
+        box-shadow:
+          0 22px 44px -16px rgba(13, 3, 20, 0.72),
+          0 10px 22px -10px rgba(129, 22, 224, 0.38),
+          inset 0 1px 1px rgba(255, 255, 255, 0.22);
+      }
+      .phone-3d-shell::before {
+        top: 76px;
+        height: 30px;
+        box-shadow: 0 40px 0 rgba(168, 85, 247, 0.32);
+      }
+      .phone-3d-shell::after {
+        top: 94px;
+        height: 44px;
+      }
+      .phone-screen {
+        border-radius: 26px;
+      }
+      .phone-statusbar {
+        padding: 7px 14px 4px;
+        font-size: 8.5px;
+      }
+      .phone-island {
+        width: 58px;
+        height: 15px;
+        padding-right: 5px;
+      }
+      .phone-island::after {
+        width: 5px;
+        height: 5px;
+      }
+      .phone-chat-head {
+        margin: 2px 8px 0;
+        padding: 6px 9px;
+        border-radius: 12px;
+        gap: 7px;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(20, 12, 32, 0.92);
+      }
+      .phone-chat-avatar {
+        width: 26px;
+        height: 26px;
+        font-size: 10.5px;
+      }
+      .phone-online-dot {
+        width: 7px;
+        height: 7px;
+      }
+      .phone-chat-name {
+        font-size: 11px;
+      }
+      .phone-chat-status {
+        font-size: 8.8px;
+      }
+      .phone-chat-body {
+        padding: 8px 8px 5px;
+        gap: 5px;
+      }
+      .chat-msg {
+        padding: 6px 9px;
+        font-size: 10px;
+        line-height: 1.32;
+      }
+      .chat-msg-meta {
+        font-size: 7.5px;
+        margin-top: 2px;
+      }
+      .phone-chat-bar {
+        margin: 4px 8px 8px;
+        padding: 4px 5px 4px 10px;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+      .phone-bar-placeholder {
+        font-size: 9.5px;
+      }
+      .phone-send-pill {
+        width: 22px;
+        height: 22px;
+        font-size: 10px;
+      }
+      .phone-home-bar {
+        width: 82px;
+        height: 3px;
+        margin-bottom: 6px;
+      }
+      .social-pill {
+        padding: 7px 8px;
+        font-size: 10.5px;
+      }
+      .composer-card {
+        padding: 16px 15px;
+        border-radius: 18px;
+      }
+      .composer-head {
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+      }
+      .field-group {
+        margin-bottom: 9px;
+      }
+      .field-input,
+      .field-textarea {
+        padding: 8.5px 11px;
+        font-size: 12.8px;
+      }
+      .field-textarea {
+        min-height: 54px;
+      }
     }
 
     .service-chips {
