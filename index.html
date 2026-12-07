@@ -5349,12 +5349,13 @@
 
     /* =========================================================================
        5C. SECCIÓN 4 — DISEÑO DE CAMISETAS / INDUMENTARIA DEPORTIVA (#camisetas)
-       Escenario negro puro #000000 a ventana completa con rotación intercalada
+       Estudio degradado gris carbón a negro profundo con camisetas recortadas flotantes
        ========================================================================= */
     .jersey-section {
       position: relative;
       z-index: 16;
-      background: #000000;
+      background:
+        radial-gradient(ellipse 62% 72% at 68% 52%, #2B2D32 0%, #1D1F23 28%, #111216 56%, #08080A 82%, #030304 100%);
       color: #EFF8FF;
       overflow: hidden;
       min-height: 92vh;
@@ -5371,9 +5372,20 @@
       inset: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 46% 52% at 72% 50%, rgba(187, 239, 31, 0.045) 0%, transparent 72%),
-        radial-gradient(ellipse 40% 42% at 14% 20%, rgba(129, 22, 224, 0.06) 0%, transparent 68%);
+        radial-gradient(ellipse 46% 52% at 68% 50%, rgba(255, 255, 255, 0.045) 0%, transparent 72%),
+        radial-gradient(ellipse 38% 44% at 12% 18%, rgba(129, 22, 224, 0.06) 0%, transparent 68%);
       z-index: 0;
+    }
+
+    .jersey-section::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+      z-index: 1;
     }
 
     .jersey-section .container {
@@ -5643,7 +5655,7 @@
       box-shadow: 0 18px 36px -10px rgba(208, 255, 0, 0.85);
     }
 
-    /* Escenario protagonista de camiseta a ventana completa en negro puro #000000 */
+    /* Escenario protagonista de camiseta flotante sobre el degradado de estudio */
     .jersey-stage-col {
       position: relative;
       min-width: 0;
@@ -5657,23 +5669,23 @@
       position: relative;
       width: 100%;
       height: clamp(500px, 78vh, 760px);
-      background: #000000;
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: zoom-in;
-      overflow: hidden;
+      overflow: visible;
       border-radius: 24px;
       touch-action: pan-y;
     }
 
     .jersey-stage-glow {
       position: absolute;
-      inset: 8% 10%;
+      inset: 6% 8%;
       border-radius: 50%;
       pointer-events: none;
-      opacity: 0.22;
-      filter: blur(72px);
+      opacity: 0.24;
+      filter: blur(78px);
       transition: background 0.9s ease, opacity 0.6s ease;
       z-index: 1;
     }
@@ -5692,7 +5704,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 12px 34px;
+      padding: 8px 8px 36px;
       opacity: 0;
       pointer-events: none;
       transform: translate3d(0, 18px, 0) scale(0.955);
@@ -5723,16 +5735,13 @@
       display: block;
       user-select: none;
       -webkit-user-drag: none;
+      filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.78));
       animation: jerseyFloat 5.2s ease-in-out infinite;
     }
 
-    .jersey-slide-img.is-studio-blend {
-      -webkit-mask-image: radial-gradient(ellipse 74% 86% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.72) 74%, transparent 96%);
-      mask-image: radial-gradient(ellipse 74% 86% at 50% 50%, #000 54%, rgba(0, 0, 0, 0.72) 74%, transparent 96%);
-    }
-
+    .jersey-slide-img.is-studio-blend,
     .jersey-slide-img.is-alpha-cutout {
-      filter: drop-shadow(0 24px 44px rgba(0, 0, 0, 0.88));
+      filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.78));
     }
 
     @keyframes jerseyFloat {
@@ -5766,14 +5775,18 @@
       color: var(--lime-bright);
     }
 
-    /* Lightbox de camisetas en negro puro */
+    /* Lightbox de camisetas con el mismo fondo degradado de estudio */
     .jersey-lightbox-panel {
-      background: #000000 !important;
+      background: radial-gradient(ellipse 72% 72% at 50% 42%, #27292E 0%, #141519 52%, #070709 100%) !important;
       border-color: rgba(208, 255, 0, 0.30) !important;
     }
 
     .jersey-lightbox-wrap {
-      background: #000000 !important;
+      background: transparent !important;
+    }
+
+    .jersey-lightbox-wrap img {
+      filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.78));
     }
 
     @media (max-width: 960px) {
@@ -13006,46 +13019,46 @@
           bg: 'linear-gradient(135deg, #12100E 0%, #241F1C 56%, #9E2E1A 100%)',
           palette: ['#1D1D1B', '#FFFFFF', '#9E2E1A', '#5C4332'],
           tools: ['ai', 'ps', 'id'],
-          cardPreviewIndices: [0, 1, 7, 2],
+          cardPreviewIndices: [5, 0, 2, 6],
           gallery: [
             {
               key: 'cb01',
-              label: { es: 'Aplicaciones Reales · Máquina Espresso, Vajilla & Ploteo de Van', en: 'Real-World Applications · Espresso Machine, Cups & Fleet Van' },
-              url: './Proyectos/Caf%C3%A9%20Black/CAFE%20BLACK-comprimido_page-0001.webp'
-            },
-            {
-              key: 'cb02',
-              label: { es: 'Manual de Marca · Positivo/Negativo, Línea Ondulada, Tipografías & Color', en: 'Brand System · Positive/Negative, Wave Motif, Type & Palette' },
+              label: { es: 'Manual de Marca · Positivo/Negativo, Línea Ondulada, Epilogue/DM Sans & Paleta', en: 'Brand Manual · Positive/Negative, Wave Motif, Epilogue/DM Sans & Palette' },
               url: './Proyectos/Caf%C3%A9%20Black/tp%20cafe%20black-comprimido_page-0001.webp'
             },
             {
-              key: 'cb03',
-              label: { es: 'Desarrollo de Sistema 02 · Usos & Composición Gráfica', en: 'Brand System 02 · Usage & Graphic Composition' },
+              key: 'cb02',
+              label: { es: 'Packaging 250g · Black VERDE (Diseño Base + Mockups)', en: '250g Packaging · Black GREEN (Flat Artwork + Mockups)' },
               url: './Proyectos/Caf%C3%A9%20Black/tp%20cafe%20black-comprimido_page-0002.webp'
             },
             {
-              key: 'cb04',
-              label: { es: 'Desarrollo de Sistema 03 · Piezas & Soportes', en: 'Brand System 03 · Collateral & Touchpoints' },
+              key: 'cb03',
+              label: { es: 'Packaging 250g · Black TOSTADO (Diseño Base + Mockups)', en: '250g Packaging · Black ROASTED (Flat Artwork + Mockups)' },
               url: './Proyectos/Caf%C3%A9%20Black/tp%20cafe%20black-comprimido_page-0003.webp'
             },
             {
-              key: 'cb05',
-              label: { es: 'Desarrollo de Sistema 04 · Packaging & Papelería', en: 'Brand System 04 · Packaging & Stationery' },
+              key: 'cb04',
+              label: { es: 'Packaging 250g · Black TORRADO (Diseño Base + Mockups)', en: '250g Packaging · Black TORRADO (Flat Artwork + Mockups)' },
               url: './Proyectos/Caf%C3%A9%20Black/tp%20cafe%20black-comprimido_page-0004.webp'
             },
             {
-              key: 'cb06',
-              label: { es: 'Desarrollo de Sistema 05 · Cierre de Identidad', en: 'Brand System 05 · Identity Rollout' },
+              key: 'cb05',
+              label: { es: 'Sistema Aplicado · Sobres Edulcorante/Azúcar, Merchandising & Uniformes', en: 'Applied System · Sugar/Sweetener Packets, Merch & Uniforms' },
               url: './Proyectos/Caf%C3%A9%20Black/tp%20cafe%20black-comprimido_page-0005.webp'
             },
             {
+              key: 'cb06',
+              label: { es: 'Mockups Reales · Máquina Espresso, Vajilla & Ploteo de Van', en: 'Real-World Mockups · Espresso Machine, Cups & Fleet Van' },
+              url: './Proyectos/Caf%C3%A9%20Black/CAFE%20BLACK-comprimido_page-0001.webp'
+            },
+            {
               key: 'cb07',
-              label: { es: 'Presentación Comercial 01 · Aplicaciones de Marca', en: 'Commercial Showcase 01 · Brand Applications' },
+              label: { es: 'Mockups Reales · Mesa Café, Bolsa Kraft, Tote Bag & Delantal', en: 'Real-World Mockups · Coffee Table, Kraft Bag, Tote & Apron' },
               url: './Proyectos/Caf%C3%A9%20Black/CAFE%20BLACK-comprimido_page-0006.webp'
             },
             {
               key: 'cb08',
-              label: { es: 'Presentación Comercial 02 · Sistema en Contexto', en: 'Commercial Showcase 02 · In-Context Rollout' },
+              label: { es: 'Mockups Reales · Gorra, Sobres con Trama, Uniforme & Vaso Térmico', en: 'Real-World Mockups · Cap, Patterned Packets, Uniform & Tumbler' },
               url: './Proyectos/Caf%C3%A9%20Black/CAFE%20BLACK-comprimido_page-0007.webp'
             }
           ],
@@ -13086,33 +13099,33 @@
             },
             {
               key: 'sn01',
-              label: { es: 'Lámina 01 · Concepto & Desarrollo de Marca Snacki', en: 'Plate 01 · Snacki Brand Concept & Strategy' },
+              label: { es: 'Arte Final · Sabor Cheddar (Corte Limpio)', en: 'Final Artwork · Cheddar Flavor (Clean Cut)' },
               url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0001.webp'
             },
             {
               key: 'sn02',
-              label: { es: 'Lámina 02 · Sistema Gráfico & Codificación de Sabores', en: 'Plate 02 · Graphic System & Flavor Coding' },
+              label: { es: 'Arte Final · Sabor Extra Hot (Corte Limpio)', en: 'Final Artwork · Extra Hot Flavor (Clean Cut)' },
               url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0002.webp'
             },
             {
               key: 'sn03',
-              label: { es: 'Lámina 03 · Variante Sabor Cheddar', en: 'Plate 03 · Cheddar Flavor Packaging' },
+              label: { es: 'Arte Final · Sabor Clásico (Corte Limpio)', en: 'Final Artwork · Classic Flavor (Clean Cut)' },
               url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0003.webp'
             },
             {
               key: 'sn04',
-              label: { es: 'Lámina 04 · Variante Sabor Extra Hot', en: 'Plate 04 · Extra Hot Flavor Packaging' },
-              url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0004.webp'
+              label: { es: 'Troquelado Técnico · Sabor Cheddar con Líneas de Corte y Doblez', en: 'Technical Die-Line · Cheddar Cut & Fold Blueprint' },
+              url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0006.webp'
             },
             {
               key: 'sn05',
-              label: { es: 'Lámina 05 · Variante Sabor Clásico', en: 'Plate 05 · Classic Flavor Packaging' },
+              label: { es: 'Troquelado Técnico · Sabor Extra Hot con Líneas de Corte y Doblez', en: 'Technical Die-Line · Extra Hot Cut & Fold Blueprint' },
               url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0005.webp'
             },
             {
               key: 'sn06',
-              label: { es: 'Lámina 06 · Troquel & Presentación Final de Góndola', en: 'Plate 06 · Die-Line & Final Shelf Presentation' },
-              url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0006.webp'
+              label: { es: 'Troquelado Técnico · Sabor Clásico con Líneas de Corte y Doblez', en: 'Technical Die-Line · Classic Cut & Fold Blueprint' },
+              url: './Proyectos/Pack%20Sancki/snacki-comprimido_page-0004.webp'
             }
           ],
           summary: {
@@ -13223,7 +13236,7 @@
           bg: 'linear-gradient(135deg, #0D0B0A 0%, #261B16 54%, #7A1C1C 100%)',
           palette: ['#8C1D18', '#B85426', '#C88D22', '#141414'],
           tools: ['ai', 'ps'],
-          cardPreviewIndices: [0, 1, 2, 3],
+          cardPreviewIndices: [0, 2, 3, 4],
           gallery: [
             {
               key: 'gt01',
@@ -13232,78 +13245,78 @@
             },
             {
               key: 'gt02',
-              label: { es: 'Lata Individual · Acabado Negro Mate & Condensación 354ml', en: 'Single Can · Matte-Black Finish & Condensation 354ml' },
-              url: './Proyectos/Cerveza%20GOAT/Mesa%20de%20trabajo%201.webp'
-            },
-            {
-              key: 'gt03',
-              label: { es: 'Variedad 01 · Cerveza Artesanal Brown Ale 354ml', en: 'Variety 01 · Craft Brown Ale 354ml' },
-              url: './Proyectos/Cerveza%20GOAT/Mesa%20de%20trabajo%203.webp'
-            },
-            {
-              key: 'gt04',
-              label: { es: 'Variedad 02 · Cerveza Artesanal Amber Ale 354ml', en: 'Variety 02 · Craft Amber Ale 354ml' },
-              url: './Proyectos/Cerveza%20GOAT/Mesa%20de%20trabajo%203%20copia.webp'
-            },
-            {
-              key: 'gt05',
-              label: { es: 'Variedad 03 · Cerveza Artesanal IPA 354ml', en: 'Variety 03 · Craft IPA 354ml' },
-              url: './Proyectos/Cerveza%20GOAT/Mesa%20de%20trabajo%203%20copia%202.webp'
-            },
-            {
-              key: 'gt06',
               label: { es: 'Brief de Packaging · Concepto, Gráfica Continua & Materiales', en: 'Packaging Brief · Concept, Continuous Graphic & Materials' },
               url: './Proyectos/Cerveza%20GOAT/brief%20pack_page-0001.webp'
             },
             {
+              key: 'gt03',
+              label: { es: 'Lata Individual · Acabado Negro Mate & Condensación 354ml', en: 'Single Can · Matte-Black Finish & Condensation 354ml' },
+              url: './Proyectos/Cerveza%20GOAT/Mesa%20de%20trabajo%201.webp'
+            },
+            {
+              key: 'gt04',
+              label: { es: 'Variedad 01 · Cerveza Artesanal Brown Ale 354ml', en: 'Variety 01 · Craft Brown Ale 354ml' },
+              url: './Proyectos/Cerveza%20GOAT/Mesa%20de%20trabajo%203.webp'
+            },
+            {
+              key: 'gt05',
+              label: { es: 'Variedad 02 · Cerveza Artesanal Amber Ale 354ml', en: 'Variety 02 · Craft Amber Ale 354ml' },
+              url: './Proyectos/Cerveza%20GOAT/Mesa%20de%20trabajo%203%20copia.webp'
+            },
+            {
+              key: 'gt06',
+              label: { es: 'Variedad 03 · Cerveza Artesanal IPA 354ml', en: 'Variety 03 · Craft IPA 354ml' },
+              url: './Proyectos/Cerveza%20GOAT/Mesa%20de%20trabajo%203%20copia%202.webp'
+            },
+            {
               key: 'gt07',
-              label: { es: 'Brief Técnico · Especificaciones de Producción', en: 'Technical Brief · Production Specs' },
-              url: './Proyectos/Cerveza%20GOAT/brief%20pack_page-0002.webp'
-            },
-            {
-              key: 'gt08',
-              label: { es: 'Arte Final Etiqueta A4 · Variedad 01', en: 'Print-Ready A4 Label · Style 01' },
-              url: './Proyectos/Cerveza%20GOAT/ETIQUETAa4_page-0001.webp'
-            },
-            {
-              key: 'gt09',
-              label: { es: 'Arte Final Etiqueta A4 · Variedad 02', en: 'Print-Ready A4 Label · Style 02' },
-              url: './Proyectos/Cerveza%20GOAT/ETIQUETAa4_page-0002.webp'
-            },
-            {
-              key: 'gt10',
-              label: { es: 'Arte Final Etiqueta A4 · Variedad 03', en: 'Print-Ready A4 Label · Style 03' },
+              label: { es: 'Etiqueta A4 Lista para Imprenta · Brown Ale', en: 'Print-Ready A4 Label · Brown Ale' },
               url: './Proyectos/Cerveza%20GOAT/ETIQUETAa4_page-0003.webp'
             },
             {
+              key: 'gt08',
+              label: { es: 'Etiqueta A4 Lista para Imprenta · Amber Ale', en: 'Print-Ready A4 Label · Amber Ale' },
+              url: './Proyectos/Cerveza%20GOAT/ETIQUETAa4_page-0002.webp'
+            },
+            {
+              key: 'gt09',
+              label: { es: 'Etiqueta A4 Lista para Imprenta · IPA', en: 'Print-Ready A4 Label · IPA' },
+              url: './Proyectos/Cerveza%20GOAT/ETIQUETAa4_page-0001.webp'
+            },
+            {
+              key: 'gt10',
+              label: { es: 'Matriz Estructural del Packaging · Troquel de Pack ×3 Latas', en: 'Packaging Die Matrix · 3-Pack Structural Blueprint' },
+              url: './Proyectos/Cerveza%20GOAT/brief%20pack_page-0002.webp'
+            },
+            {
               key: 'gt11',
-              label: { es: 'Troquelado Estuche Pack · Variante 01 (IPA)', en: 'Pack Carton Die-Line · Style 01 (IPA)' },
-              url: './Proyectos/Cerveza%20GOAT/PACKAGING_page-0001.webp'
+              label: { es: 'Troquelado Estuche Pack · Brown Ale (Vista Horizontal)', en: 'Pack Carton Die-Line · Brown Ale' },
+              url: './Proyectos/Cerveza%20GOAT/PACKAGING_page-0003.webp'
             },
             {
               key: 'gt12',
-              label: { es: 'Troquelado Estuche Pack · Variante 02', en: 'Pack Carton Die-Line · Style 02' },
+              label: { es: 'Troquelado Estuche Pack · Amber Ale (Vista Horizontal)', en: 'Pack Carton Die-Line · Amber Ale' },
               url: './Proyectos/Cerveza%20GOAT/PACKAGING_page-0002.webp'
             },
             {
               key: 'gt13',
-              label: { es: 'Troquelado Estuche Pack · Variante 03', en: 'Pack Carton Die-Line · Style 03' },
-              url: './Proyectos/Cerveza%20GOAT/PACKAGING_page-0003.webp'
+              label: { es: 'Troquelado Estuche Pack · IPA (Vista Horizontal)', en: 'Pack Carton Die-Line · IPA' },
+              url: './Proyectos/Cerveza%20GOAT/PACKAGING_page-0001.webp'
             },
             {
               key: 'gt14',
-              label: { es: 'Troquelado Individual con Ilustración · Variante 01 (IPA)', en: 'Single Carton Die-Line with Glass Illustration · Style 01 (IPA)' },
-              url: './Proyectos/Cerveza%20GOAT/PACKAGING%20INDIVIDEUAL_page-0001.webp'
+              label: { es: 'Estuche Individual con Ilustración · Brown Ale', en: 'Single Carton with Glass Illustration · Brown Ale' },
+              url: './Proyectos/Cerveza%20GOAT/PACKAGING%20INDIVIDEUAL_page-0003.webp'
             },
             {
               key: 'gt15',
-              label: { es: 'Troquelado Individual con Ilustración · Variante 02', en: 'Single Carton Die-Line · Style 02' },
+              label: { es: 'Estuche Individual con Ilustración · Amber Ale', en: 'Single Carton with Glass Illustration · Amber Ale' },
               url: './Proyectos/Cerveza%20GOAT/PACKAGING%20INDIVIDEUAL_page-0002.webp'
             },
             {
               key: 'gt16',
-              label: { es: 'Troquelado Individual con Ilustración · Variante 03', en: 'Single Carton Die-Line · Style 03' },
-              url: './Proyectos/Cerveza%20GOAT/PACKAGING%20INDIVIDEUAL_page-0003.webp'
+              label: { es: 'Estuche Individual con Ilustración · IPA', en: 'Single Carton with Glass Illustration · IPA' },
+              url: './Proyectos/Cerveza%20GOAT/PACKAGING%20INDIVIDEUAL_page-0001.webp'
             }
           ],
           summary: {
@@ -13337,37 +13350,37 @@
           gallery: [
             {
               key: 'er01',
-              label: { es: 'Manual de Identidad · Isotipo, Reducción, Cromática & Tipografía Bilo', en: 'Identity Manual · Mark, Reduction, Palette & Bilo Type' },
+              label: { es: 'Manual de Identidad · Isotipo, Reducción, Variables, Cromática & Tipografía Bilo', en: 'Identity Manual · Mark, Reduction, Variants, Palette & Bilo Type' },
               url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0001.webp'
             },
             {
               key: 'er02',
-              label: { es: 'Lámina 02 · Sistema Gráfico & Tramas de Movilidad', en: 'Plate 02 · Graphic System & Mobility Patterns' },
+              label: { es: 'Hubs, Tótem Urbano & Merchandising (Monopatín, Remeras, Taza & Llavero)', en: 'Urban Hubs, Totem & Promo Merch (Scooter, Tees, Mug & Keychain)' },
               url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0002.webp'
             },
             {
               key: 'er03',
-              label: { es: 'Lámina 03 · Aplicaciones Corporativas & Papelería', en: 'Plate 03 · Corporate Applications & Stationery' },
+              label: { es: 'Piezas de Soporte Digital · Redes Sociales & Pantallas App EcoRide', en: 'Digital Suite · Social Posts, Stories & EcoRide Mobile App UI' },
               url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0003.webp'
             },
             {
               key: 'er04',
-              label: { es: 'Lámina 04 · Señalética & Equipamiento Urbano', en: 'Plate 04 · Signage & Urban Equipment' },
+              label: { es: 'Papelería Corporativa · Hoja Membretada, Tarjeta Personal & Credencial', en: 'Corporate Stationery · Letterhead, Business Card & Member Card' },
               url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0004.webp'
             },
             {
               key: 'er05',
-              label: { es: 'Lámina 05 · Experiencia Digital & App EcoRide', en: 'Plate 05 · Digital Experience & EcoRide App' },
+              label: { es: 'Folleto Informativo · Normas de Seguridad & Uso de Monopatines', en: 'Folded Brochure · Safety Guidelines & E-Scooter Rental Info' },
               url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0005.webp'
             },
             {
               key: 'er06',
-              label: { es: 'Piezas Publicitarias · Vía Pública, MUPI & Campaña "Movete Seguro"', en: 'Advertising Suite · Outdoor Billboards, MUPI & Campaign' },
+              label: { es: 'Piezas Publicitarias · Valla en Vía Pública & MUPI Urbano', en: 'Advertising Suite · Outdoor Billboards & Urban Street MUPI' },
               url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0006.webp'
             },
             {
               key: 'er07',
-              label: { es: 'Lámina 07 · Despliegue Final de Marca', en: 'Plate 07 · Final Brand Rollout' },
+              label: { es: 'Diseño Web · Landing Page & Descarga QR EcoRide', en: 'Web Design · EcoRide Landing Page & App QR Download' },
               url: './Proyectos/Ecoride/Final%20-%20ecoride-comprimido%C2%A0(1)_page-0007.webp'
             }
           ],
@@ -13462,63 +13475,63 @@
             },
             {
               key: 'ep02',
-              label: { es: 'Nuevo Isotipo & Logotipo · Elefante Geométrico Fucsia', en: 'New Monogram & Wordmark · Geometric Magenta Elephant' },
-              url: './Proyectos/Elepants/elepants-comprimido_page-0001.webp'
-            },
-            {
-              key: 'ep03',
-              label: { es: 'Lámina 02 · Análisis & Proceso de Rediseño', en: 'Plate 02 · Analysis & Redesign Process' },
+              label: { es: 'Versiones de Marca · Color Positivo/Negativo & Blanco y Negro', en: 'Logo Variants · Positive/Negative Color & Monochrome' },
               url: './Proyectos/Elepants/el2.webp'
             },
             {
-              key: 'ep04',
-              label: { es: 'Lámina 03 · Construcción Geométrica & Retícula', en: 'Plate 03 · Geometric Construction & Grid' },
+              key: 'ep03',
+              label: { es: 'Logotipo Horizontal & Paleta Oficial (Rosa #E53B8C · Blanco · Negro)', en: 'Horizontal Lockup & Official Palette (Pink #E53B8C · White · Black)' },
               url: './Proyectos/Elepants/el3.webp'
             },
             {
-              key: 'ep05',
-              label: { es: 'Lámina 04 · Paleta Cromática & Variantes de Uso', en: 'Plate 04 · Color Palette & Brand Variants' },
+              key: 'ep04',
+              label: { es: 'Tipografía de Marca (Cunia Bold), Sistema (Grnorch) & Trama de Cruces', en: 'Brand Typography (Cunia Bold), System (Grnorch) & Plus Pattern' },
               url: './Proyectos/Elepants/el4.webp'
             },
             {
-              key: 'ep06',
-              label: { es: 'Manual 02 · Sistema Gráfico & Normativa', en: 'Manual 02 · Graphic System & Guidelines' },
-              url: './Proyectos/Elepants/elepants-comprimido_page-0002.webp'
-            },
-            {
-              key: 'ep07',
-              label: { es: 'Manual 03 · Aplicaciones en Indumentaria & Etiquetas', en: 'Manual 03 · Apparel & Hang-Tag Applications' },
-              url: './Proyectos/Elepants/elepants-comprimido_page-0003.webp'
-            },
-            {
-              key: 'ep08',
-              label: { es: 'Manual 04 · Packaging & Locales Comerciales', en: 'Manual 04 · Packaging & Retail Storefronts' },
-              url: './Proyectos/Elepants/elepants-comprimido_page-0004.webp'
-            },
-            {
-              key: 'ep09',
-              label: { es: 'Manual 05 · Campaña & Cierre de Identidad', en: 'Manual 05 · Campaign & Brand Closing' },
-              url: './Proyectos/Elepants/elepants-comprimido_page-0005.webp'
-            },
-            {
-              key: 'ep10',
-              label: { es: 'Aplicación Textil & Mockup 05', en: 'Apparel & Brand Mockup 05' },
+              key: 'ep05',
+              label: { es: 'Campaña Exterior & Bordado Textil · "Comodidad con Estilo"', en: 'Outdoor Campaign & Woven Fabric Embroidery · "Comfort with Style"' },
               url: './Proyectos/Elepants/el5.webp'
             },
             {
-              key: 'ep11',
-              label: { es: 'Aplicación & Mockup 06', en: 'Brand Application & Mockup 06' },
+              key: 'ep06',
+              label: { es: 'Sistema Social Instagram & Valla Publicitaria Horizontal', en: 'Instagram Feed System & Horizontal Street Billboard' },
               url: './Proyectos/Elepants/el6.webp'
             },
             {
-              key: 'ep12',
-              label: { es: 'Aplicación & Mockup 07', en: 'Brand Application & Mockup 07' },
+              key: 'ep07',
+              label: { es: 'Frente de Local Comercial & Bolsa de Compras', en: 'Retail Storefront Signage & Branded Shopping Bag' },
               url: './Proyectos/Elepants/el7.webp'
             },
             {
-              key: 'ep13',
-              label: { es: 'Aplicación & Mockup 08', en: 'Brand Application & Mockup 08' },
+              key: 'ep08',
+              label: { es: 'Etiquetas Colgantes, Cinta Packing & Vidriera de Local', en: 'Hang Tags, Branded Packing Tape & Window Display' },
               url: './Proyectos/Elepants/el8.webp'
+            },
+            {
+              key: 'ep09',
+              label: { es: 'Exploración Alternativa · Isotipo Geométrico & Reducción', en: 'Alternative Exploration · Geometric Monogram & Reduction' },
+              url: './Proyectos/Elepants/elepants-comprimido_page-0001.webp'
+            },
+            {
+              key: 'ep10',
+              label: { es: 'Exploración Alternativa · Fachada Comercial & Etiquetas', en: 'Alternative Exploration · Storefront & Garment Hang Tags' },
+              url: './Proyectos/Elepants/elepants-comprimido_page-0002.webp'
+            },
+            {
+              key: 'ep11',
+              label: { es: 'Exploración Alternativa · MUPI Urbano en Vía Pública', en: 'Alternative Exploration · Urban Street MUPI' },
+              url: './Proyectos/Elepants/elepants-comprimido_page-0003.webp'
+            },
+            {
+              key: 'ep12',
+              label: { es: 'Exploración Alternativa · Serie de Posts Instagram', en: 'Alternative Exploration · Instagram Post Series' },
+              url: './Proyectos/Elepants/elepants-comprimido_page-0004.webp'
+            },
+            {
+              key: 'ep13',
+              label: { es: 'Exploración Alternativa · Valla Monumental Horizontal', en: 'Alternative Exploration · Wide-Format Outdoor Billboard' },
+              url: './Proyectos/Elepants/elepants-comprimido_page-0005.webp'
             }
           ],
           summary: {
@@ -13703,41 +13716,41 @@
           bg: 'linear-gradient(135deg, #24150B 0%, #5C3418 54%, #B3834E 100%)',
           palette: ['#5C3418', '#B3834E', '#3B2F27', '#E8E8E6'],
           tools: ['ai', 'id'],
-          cardPreviewIndices: [0, 1, 4, 5],
+          cardPreviewIndices: [4, 0, 3, 5],
           gallery: [
             {
               key: 'tm01',
-              label: { es: 'Troquelado Completo · Estuche Mate + Bombilla (Super A3)', en: 'Full Die-Line · Mate + Bombilla Box (Super A3)' },
-              url: './Proyectos/Pack%20Mates/TROQUEL%20PACKAGING%20DISE%C3%91O%20SUPER%20A3_page-0001.webp'
-            },
-            {
-              key: 'tm02',
-              label: { es: 'Afiche Preimpresión 01 · Marcas de Corte y Registro (A3)', en: 'Pre-Press Poster 01 · Crop & Registration Marks (A3)' },
+              label: { es: 'Afiche Preimpresión 01 · Llama & Guarda Andina (A3 con Marcas de Registro)', en: 'Pre-Press Poster 01 · Llama & Andean Pattern (A3 with Crop Marks)' },
               url: './Proyectos/Pack%20Mates/AFICHES%20MATES%20A3_page-0001.webp'
             },
             {
-              key: 'tm03',
-              label: { es: 'Afiche Preimpresión 02 · Campaña #MateBienTucumano (A3)', en: 'Pre-Press Poster 02 · #MateBienTucumano Campaign (A3)' },
+              key: 'tm02',
+              label: { es: 'Afiche Preimpresión 02 · Marco Ornamental TucuMates (A3 con Registro)', en: 'Pre-Press Poster 02 · Ornamental Frame Edition (A3 with Crop Marks)' },
               url: './Proyectos/Pack%20Mates/AFICHES%20MATES%20A3_page-0002.webp'
             },
             {
-              key: 'tm04',
-              label: { es: 'Afiche Preimpresión 03 · Sistema Gráfico Regional (A3)', en: 'Pre-Press Poster 03 · Regional Graphic System (A3)' },
+              key: 'tm03',
+              label: { es: 'Afiche Preimpresión 03 · Paisaje Montañoso #MateBienTucumano (A3)', en: 'Pre-Press Poster 03 · Mountain Landscape #MateBienTucumano (A3)' },
               url: './Proyectos/Pack%20Mates/AFICHES%20MATES%20A3_page-0003.webp'
             },
             {
-              key: 'tm05',
-              label: { es: 'Plano Técnico de Troquel · Líneas de Corte y Doblez (A3)', en: 'Technical Die-Cut Blueprint · Cut & Fold Lines (A3)' },
+              key: 'tm04',
+              label: { es: 'Plano Estructural de Troquel · Líneas de Corte, Doblez y Registro (A3)', en: 'Structural Die-Cut Blueprint · Cut, Fold & Registration Lines (A3)' },
               url: './Proyectos/Pack%20Mates/TROQUEL%20PACKAGING%20A3_page-0001.webp'
             },
             {
+              key: 'tm05',
+              label: { es: 'Troquelado Completo con Diseño · Estuche Mate + Bombilla (Super A3)', en: 'Full Artwork Die-Line · Mate + Bombilla Gift Box (Super A3)' },
+              url: './Proyectos/Pack%20Mates/TROQUEL%20PACKAGING%20DISE%C3%91O%20SUPER%20A3_page-0001.webp'
+            },
+            {
               key: 'tm06',
-              label: { es: 'Troquelado Pack Yerba · Corte Centrado (A4)', en: 'Yerba Pack Die-Line · Center-Cut Edition (A4)' },
+              label: { es: 'Troquelado Pack Yerba Mate 100g · Corte & Doblez con Guía de Cebado (A4)', en: '100g Yerba Mate Box Die-Line · Cut & Fold with Brew Guide (A4)' },
               url: './Proyectos/Pack%20Mates/TROQUEL%20YERBA%20CORTE%20CENTRADO%20A4_page-0001.webp'
             },
             {
               key: 'tm07',
-              label: { es: 'Troquelado Pack Yerba · Variante Ilustración (A4)', en: 'Yerba Pack Die-Line · Illustrated Edition (A4)' },
+              label: { es: 'Banda Continua & Envoltorio Yerba Mate 100g · Pliego A4 con Registro', en: '100g Yerba Continuous Wrap · Press-Ready A4 Sheet with Marks' },
               url: './Proyectos/Pack%20Mates/TROQUEL%20YERBA%20ILUSTRACION%20DELGADO%20A4_page-0001.webp'
             }
           ],
@@ -13782,7 +13795,7 @@
             },
             {
               key: 'wn03',
-              label: { es: 'Aplicaciones & Campaña · "Viví el Verano Walnuss"', en: 'Applications & Campaign · "Live the Walnuss Summer"' },
+              label: { es: 'Merchandising & Cartelería Física · Remeras, Gorras, Afiches, Banner & Séxtuple', en: 'Merchandising & Physical Signage · Tees, Caps, Posters, Banner & Billboard' },
               url: './Proyectos/Walnuss/walnuss%20-%20Identidad-comprimido_page-0003.webp'
             }
           ],
@@ -13882,42 +13895,42 @@
             },
             {
               key: 'fr02',
-              label: { es: 'Pliego 02 · Collage Editorial & Narrativa Visual', en: 'Spread 02 · Editorial Collage & Visual Narrative' },
+              label: { es: 'Págs. 02–03 · Somos Fashion Revolution & Manifiesto #6', en: 'Pages 02–03 · We Are Fashion Revolution & Manifesto #6' },
               url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final2.webp'
             },
             {
               key: 'fr03',
-              label: { es: 'Pliego 03 · Impacto de la Industria Textil', en: 'Spread 03 · Fashion Industry Impact' },
+              label: { es: 'Págs. 04–05 · Costuras Manchadas — Moda Sangrienta', en: 'Pages 04–05 · Stained Seams — Bloody Fashion' },
               url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final3.webp'
             },
             {
               key: 'fr04',
-              label: { es: 'Pliego 04 · Tipografía Expresiva & Fotomontaje', en: 'Spread 04 · Expressive Type & Photomontage' },
+              label: { es: 'Págs. 06–07 · "Los animales no son tendencias, son seres sintientes"', en: 'Pages 06–07 · "Animals Are Not Trends, They Are Sentient Beings"' },
               url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final4.webp'
             },
             {
               key: 'fr05',
-              label: { es: 'Pliego 05 · Crónica & Concientización', en: 'Spread 05 · Awareness Feature' },
+              label: { es: 'Págs. 08–09 · "La moda no debería matar animales"', en: 'Pages 08–09 · "Fashion Shouldn’t Kill Animals"' },
               url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final5.webp'
             },
             {
               key: 'fr06',
-              label: { es: 'Pliego 06 · Doble Página Central de Alto Contraste', en: 'Spread 06 · High-Contrast Center Spread' },
+              label: { es: 'Pliego Central · "ESTA PIEL NO ES TUYA"', en: 'Center Spread · "THIS FUR IS NOT YOURS"' },
               url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final6.webp'
             },
             {
               key: 'fr07',
-              label: { es: 'Pliego 07 · Desarrollo Visual & Datos', en: 'Spread 07 · Visual Storytelling & Facts' },
+              label: { es: 'Págs. 12–13 · Alternativas Conscientes — "Moda sin muerte sí, es posible"', en: 'Pages 12–13 · Conscious Alternatives — Cruelty-Free Fashion' },
               url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final7.webp'
             },
             {
               key: 'fr08',
-              label: { es: 'Pliego 08 · Manifiesto & Llamado a la Acción', en: 'Spread 08 · Manifesto & Call to Action' },
+              label: { es: 'Págs. 14–15 · Composición Tipográfica Espiral Expresiva', en: 'Pages 14–15 · Expressive Spiral Typographic Spread' },
               url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final8.webp'
             },
             {
               key: 'fr09',
-              label: { es: 'Contratapa · Cierre Fanzine Fashion Revolution', en: 'Back Cover · Fashion Revolution Zine Closing' },
+              label: { es: 'Contratapa · Fashion Revolution Week (22–27 Abril) & QR Manifiesto', en: 'Back Cover · Fashion Revolution Week (Apr 22–27) & Manifesto QR' },
               url: './Proyectos/Fanzine%20Fashion%20Revolution/Fanzine%20Final9.webp'
             }
           ],
@@ -14034,52 +14047,52 @@
           bg: 'linear-gradient(135deg, #0D051A 0%, #3E1266 52%, #2374AB 100%)',
           palette: ['#7B2CBF', '#2374AB', '#FFFFFF', '#090412'],
           tools: ['ps', 'ai'],
-          cardPreviewIndices: [0, 2, 3, 5],
+          cardPreviewIndices: [3, 1, 5, 6],
           gallery: [
             {
               key: 'jt01',
+              label: { es: 'Tríptico Fijado 01 · "Importamos calidad, entregamos confianza"', en: 'Pinned Triptych 01 · "Importing Quality, Delivering Trust"' },
+              url: './Proyectos/J%26T%20Import/POST%20FIJADO%201.webp'
+            },
+            {
+              key: 'jt02',
+              label: { es: 'Tríptico Fijado 02 · Identidad Central J&T Import', en: 'Pinned Triptych 02 · J&T Import Center Brand Identity' },
+              url: './Proyectos/J%26T%20Import/POST%20FIJADO%202.webp'
+            },
+            {
+              key: 'jt03',
+              label: { es: 'Tríptico Fijado 03 · "Lo mejor a tu alcance"', en: 'Pinned Triptych 03 · "The Best Within Your Reach"' },
+              url: './Proyectos/J%26T%20Import/POST%20FIJADO%203.webp'
+            },
+            {
+              key: 'jt04',
               label: { es: 'Destacado · Sony PS5 — "La Tecnología de Hoy"', en: 'Featured · Sony PS5 — Today’s Technology' },
               url: './Proyectos/J%26T%20Import/POST%20PS5.webp'
             },
             {
-              key: 'jt02',
-              label: { es: 'Campaña Promo · PlayStation 5 Edición Especial', en: 'Promo Campaign · PlayStation 5 Special Offer' },
+              key: 'jt05',
+              label: { es: 'Promo Lanzamiento · Sony PS5 US$899', en: 'Launch Promo · Sony PS5 US$899' },
               url: './Proyectos/J%26T%20Import/promo%20ps5%20POST.webp'
             },
             {
-              key: 'jt03',
-              label: { es: 'Campaña Sorteo · Experiencia Realidad Virtual (VR)', en: 'Giveaway Campaign · Virtual Reality (VR) Headset' },
+              key: 'jt06',
+              label: { es: 'Campaña Sorteo · Gafas VR Box', en: 'Giveaway Campaign · VR Box Headset' },
               url: './Proyectos/J%26T%20Import/sorteo%20vr%20POST.webp'
             },
             {
-              key: 'jt04',
-              label: { es: 'Catálogo Social · Smartphones Importados', en: 'Social Catalog · Imported Smartphones' },
+              key: 'jt07',
+              label: { es: 'Catálogo Social · Principales Marcas de Celulares (Apple, Samsung, Motorola)', en: 'Social Catalog · Top Smartphone Brands (Apple, Samsung, Motorola)' },
               url: './Proyectos/J%26T%20Import/POST%20CELU.webp'
             },
             {
-              key: 'jt05',
-              label: { es: 'Catálogo Social · Auriculares & Accesorios Tech', en: 'Social Catalog · Headsets & Tech Accessories' },
+              key: 'jt08',
+              label: { es: 'Catálogo Social · Líneas de Cascos Motocross & Variedad de Talles', en: 'Social Catalog · Motocross Helmet Lineup & Sizes' },
               url: './Proyectos/J%26T%20Import/POST%20CASCO.webp'
             },
             {
-              key: 'jt06',
-              label: { es: 'Placa Promocional · Oferta Relámpago', en: 'Promotional Post · Flash Offer' },
-              url: './Proyectos/J%26T%20Import/POST%20OFERTA.webp'
-            },
-            {
-              key: 'jt07',
-              label: { es: 'Post Fijado 01 · Presentación de Tienda', en: 'Pinned Post 01 · Store Introduction' },
-              url: './Proyectos/J%26T%20Import/POST%20FIJADO%201.webp'
-            },
-            {
-              key: 'jt08',
-              label: { es: 'Post Fijado 02 · Medios de Pago & Garantía', en: 'Pinned Post 02 · Payments & Warranty' },
-              url: './Proyectos/J%26T%20Import/POST%20FIJADO%202.webp'
-            },
-            {
               key: 'jt09',
-              label: { es: 'Post Fijado 03 · Envíos & Atención Directa', en: 'Pinned Post 03 · Shipping & Direct Support' },
-              url: './Proyectos/J%26T%20Import/POST%20FIJADO%203.webp'
+              label: { es: 'Placa Promocional · "Consultá Nuestras Ofertas"', en: 'Promotional Plate · "Check Out Our Deals"' },
+              url: './Proyectos/J%26T%20Import/POST%20OFERTA.webp'
             }
           ],
           summary: {
@@ -14231,37 +14244,37 @@
           bg: 'linear-gradient(135deg, #0D1012 0%, #1C2612 52%, #9CE022 100%)',
           palette: ['#A6F026', '#121316', '#FFFFFF', '#4D7317'],
           tools: ['ps', 'ai'],
-          cardPreviewIndices: [0, 1, 2, 3],
+          cardPreviewIndices: [2, 3, 4, 5],
           gallery: [
             {
               key: 'ln01',
+              label: { es: 'Presentación 01 · Identidad Local Network SRL', en: 'Intro 01 · Local Network SRL Identity' },
+              url: './Proyectos/Local%20Network%20SRL/LocalNetworkSRL.webp'
+            },
+            {
+              key: 'ln02',
+              label: { es: 'Presentación 02 · "Somos Local Network — Conectamos tu mundo"', en: 'Intro 02 · "We Are Local Network — Connecting Your World"' },
+              url: './Proyectos/Local%20Network%20SRL/LocalNetworkSRL%20copia.webp'
+            },
+            {
+              key: 'ln03',
               label: { es: 'Campaña Starlink · "Starlink en tu Hogar" — Libertad Digital', en: 'Starlink Campaign · "Starlink at Home" — Digital Freedom' },
               url: './Proyectos/Local%20Network%20SRL/Starlink%20en%20tu%20hogar.webp'
             },
             {
-              key: 'ln02',
-              label: { es: 'Campaña Starlink · "Starlink en tu Vehículo" — Internet en Movimiento', en: 'Starlink Campaign · "Starlink in Your Vehicle" — Mobile Internet' },
+              key: 'ln04',
+              label: { es: 'Campaña Starlink · "Starlink en tu Auto" — Conectate Sin Límites', en: 'Starlink Campaign · "Starlink in Your Car" — Connect Without Limits' },
               url: './Proyectos/Local%20Network%20SRL/Starlink%20en%20tu%20vehiculo.webp'
             },
             {
-              key: 'ln03',
-              label: { es: 'Servicio Técnico · Instalación de Redes LAN', en: 'Tech Service · Enterprise LAN Network Setup' },
+              key: 'ln05',
+              label: { es: 'Servicio Técnico · Instalación de Red LAN Doméstica', en: 'Tech Service · Home LAN Network Installation' },
               url: './Proyectos/Local%20Network%20SRL/Red%20LAN.webp'
             },
             {
-              key: 'ln04',
-              label: { es: 'Servicio Técnico · Configuramos tu Wi-Fi', en: 'Tech Service · Custom Wi-Fi Optimization' },
-              url: './Proyectos/Local%20Network%20SRL/Configuramos%20tu%20wifi.webp'
-            },
-            {
-              key: 'ln05',
-              label: { es: 'Placa Institucional 01 · Local Network SRL', en: 'Corporate Plate 01 · Local Network SRL' },
-              url: './Proyectos/Local%20Network%20SRL/LocalNetworkSRL.webp'
-            },
-            {
               key: 'ln06',
-              label: { es: 'Placa Institucional 02 · Soluciones Integrales', en: 'Corporate Plate 02 · End-to-End Connectivity' },
-              url: './Proyectos/Local%20Network%20SRL/LocalNetworkSRL%20copia.webp'
+              label: { es: 'Servicio Técnico · Configuramos tu Router & Wi-Fi', en: 'Tech Service · Router & Wi-Fi Optimization' },
+              url: './Proyectos/Local%20Network%20SRL/Configuramos%20tu%20wifi.webp'
             }
           ],
           summary: {
@@ -20643,7 +20656,7 @@
       }
 
       /* -----------------------------------------------------------------------
-         8B. DISEÑO DE CAMISETAS: ROTACIÓN INTERCALADA EN ESCENARIO NEGRO PURO
+         8B. DISEÑO DE CAMISETAS: ROTACIÓN INTERCALADA CON RECORTES SIN FONDO
          ----------------------------------------------------------------------- */
       var JERSEY_SHOWCASE = [
         {
@@ -20653,28 +20666,25 @@
           angle: { es: 'VISTA 3/4 · NEGRO & CELESTE', en: '3/4 VIEW · BLACK & CYAN' },
           meta: { es: 'Base negra con guarda geométrica vertical y vivos celestes · Sponsor Quilmes', en: 'Matte black base with vertical geometric motif & cyan pinstripes · Quilmes' },
           palette: ['#0E0E10', '#1EA7E1', '#383A3E', '#FFFFFF'],
-          glow: 'radial-gradient(circle, rgba(30, 167, 225, 0.55) 0%, transparent 72%)',
-          isAlpha: false
+          glow: 'radial-gradient(circle, rgba(30, 167, 225, 0.50) 0%, transparent 72%)'
         },
         {
           file: 'FRONTAL.webp',
-          team: 'Old School FC',
-          title: { es: 'Old School FC · Edición Dorada', en: 'Old School FC · Gold Edition' },
+          team: 'Leones Dorados FC',
+          title: { es: 'Leones Dorados FC · Edición Dorada', en: 'Leones Dorados FC · Gold Edition' },
           angle: { es: 'FRENTE · BLANCO & ORO', en: 'FRONT · WHITE & GOLD' },
           meta: { es: 'Escudo león coronado, paneles dorados laterales y sponsor Gym Old School', en: 'Crowned lion crest, golden side panels, and Gym Old School sponsor' },
           palette: ['#F4F4F4', '#B79333', '#222222', '#E2C97E'],
-          glow: 'radial-gradient(circle, rgba(196, 158, 56, 0.52) 0%, transparent 72%)',
-          isAlpha: false
+          glow: 'radial-gradient(circle, rgba(196, 158, 56, 0.48) 0%, transparent 72%)'
         },
         {
           file: 'FRONTAL (2).webp',
           team: 'San Francisco FC',
           title: { es: 'San Francisco FC · Titular', en: 'San Francisco FC · Home Kit' },
           angle: { es: 'FRENTE · NEGRO & ROJO', en: 'FRONT · BLACK & CRIMSON' },
-          meta: { es: 'Trama tipográfica diagonal "San Francisco", escudo circular y paleta #CC1417', en: 'Diagonal typographic pattern, circular crest, and #CC1417 crimson accents' },
+          meta: { es: 'Trama tipográfica diagonal "San Francisco", escudo circular y vivos en rojo intenso', en: 'Diagonal typographic pattern, circular crest, and vivid crimson accents' },
           palette: ['#CC1417', '#0D0D0D', '#FFFFFF', '#7A0D10'],
-          glow: 'radial-gradient(circle, rgba(204, 20, 23, 0.58) 0%, transparent 72%)',
-          isAlpha: false
+          glow: 'radial-gradient(circle, rgba(204, 20, 23, 0.52) 0%, transparent 72%)'
         },
         {
           file: 'FRONTAL (1).webp',
@@ -20683,8 +20693,7 @@
           angle: { es: 'FRENTE · DEGRADÉ ROJO-AZUL', en: 'FRONT · RED-TO-BLUE SASH' },
           meta: { es: 'Textura orgánica oscura con banda degradada rojo-azul y sponsor Don Albert', en: 'Dark tonal texture with red-to-blue chest gradient and Don Albert sponsor' },
           palette: ['#D92B48', '#2A80C9', '#121214', '#FFFFFF'],
-          glow: 'radial-gradient(circle, rgba(128, 72, 186, 0.54) 0%, transparent 72%)',
-          isAlpha: false
+          glow: 'radial-gradient(circle, rgba(128, 72, 186, 0.48) 0%, transparent 72%)'
         },
         {
           file: 'FRONTAL (3).webp',
@@ -20693,18 +20702,16 @@
           angle: { es: 'FRENTE · BLANCO, AZUL & ORO', en: 'FRONT · WHITE, NAVY & GOLD' },
           meta: { es: 'Base blanca a bastones sutiles con franja azul marina y guarda dorada Velmart', en: 'Crisp white pinstripes with navy chest band, gold trim, and Velmart mark' },
           palette: ['#FFFFFF', '#183673', '#B59643', '#141A24'],
-          glow: 'radial-gradient(circle, rgba(46, 102, 204, 0.48) 0%, transparent 72%)',
-          isAlpha: true
+          glow: 'radial-gradient(circle, rgba(46, 102, 204, 0.46) 0%, transparent 72%)'
         },
         {
           file: 'ESPALDA.webp',
-          team: 'Old School FC',
-          title: { es: 'Old School FC · Edición Dorada', en: 'Old School FC · Gold Edition' },
+          team: 'Leones Dorados FC',
+          title: { es: 'Leones Dorados FC · Edición Dorada', en: 'Leones Dorados FC · Gold Edition' },
           angle: { es: 'ESPALDA · DORSAL 10', en: 'BACK · NUMBER 10' },
           meta: { es: 'Tipografía numérica custom en oro mate, parches en mangas y sponsor inferior', en: 'Custom matte-gold dorsal numbering, sleeve patches, and lower-back mark' },
           palette: ['#F4F4F4', '#B79333', '#222222', '#E2C97E'],
-          glow: 'radial-gradient(circle, rgba(196, 158, 56, 0.50) 0%, transparent 72%)',
-          isAlpha: false
+          glow: 'radial-gradient(circle, rgba(196, 158, 56, 0.46) 0%, transparent 72%)'
         },
         {
           file: 'ESPALDA (2).webp',
@@ -20713,8 +20720,7 @@
           angle: { es: 'ESPALDA · DORSAL 9', en: 'BACK · NUMBER 9' },
           meta: { es: 'Número geométrico rojo sangre, trama tipográfica trasera y recorte en arco', en: 'Bold crimson geometric numeral, full back typographic weave, and curved panels' },
           palette: ['#CC1417', '#0D0D0D', '#FFFFFF', '#7A0D10'],
-          glow: 'radial-gradient(circle, rgba(204, 20, 23, 0.56) 0%, transparent 72%)',
-          isAlpha: false
+          glow: 'radial-gradient(circle, rgba(204, 20, 23, 0.50) 0%, transparent 72%)'
         },
         {
           file: 'ESPALDA +.webp',
@@ -20723,8 +20729,7 @@
           angle: { es: 'ESPALDA · DORSAL 5', en: 'BACK · NUMBER 5' },
           meta: { es: 'Continuidad de bastones geométricos oscuros, filetes celestes y dorsal blanco', en: 'Continuous dark geometric stripes, cyan accents, and crisp white dorsal numeral' },
           palette: ['#0E0E10', '#1EA7E1', '#FFFFFF', '#383A3E'],
-          glow: 'radial-gradient(circle, rgba(30, 167, 225, 0.54) 0%, transparent 72%)',
-          isAlpha: false
+          glow: 'radial-gradient(circle, rgba(30, 167, 225, 0.48) 0%, transparent 72%)'
         },
         {
           file: '3_4.webp',
@@ -20733,28 +20738,25 @@
           angle: { es: 'VISTA 3/4 · DETALLE MANGAS', en: '3/4 VIEW · SLEEVE DETAIL' },
           meta: { es: 'Destellos rojos y celestes en hombros con parche de radio en manga izquierda', en: 'Red & cyan shoulder accents paired with left-sleeve media sponsor patch' },
           palette: ['#D92B48', '#2A80C9', '#121214', '#FFFFFF'],
-          glow: 'radial-gradient(circle, rgba(42, 128, 201, 0.52) 0%, transparent 72%)',
-          isAlpha: false
+          glow: 'radial-gradient(circle, rgba(42, 128, 201, 0.48) 0%, transparent 72%)'
         },
         {
           file: 'LATERAL.webp',
-          team: 'Old School FC',
-          title: { es: 'Old School FC · Edición Dorada', en: 'Old School FC · Gold Edition' },
+          team: 'Leones Dorados FC',
+          title: { es: 'Leones Dorados FC · Edición Dorada', en: 'Leones Dorados FC · Gold Edition' },
           angle: { es: 'VISTA 3/4 · PANELES ORO', en: '3/4 VIEW · GOLD PANELS' },
           meta: { es: 'Recortes anatómicos laterales dorados y detalle de insignia circular en manga', en: 'Anatomical golden side curves and circular sponsor insignia on sleeve' },
           palette: ['#F4F4F4', '#B79333', '#222222', '#E2C97E'],
-          glow: 'radial-gradient(circle, rgba(196, 158, 56, 0.50) 0%, transparent 72%)',
-          isAlpha: false
+          glow: 'radial-gradient(circle, rgba(196, 158, 56, 0.46) 0%, transparent 72%)'
         },
         {
           file: 'colores.webp',
           team: 'La Manada',
-          title: { es: 'La Manada · Ficha Cromática', en: 'La Manada · Color Spec' },
-          angle: { es: 'FRENTE · PALETA CMYK / RGB', en: 'FRONT · CMYK / RGB SPEC' },
-          meta: { es: 'Calibración técnica de tintas (#266EA3 · #343434 · #000001) lista para taller', en: 'Press-calibrated ink specification (#266EA3 · #343434 · #000001) ready to print' },
+          title: { es: 'La Manada · Edición Titular', en: 'La Manada · Home Edition' },
+          angle: { es: 'FRENTE · NEGRO & CELESTE', en: 'FRONT · BLACK & CYAN' },
+          meta: { es: 'Vista frontal completa con bastones geométricos, escudo del lobo y filetes celestes', en: 'Full front view featuring geometric stripes, wolf crest, and cyan pinstripes' },
           palette: ['#266EA3', '#343434', '#080808', '#FFFFFF'],
-          glow: 'radial-gradient(circle, rgba(38, 110, 163, 0.56) 0%, transparent 72%)',
-          isAlpha: false
+          glow: 'radial-gradient(circle, rgba(38, 110, 163, 0.50) 0%, transparent 72%)'
         },
         {
           file: 'LATERAL (1).webp',
@@ -20763,8 +20765,7 @@
           angle: { es: 'VISTA 3/4 · CORTE ROJO', en: '3/4 VIEW · CRIMSON CUT' },
           meta: { es: 'Perspectiva lateral destacando mangas negras, puños rojos y detalle de textura', en: 'Angled studio view highlighting black sleeves, red cuffs, and tonal typography' },
           palette: ['#CC1417', '#0D0D0D', '#FFFFFF', '#7A0D10'],
-          glow: 'radial-gradient(circle, rgba(204, 20, 23, 0.54) 0%, transparent 72%)',
-          isAlpha: false
+          glow: 'radial-gradient(circle, rgba(204, 20, 23, 0.50) 0%, transparent 72%)'
         },
         {
           file: 'ESPALDA (1).webp',
@@ -20773,8 +20774,7 @@
           angle: { es: 'ESPALDA · DORSAL 10', en: 'BACK · NUMBER 10' },
           meta: { es: 'Dorsal blanco contorneado de alta lectura, nombre del club y sponsors integrados', en: 'High-visibility outlined white numeral with club typography and lower sponsor' },
           palette: ['#D92B48', '#2A80C9', '#121214', '#FFFFFF'],
-          glow: 'radial-gradient(circle, rgba(128, 72, 186, 0.50) 0%, transparent 72%)',
-          isAlpha: false
+          glow: 'radial-gradient(circle, rgba(128, 72, 186, 0.46) 0%, transparent 72%)'
         },
         {
           file: 'ESPALDA (3).webp',
@@ -20783,8 +20783,7 @@
           angle: { es: 'ESPALDA · DORSAL 10 & LOBO', en: 'BACK · NUMBER 10 & WOLF' },
           meta: { es: 'Detalle de escudo del lobo en la nuca y tipografía dorsal negra de alto contraste', en: 'Wolf crest emblem at the collar nape with crisp high-contrast black numbering' },
           palette: ['#FFFFFF', '#183673', '#121212', '#B59643'],
-          glow: 'radial-gradient(circle, rgba(46, 102, 204, 0.46) 0%, transparent 72%)',
-          isAlpha: true
+          glow: 'radial-gradient(circle, rgba(46, 102, 204, 0.44) 0%, transparent 72%)'
         }
       ];
 
@@ -20901,7 +20900,7 @@
         var badge = document.getElementById('jm-badge');
         var title = document.getElementById('jm-title');
         if (img) {
-          img.src = encodeLocalPath('Diseño de camisetas/' + item.file);
+          img.src = encodeLocalPath('Diseño de camisetas/cutouts/' + item.file);
           img.alt = item.title[lang] || item.title.es;
         }
         if (badge) badge.textContent = numStr + ' / ' + totStr + ' · ' + (item.angle[lang] || item.angle.es);
@@ -20941,10 +20940,9 @@
         if (!host || !dotsHost) return;
 
         host.innerHTML = JERSEY_SHOWCASE.map(function (item, i) {
-          var src = encodeLocalPath('Diseño de camisetas/' + item.file);
-          var cls = item.isAlpha ? 'jersey-slide-img is-alpha-cutout' : 'jersey-slide-img is-studio-blend';
+          var src = encodeLocalPath('Diseño de camisetas/cutouts/' + item.file);
           return '<div class="jersey-slide' + (i === 0 ? ' is-active' : '') + '">' +
-            '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(item.title.es) + '" class="' + cls + '" loading="' + (i < 3 ? 'eager' : 'lazy') + '" decoding="async" />' +
+            '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(item.title.es) + '" class="jersey-slide-img is-alpha-cutout" loading="' + (i < 3 ? 'eager' : 'lazy') + '" decoding="async" />' +
           '</div>';
         }).join('');
 
