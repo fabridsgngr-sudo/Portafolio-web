@@ -543,13 +543,46 @@
     }
 
     @keyframes orbFloatA {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(42px, -28px) scale(1.12); }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(42px, -28px, 0) scale(1.12); }
     }
 
     @keyframes orbFloatB {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(-38px, 32px) scale(1.08); }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-38px, 32px, 0) scale(1.08); }
+    }
+
+    /* Aislamiento de pintura/layout entre secciones independientes y escudo 60fps en móvil */
+    .brands-strip-section,
+    .prepress-section,
+    .jersey-section,
+    .certs-section,
+    .contact-section,
+    .rating-section,
+    .reviews-mini-section {
+      contain: layout style;
+    }
+
+    @media (max-width: 768px) {
+      .organic-tex-img,
+      .atmo-orb {
+        animation: none !important;
+      }
+      .site-header,
+      .brand-pill,
+      .header-tools,
+      .hero-floating-nav,
+      .hero-scroll-pill,
+      .avatar-bubble,
+      .work-orbit-hud,
+      .jersey-stage-pill,
+      .jersey-live-card,
+      .prepress-spec-pill,
+      .cert-card,
+      .composer-card {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
     }
 
     /* =========================================================================
@@ -1640,7 +1673,6 @@
       display: flex;
       align-items: flex-end;
       justify-content: flex-end;
-      filter: drop-shadow(-14px 12px 26px rgba(5, 1, 10, 0.82)) drop-shadow(0 0 26px rgba(145, 76, 255, 0.22));
     }
 
     .hero-tv-canvas {
@@ -1708,14 +1740,12 @@
       gap: 7px;
       padding: 6px 10px;
       border-radius: 12px;
-      background: rgba(254, 255, 252, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(254, 255, 252, 0.92);
-      box-shadow: 0 16px 34px -14px rgba(13, 3, 3, 0.45), 0 0 0 1px rgba(13, 3, 3, 0.06);
+      background: rgba(254, 255, 252, 0.94);
+      border: 1px solid rgba(254, 255, 252, 0.96);
+      box-shadow: 0 12px 26px -12px rgba(13, 3, 3, 0.44);
       color: var(--ink);
       white-space: nowrap;
-      will-change: transform, opacity, filter;
+      will-change: transform, opacity;
       cursor: default;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
@@ -1914,6 +1944,7 @@
       pointer-events: none;
       opacity: 0;
       white-space: nowrap;
+      will-change: transform, opacity;
     }
 
     .hero-line-main.is-word-glitch {
@@ -1976,6 +2007,7 @@
       pointer-events: none;
       opacity: 0;
       white-space: inherit;
+      will-change: transform, opacity;
     }
 
     .is-title-glitch .title-glitch-word {
@@ -3448,14 +3480,14 @@
       transition: filter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Retrato protagonista recortado real (con alpha) centrado dentro del cilindro 3D (z:20) */
+    /* Retrato protagonista recortado real (con alpha) ampliado y centrado dentro de la gran órbita 3D (z:20) */
     .work-subject-centerpiece {
       position: absolute;
       left: 50%;
-      top: 41.5%;
+      top: 40%;
       z-index: 20;
       transform: translate3d(-50%, -50%, 0);
-      height: clamp(510px, 75vh, 675px);
+      height: clamp(565px, 82vh, 755px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -3465,15 +3497,14 @@
 
     .work-subject-halo {
       position: absolute;
-      inset: -16% -32%;
+      inset: -18% -36%;
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 46% 52% at 32% 40%, rgba(255, 18, 68, 0.28) 0%, transparent 70%),
-        radial-gradient(ellipse 48% 52% at 68% 44%, rgba(28, 108, 198, 0.22) 0%, transparent 72%),
-        radial-gradient(ellipse 54% 46% at 50% 62%, rgba(129, 22, 224, 0.16) 0%, transparent 74%);
-      filter: blur(26px);
-      transition: filter 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+        radial-gradient(ellipse 46% 52% at 32% 40%, rgba(255, 18, 68, 0.24) 0%, transparent 72%),
+        radial-gradient(ellipse 48% 52% at 68% 44%, rgba(28, 108, 198, 0.20) 0%, transparent 74%),
+        radial-gradient(ellipse 54% 46% at 50% 62%, rgba(129, 22, 224, 0.15) 0%, transparent 76%);
+      transition: opacity 0.42s ease;
     }
 
     /* Contenedor con difuminado suave en los bordes laterales (brazos) e inferior para evitar cualquier corte brusco */
@@ -3570,40 +3601,35 @@
     }
 
     .work-section.is-work-mono .work-subject-halo {
-      filter: blur(26px) grayscale(1);
-      opacity: 0.42;
+      opacity: 0.28;
     }
 
-    /* Glitch realista orgánico (aberración cromática y micro-desfase de señal sin cortes duros) */
+    /* Glitch realista orgánico (GPU-composited: aberración cromática vía capas RGB sin drop-shadow/blur costoso) */
     .work-section.is-work-glitching .work-subject-img {
-      filter: brightness(1.02) contrast(1.17) saturate(1.14)
-        drop-shadow(-3.5px 0 0 rgba(255, 0, 85, 0.44))
-        drop-shadow(3.5px 0 0 rgba(0, 238, 255, 0.42));
+      filter: brightness(1.03) contrast(1.16) saturate(1.14);
       animation: workSignalMicroJitter 0.48s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
     .work-section.is-work-mono.is-work-glitching .work-subject-img {
-      filter: grayscale(1) saturate(0) contrast(1.30) brightness(0.98)
-        drop-shadow(-4px 0 0 rgba(255, 0, 85, 0.54))
-        drop-shadow(4px 0 0 rgba(0, 238, 255, 0.50));
+      filter: grayscale(1) saturate(0) contrast(1.30) brightness(0.98);
       animation: workSignalMicroJitter 0.48s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
     }
 
     .work-section.is-work-glitching .work-glitch-r {
       mix-blend-mode: screen;
-      filter: sepia(1) hue-rotate(302deg) saturate(5.2) brightness(1.06) contrast(1.22) blur(0.45px);
+      filter: sepia(1) hue-rotate(302deg) saturate(5.2) brightness(1.06) contrast(1.22);
       animation: workChromaWaveA 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .work-section.is-work-glitching .work-glitch-c {
       mix-blend-mode: screen;
-      filter: sepia(1) hue-rotate(152deg) saturate(4.8) brightness(1.05) contrast(1.20) blur(0.45px);
+      filter: sepia(1) hue-rotate(152deg) saturate(4.8) brightness(1.05) contrast(1.20);
       animation: workChromaWaveB 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .work-section.is-work-glitching .work-glitch-g {
       mix-blend-mode: screen;
-      filter: sepia(1) hue-rotate(54deg) saturate(4.6) brightness(1.08) contrast(1.24) blur(0.5px);
+      filter: sepia(1) hue-rotate(54deg) saturate(4.6) brightness(1.08) contrast(1.24);
       animation: workChromaWaveC 0.50s ease-out forwards;
     }
 
@@ -3678,18 +3704,14 @@
       will-change: transform, opacity, clip-path;
     }
 
-    /* Modo esporádico AGRESIVO: rompe la imagen en franjas desplazadas + líneas de color estilo portada */
+    /* Modo esporádico AGRESIVO: rompe la imagen en franjas desplazadas + líneas de color estilo portada (optimizado GPU) */
     .work-section.is-work-shatter .work-subject-img {
-      filter: brightness(1.06) contrast(1.30) saturate(1.22)
-        drop-shadow(-7px 0 0 rgba(255, 0, 85, 0.72))
-        drop-shadow(7px 0 0 rgba(0, 238, 255, 0.68));
+      filter: brightness(1.06) contrast(1.28) saturate(1.20);
       animation: workShatterBody 0.44s steps(2, end) forwards;
     }
 
     .work-section.is-work-mono.is-work-shatter .work-subject-img {
-      filter: grayscale(1) saturate(0) contrast(1.45) brightness(1.02)
-        drop-shadow(-7px 0 0 rgba(255, 0, 85, 0.82))
-        drop-shadow(7px 0 0 rgba(0, 238, 255, 0.78));
+      filter: grayscale(1) saturate(0) contrast(1.42) brightness(1.02);
       animation: workShatterBody 0.44s steps(2, end) forwards;
     }
 
@@ -3812,22 +3834,16 @@
 
     .work-section.is-work-sketch .work-subject-halo {
       opacity: 0.92;
-      filter: blur(28px) saturate(1.48) brightness(1.08);
     }
 
     .work-section.is-work-sketch .work-sketch-stage {
       opacity: 1;
     }
 
-    /* Mientras un boceto está visible, mantiene SIEMPRE un efecto glitch roto/fracturado continuo (nunca limpio ni estático) */
+    /* Mientras un boceto está visible, mantiene glitch roto/fracturado en GPU (transform + capas RGB inset + líneas neón, 0 polygon/drop-shadow lag) */
     .work-section.is-work-sketch .work-sketch-img.is-sketch-pick {
       opacity: 1;
-      filter:
-        brightness(1.06)
-        contrast(1.26)
-        drop-shadow(-6px 0 0 rgba(255, 0, 85, 0.90))
-        drop-shadow(6px 0 0 rgba(0, 238, 255, 0.88))
-        drop-shadow(0 0 22px rgba(208, 255, 0, 0.24));
+      filter: brightness(1.06) contrast(1.26);
       animation: workSketchBrokenBody 0.34s steps(5, end) infinite;
     }
 
@@ -3861,39 +3877,17 @@
 
     /* Pico extra agresivo en el instante exacto de entrada y salida hacia la foto real */
     .work-section.is-work-sketch.is-sketch-cut .work-sketch-img.is-sketch-pick {
-      filter:
-        brightness(1.14)
-        contrast(1.36)
-        drop-shadow(-11px 0 0 rgba(255, 0, 85, 0.96))
-        drop-shadow(11px 0 0 rgba(0, 238, 255, 0.94));
+      filter: brightness(1.14) contrast(1.36);
       animation: workSketchCutBurst 0.16s steps(2, end) forwards;
     }
 
     @keyframes workSketchBrokenBody {
-      0% {
-        transform: translate3d(calc(-50% - 5px), 1px, 0) skewX(-2.8deg);
-        clip-path: polygon(0 0, 100% 0, 100% 18%, 0 18%, 0 24%, 100% 24%, 100% 100%, 0 100%);
-      }
-      20% {
-        transform: translate3d(calc(-50% + 7px), -2px, 0) skewX(3.5deg);
-        clip-path: polygon(0 0, 100% 0, 100% 26%, 0 26%, 0 34%, 100% 34%, 100% 100%, 0 100%);
-      }
-      40% {
-        transform: translate3d(calc(-50% - 8px), 1px, 0) skewX(-3.9deg);
-        clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%, 0 59%, 100% 59%, 100% 100%, 0 100%);
-      }
-      60% {
-        transform: translate3d(calc(-50% + 6px), 2px, 0) skewX(2.8deg);
-        clip-path: polygon(0 0, 100% 0, 100% 36%, 0 36%, 0 43%, 100% 43%, 100% 72%, 0 72%, 0 79%, 100% 79%, 100% 100%, 0 100%);
-      }
-      80% {
-        transform: translate3d(calc(-50% - 6px), -1px, 0) skewX(-3.2deg);
-        clip-path: polygon(0 0, 100% 0, 100% 14%, 0 14%, 0 21%, 100% 21%, 100% 62%, 0 62%, 0 69%, 100% 69%, 100% 100%, 0 100%);
-      }
-      100% {
-        transform: translate3d(calc(-50% + 4px), 0, 0) skewX(2.2deg);
-        clip-path: polygon(0 0, 100% 0, 100% 42%, 0 42%, 0 49%, 100% 49%, 100% 100%, 0 100%);
-      }
+      0%   { transform: translate3d(calc(-50% - 5px), 1px, 0) skewX(-2.8deg); }
+      20%  { transform: translate3d(calc(-50% + 7px), -2px, 0) skewX(3.5deg); }
+      40%  { transform: translate3d(calc(-50% - 8px), 1px, 0) skewX(-3.9deg); }
+      60%  { transform: translate3d(calc(-50% + 6px), 2px, 0) skewX(2.8deg); }
+      80%  { transform: translate3d(calc(-50% - 6px), -1px, 0) skewX(-3.2deg); }
+      100% { transform: translate3d(calc(-50% + 4px), 0, 0) skewX(2.2deg); }
     }
 
     @keyframes workSketchCutBurst {
@@ -4196,21 +4190,21 @@
       color: #0D0303;
     }
 
-    /* Escenario cilíndrico 3D (CircularCarousel) a ancho completo orbitando alrededor del retrato */
+    /* Escenario cilíndrico 3D (CircularCarousel) expandido a ancho completo orbitando los 28 proyectos alrededor del retrato */
     .marquee-viewport {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 1680px;
+      max-width: 100%;
       margin: 4px auto 0;
-      padding: 0 10px;
+      padding: 0;
       overflow: visible;
       will-change: transform, opacity;
     }
 
     @media (min-width: 1060px) {
       .marquee-viewport {
-        margin-top: -128px;
+        margin-top: -136px;
       }
     }
 
@@ -4221,7 +4215,7 @@
       position: relative;
       isolation: isolate;
       width: 100%;
-      height: clamp(650px, 84vh, 790px);
+      height: clamp(680px, 86vh, 830px);
       overflow: visible;
       outline: none;
       touch-action: pan-y;
@@ -4243,7 +4237,7 @@
     }
 
     .circular-carousel:focus-visible {
-      box-shadow: inset 0 0 0 2px rgba(187, 239, 31, 0.48);
+      box-shadow: inset 0 0 0 2px rgba(255, 36, 107, 0.55);
       border-radius: 24px;
     }
 
@@ -4285,6 +4279,11 @@
       transform-style: preserve-3d;
     }
 
+    .circular-carousel__camera,
+    .circular-carousel__ring {
+      will-change: transform;
+    }
+
     .circular-carousel__camera {
       position: relative;
     }
@@ -4296,13 +4295,12 @@
       top: 0;
     }
 
-    .circular-carousel__card {
+    .circular-carousel__card--front {
       pointer-events: auto;
     }
 
-    .circular-carousel__card.is-cc-occluded,
-    .circular-carousel__card.is-cc-occluded .circular-carousel__tile {
-      pointer-events: none !important;
+    .circular-carousel__card--back {
+      pointer-events: none;
     }
 
     .circular-carousel__tile {
@@ -4330,21 +4328,20 @@
       overflow: hidden;
       background: #0F0B18;
       box-shadow:
-        inset 0 1px 0 rgba(239, 248, 255, 0.16),
-        inset 0 -1px 0 rgba(239, 248, 255, 0.10);
-      transition: box-shadow 0.25s ease;
+        inset 0 1px 0 rgba(239, 248, 255, 0.14),
+        inset 0 -1px 0 rgba(239, 248, 255, 0.08);
     }
 
     .circular-carousel__card.is-cc-front .circular-carousel__tile--front .circular-carousel__frame {
       box-shadow:
-        inset 0 1.5px 0 rgba(255, 42, 95, 0.72),
-        inset 0 -1.5px 0 rgba(187, 239, 31, 0.56);
+        inset 0 1.5px 0 rgba(255, 36, 107, 0.85),
+        inset 0 -1.5px 0 rgba(255, 0, 85, 0.72);
     }
 
     .circular-carousel__card.is-cc-hover .circular-carousel__tile--front .circular-carousel__frame {
       box-shadow:
-        inset 0 2px 0 rgba(187, 239, 31, 0.95),
-        inset 0 -2px 0 rgba(187, 239, 31, 0.90);
+        inset 0 2px 0 rgba(255, 36, 107, 1),
+        inset 0 -2px 0 rgba(255, 0, 85, 0.92);
     }
 
     .circular-carousel__photo {
@@ -4371,7 +4368,7 @@
 
     .circular-carousel__shade {
       background: var(--cc-fade);
-      opacity: var(--cc-depth, 0);
+      opacity: 0;
     }
 
     .circular-carousel__inner {
@@ -4405,20 +4402,19 @@
       gap: 5px;
       padding: 10px 22px 9px;
       border-radius: 18px;
-      background: rgba(11, 8, 18, 0.74);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(239, 248, 255, 0.14);
+      background: rgba(11, 8, 18, 0.90);
+      border: 1px solid rgba(255, 36, 107, 0.28);
+      box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.85);
       color: inherit;
       font-family: inherit;
       text-align: center;
-      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      transition: border-color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
     }
 
     .circular-carousel__caption-btn:hover {
-      border-color: rgba(187, 239, 31, 0.56);
+      border-color: rgba(255, 36, 107, 0.78);
       transform: translateY(-2px);
-      box-shadow: 0 14px 36px -12px rgba(187, 239, 31, 0.26);
+      box-shadow: 0 14px 36px -12px rgba(255, 0, 85, 0.38);
     }
 
     .circular-carousel__title {
@@ -4431,14 +4427,21 @@
       letter-spacing: -0.01em;
       line-height: 1.3;
       color: #EFF8FF;
-      animation: circular-carousel-title 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .circular-carousel__title-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: circular-carousel-title 420ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .circular-carousel__subtitle {
       font-size: 12px;
-      font-weight: 500;
-      opacity: 0.65;
-      margin-top: 1px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: rgba(255, 194, 212, 0.82);
+      margin-top: 2px;
     }
 
     .circular-carousel__meta-row {
@@ -4456,12 +4459,12 @@
       font-size: 12px;
       font-variant-numeric: tabular-nums;
       line-height: 1;
-      color: var(--lime-bright);
-      opacity: 0.92;
+      color: #FF3374;
+      font-weight: 700;
     }
 
     .circular-carousel__slash {
-      opacity: 0.5;
+      opacity: 0.52;
       color: rgba(239, 248, 255, 0.72);
     }
 
@@ -4478,7 +4481,7 @@
     .circular-carousel__reel {
       display: flex;
       flex-direction: column;
-      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .circular-carousel__reel > span {
@@ -4489,16 +4492,16 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(187, 239, 31, 0.14);
-      border: 1px solid rgba(187, 239, 31, 0.38);
+      background: linear-gradient(135deg, rgba(255, 36, 107, 0.22) 0%, rgba(255, 0, 85, 0.16) 100%);
+      border: 1px solid rgba(255, 36, 107, 0.56);
       font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: var(--lime-bright);
+      color: #FF4D86;
     }
 
     .circular-carousel__live {
@@ -4613,14 +4616,14 @@
 
     @media (max-width: 768px) {
       .work-orbit-stage.circular-carousel {
-        height: 470px;
+        height: 485px;
       }
       .work-subject-centerpiece {
-        height: 256px;
-        top: 31%;
+        height: 278px;
+        top: 30%;
       }
       .circular-carousel__caption {
-        bottom: 4px;
+        bottom: 6px;
       }
       .circular-carousel__caption-btn {
         padding: 7px 14px;
@@ -5883,11 +5886,10 @@
 
     .jersey-stage-glow {
       position: absolute;
-      inset: 6% 8%;
+      inset: -4% 2%;
       border-radius: 50%;
       pointer-events: none;
-      opacity: 0.24;
-      filter: blur(78px);
+      opacity: 0.22;
       transition: background 0.9s ease, opacity 0.6s ease;
       z-index: 1;
     }
@@ -5938,6 +5940,9 @@
       user-select: none;
       -webkit-user-drag: none;
       filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.78));
+    }
+
+    .jersey-slide.is-active .jersey-slide-img {
       animation: jerseyFloat 5.2s ease-in-out infinite;
     }
 
@@ -6044,7 +6049,6 @@
       }
       .jersey-stage-glow {
         opacity: 0.16;
-        filter: blur(42px);
       }
       .jersey-slide {
         padding: 4px 4px 28px;
@@ -11636,8 +11640,6 @@
           </div>
           <div id="cc-live" class="circular-carousel__live" aria-live="polite" aria-atomic="true"></div>
         </div>
-
-        <div id="work-ring-pager" class="work-ring-pager is-hidden" role="group" aria-label="Colecciones del anillo 3D"></div>
       </div>
 
       <div class="container work-inner">
@@ -14614,7 +14616,7 @@
           bg: 'linear-gradient(135deg, #0D0B1F 0%, #3B0B52 52%, #00B8D9 100%)',
           palette: ['#FF1FA8', '#00E5FF', '#00F5A0', '#D4A843'],
           tools: ['id', 'ps', 'ai', 'ia'],
-          cardPreviewIndices: [0, 1, 2, 3],
+          cardPreviewIndices: [2, 0, 1, 3],
           gallery: [
             {
               key: 'al01',
@@ -15354,8 +15356,13 @@
         }
 
         var aboutSecNav = document.getElementById('sobre-mi');
+        var sectionEls = sectionIds.map(function (sid) {
+          return { id: sid, el: document.getElementById(sid) };
+        }).filter(function (x) { return Boolean(x.el); });
+        var navScrollRaf = 0;
 
         function onScroll() {
+          navScrollRaf = 0;
           var y = window.scrollY || window.pageYOffset || 0;
           if (header) {
             var pastHero = aboutSecNav
@@ -15366,12 +15373,10 @@
 
           var current = 'hero';
           var pivot = window.innerHeight * 0.38;
-          for (var i = 0; i < sectionIds.length; i++) {
-            var secEl = document.getElementById(sectionIds[i]);
-            if (!secEl) continue;
-            var rect = secEl.getBoundingClientRect();
+          for (var i = 0; i < sectionEls.length; i++) {
+            var rect = sectionEls[i].el.getBoundingClientRect();
             if (rect.top <= pivot && rect.bottom > 80) {
-              current = sectionIds[i];
+              current = sectionEls[i].id;
             }
           }
 
@@ -15382,7 +15387,13 @@
           window.__portfolioBridge.setSection(current);
         }
 
-        window.addEventListener('scroll', onScroll, { passive: true });
+        function scheduleNavScroll() {
+          if (!navScrollRaf) {
+            navScrollRaf = requestAnimationFrame(onScroll);
+          }
+        }
+
+        window.addEventListener('scroll', scheduleNavScroll, { passive: true });
         onScroll();
 
         // Volver 100% hasta el tope superior (scrollY = 0) al hacer clic en el nombre o "Volver arriba"
@@ -15452,6 +15463,13 @@
         }
 
         var rafId = null;
+        var cachedW = stage.clientWidth || window.innerWidth;
+        var cachedH = stage.clientHeight || window.innerHeight;
+        function updateStageSize() {
+          cachedW = stage.clientWidth || window.innerWidth;
+          cachedH = stage.clientHeight || window.innerHeight;
+        }
+        window.addEventListener('resize', updateStageSize, { passive: true });
 
         function tick(now) {
           if (!sectionVisible.hero || document.hidden) {
@@ -15465,9 +15483,8 @@
           orbitVel += (targetVel - orbitVel) * Math.min(1, dt * 2.8);
           angle += dt * orbitVel;
 
-          var rect = stage.getBoundingClientRect();
-          var w = rect.width || window.innerWidth;
-          var h = rect.height || window.innerHeight;
+          var w = cachedW;
+          var h = cachedH;
           var isSmall = w <= 768;
           var sp = isSmall ? 0 : heroScrollCam.p;
           var orbitZoom = 1 + sp * 0.44;
@@ -15506,29 +15523,26 @@
 
             var depth = Math.sin(theta);
             var opacity = 1;
-            var blur = 0;
             var scale = 0.86;
             var mobileScale = isSmall ? 0.76 : 1;
 
             if (depth >= 0) {
               // Adelante de la silueta y SIEMPRE por encima de la línea frontal (z:10 > z:8)
               opacity = (0.88 + depth * 0.12) * orbitFade;
-              blur = isSmall ? 0 : Math.max(0, (1 - depth * 4.0) * 0.5);
               scale = (0.84 + depth * 0.14) * (1 + sp * 0.14) * mobileScale;
-              card.style.zIndex = '10';
-              card.style.pointerEvents = orbitFade > 0.2 ? 'auto' : 'none';
+              if (card._z !== '10') { card._z = '10'; card.style.zIndex = '10'; }
+              var canClick = orbitFade > 0.2;
+              if (card._pe !== canClick) { card._pe = canClick; card.style.pointerEvents = canClick ? 'auto' : 'none'; }
             } else {
-              // Detrás de la silueta (z:6 < z:7) y por encima de la línea trasera (z:6 > z:5)
+              // Detrás de la silueta (z:6 < z:7) con atenuación suave de opacidad+escala (0 repintados de blur por cuadro)
               var backDepth = -depth;
-              opacity = (0.84 - backDepth * 0.26) * orbitFade;
-              blur = isSmall ? 0 : (0.7 + backDepth * 3.1);
-              scale = (0.84 - backDepth * 0.16) * (1 + sp * 0.10) * mobileScale;
-              card.style.zIndex = '6';
-              card.style.pointerEvents = 'none';
+              opacity = (0.72 - backDepth * 0.34) * orbitFade;
+              scale = (0.82 - backDepth * 0.18) * (1 + sp * 0.10) * mobileScale;
+              if (card._z !== '6') { card._z = '6'; card.style.zIndex = '6'; }
+              if (card._pe !== false) { card._pe = false; card.style.pointerEvents = 'none'; }
             }
 
             card.style.opacity = opacity.toFixed(3);
-            card.style.filter = blur > 0.15 ? 'blur(' + blur.toFixed(1) + 'px)' : 'none';
             card.style.transform =
               'translate3d(' + px.toFixed(1) + 'px, ' + py.toFixed(1) + 'px, 0) translate(-50%, -50%) scale(' + scale.toFixed(3) + ')';
           });
@@ -17906,8 +17920,10 @@
         function pulseSketchCut(idx, cutMs) {
           setActiveSketch(idx);
           workSec.classList.remove('is-sketch-cut');
-          void workSec.offsetWidth;
-          workSec.classList.add('is-work-sketch', 'is-sketch-cut');
+          requestAnimationFrame(function () {
+            if (!sectionVisible.trabajos || document.hidden) return;
+            workSec.classList.add('is-work-sketch', 'is-sketch-cut');
+          });
           subTimers.push(setTimeout(function () {
             workSec.classList.remove('is-sketch-cut');
           }, cutMs || 165));
@@ -17920,8 +17936,10 @@
 
           workSec.classList.remove('is-work-glitching', 'is-work-shatter', 'is-work-mono');
           clearSketchState();
-          void workSec.offsetWidth;
-          workSec.classList.add('is-work-shatter');
+          requestAnimationFrame(function () {
+            if (!sectionVisible.trabajos || document.hidden) return;
+            workSec.classList.add('is-work-shatter');
+          });
 
           var holdDuration = 820 + Math.random() * 240;
 
@@ -17979,8 +17997,10 @@
 
           workSec.classList.remove('is-work-glitching', 'is-work-shatter');
           clearSketchState();
-          void workSec.offsetWidth;
-          workSec.classList.add(activeClass);
+          requestAnimationFrame(function () {
+            if (!sectionVisible.trabajos || document.hidden) return;
+            workSec.classList.add(activeClass);
+          });
 
           if (withMono) {
             workSec.classList.add('is-work-mono');
@@ -18380,14 +18400,16 @@
 
           restoreCleanWord();
           var clean = getCleanWord();
-          var lockedW = pill.getBoundingClientRect().width;
+          var lockedW = pill.offsetWidth || 0;
           if (lockedW > 0) {
-            pill.style.width = lockedW.toFixed(1) + 'px';
+            pill.style.width = lockedW + 'px';
             pill.style.justifyContent = 'center';
           }
 
-          void pill.offsetWidth;
-          pill.classList.add('is-word-glitch');
+          requestAnimationFrame(function () {
+            if (document.hidden) return;
+            pill.classList.add('is-word-glitch');
+          });
 
           var steps = [0.42, 0.65, 0.52, 0.70, 0.45, 0.30, 0.18];
           steps.forEach(function (intensity, idx) {
@@ -18504,13 +18526,17 @@
 
           restoreItem(item);
           var clean = getClean(item);
-          var lockedW = item.host.getBoundingClientRect().width;
-          if (lockedW > 0) {
-            item.host.style.minWidth = lockedW.toFixed(1) + 'px';
+          if (!item.lockedW) {
+            item.lockedW = item.host.offsetWidth || 0;
+          }
+          if (item.lockedW > 0) {
+            item.host.style.minWidth = item.lockedW + 'px';
           }
 
-          void item.host.offsetWidth;
-          item.host.classList.add('is-title-glitch');
+          requestAnimationFrame(function () {
+            if (document.hidden || !sectionVisible[item.secId]) return;
+            item.host.classList.add('is-title-glitch');
+          });
 
           var steps = [0.22, 0.40, 0.30, 0.42, 0.25, 0.14];
           steps.forEach(function (intensity, idx) {
@@ -19739,77 +19765,53 @@
         });
       }
 
+      // Portadas 1:1 curadas a medida para el carrusel 3D cilíndrico (sin modificar el orden interno de cada caso)
+      var CURATED_RING_COVERS = {
+        'cafe-black': { src: './Proyectos/covers/cafe-black.webp', pos: '50% 50%' },
+        'pack-snacki': { src: './Proyectos/covers/pack-snacki.webp', pos: '50% 50%' },
+        'ecoride': { src: './Proyectos/covers/ecoride.webp', pos: '50% 50%' },
+        'elepants': { src: './Proyectos/covers/elepants.webp', pos: '50% 50%' },
+        'pack-mates': { src: './Proyectos/covers/pack-mates.webp', pos: '50% 50%' },
+        'walnuss': { src: './Proyectos/covers/walnuss.webp', pos: '50% 50%' },
+        'clips-pack': { src: './Proyectos/covers/clips-pack.webp', pos: '50% 50%' },
+        'gorillaz-editorial': { index: 1, pos: '42% 52%' },
+        'poster-pipa': { index: 0, pos: '50% 42%' },
+        'flamenco-arg': { index: 0, pos: '50% 35%' },
+        'fanzine-fashion-revolution': { index: 0, pos: '50% 54%' },
+        'afiche-messi': { index: 0, pos: '50% 38%' },
+        'revista-alan': { index: 2, pos: '50% 68%' },
+        'publicidad-web-tbs': { index: 0, pos: '30% 50%' }
+      };
+
       function getProjectCoverItem(proj) {
         var customSrc = state.customMockups && state.customMockups[proj.id];
+        var curated = CURATED_RING_COVERS[proj.id] || null;
         var galleryItems = getLoadedGalleryItems(proj);
         var lead = null;
         if (galleryItems.length) {
-          var firstIdx = Array.isArray(proj.cardPreviewIndices) && proj.cardPreviewIndices.length
-            ? proj.cardPreviewIndices[0]
-            : 0;
+          var firstIdx = (curated && typeof curated.index === 'number')
+            ? curated.index
+            : (Array.isArray(proj.cardPreviewIndices) && proj.cardPreviewIndices.length ? proj.cardPreviewIndices[0] : 0);
           lead = galleryItems[firstIdx] || galleryItems[0];
         }
-        var src = customSrc || (lead && lead.url) || '';
-        var fallbackUrl = (!customSrc && lead && lead.fallbackUrl) ? lead.fallbackUrl : '';
+        // Usa miniaturas retina 440x440 pre-recortadas para el cilindro 3D (35x menos VRAM y 60fps estables);
+        // al abrir cada caso de estudio se cargan las imágenes originales en máxima resolución.
+        var ringThumbSrc = './Proyectos/covers/ring/' + proj.id + '.webp?v=2';
+        var fullFallback = (curated && curated.src) || (lead && lead.url) || '';
+        var src = customSrc || ringThumbSrc;
+        var fallbackUrl = customSrc ? '' : fullFallback;
+        var coverPos = '50% 50%';
         var catTxt = (proj.catLabel && (proj.catLabel[state.lang] || proj.catLabel.es)) || '';
         return {
           id: proj.id,
           src: src,
           fallbackUrl: fallbackUrl,
+          coverPos: coverPos,
           alt: proj.title,
           title: proj.title,
-          subtitle: catTxt + (proj.year ? ' · ' + proj.year : ''),
+          subtitle: catTxt,
           project: proj
         };
-      }
-
-      function getRingChunks(list) {
-        if (!list || !list.length) return [];
-        if (list.length <= 10) return [list];
-        var chunks = [];
-        for (var i = 0; i < list.length; i += 10) {
-          chunks.push(list.slice(i, i + 10));
-        }
-        return chunks;
-      }
-
-      function renderRingPager(filteredList) {
-        var pager = document.getElementById('work-ring-pager');
-        if (!pager) return;
-        var chunks = getRingChunks(filteredList);
-        if (chunks.length <= 1) {
-          pager.innerHTML = '';
-          pager.classList.add('is-hidden');
-          state.ringPage = 0;
-          return;
-        }
-        if (state.ringPage >= chunks.length) state.ringPage = 0;
-        pager.classList.remove('is-hidden');
-        var offset = 0;
-        pager.innerHTML = chunks.map(function (chunk, idx) {
-          var fromN = offset + 1;
-          var toN = offset + chunk.length;
-          offset += chunk.length;
-          var fromStr = (fromN < 10 ? '0' : '') + fromN;
-          var toStr = (toN < 10 ? '0' : '') + toN;
-          var activeCls = idx === state.ringPage ? ' is-active' : '';
-          return '<button type="button" class="work-ring-page-btn' + activeCls + '" data-ring-page="' + idx + '">' +
-            fromStr + '–' + toStr +
-          '</button>';
-        }).join('');
-
-        pager.querySelectorAll('button[data-ring-page]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var nextPage = Number(btn.getAttribute('data-ring-page'));
-            if (isNaN(nextPage) || nextPage === state.ringPage) return;
-            state.ringPage = nextPage;
-            renderRingPager(filteredList);
-            if (workCircularCarousel) {
-              var activeChunk = chunks[state.ringPage] || chunks[0] || [];
-              workCircularCarousel.setItems(activeChunk.map(getProjectCoverItem), { preferCrossfade: true });
-            }
-          });
-        });
       }
 
       function updateShowcaseStatusUI() {
@@ -19891,11 +19893,8 @@
           grid.innerHTML = list.map(buildProjectCardHtml).join('');
           bindProjectCardEvents(grid, false);
         }
-        renderRingPager(list);
         if (workCircularCarousel) {
-          var chunks = getRingChunks(list);
-          var activeChunk = chunks[state.ringPage] || chunks[0] || [];
-          workCircularCarousel.setItems(activeChunk.map(getProjectCoverItem), { preferCrossfade: false });
+          workCircularCarousel.setItems(list.map(getProjectCoverItem), { preferCrossfade: false });
         }
         updateShowcaseStatusUI();
       }
@@ -19935,17 +19934,30 @@
         var CONFIG = {
           intro: 'rise',
           cardWidthDesktop: 230,
+          cardWidthDesktopGrand: 192,
           cardWidthMobile: 196,
+          cardWidthMobileGrand: 136,
           aspectRatio: 1,
           gapDesktop: 46,
-          gapMobile: 18,
-          minRadiusDesktop: 390,
-          minRadiusMobile: 215,
-          tilt: -16,
+          gapDesktopGrand: 20,
+          gapMobile: 20,
+          gapMobileGrand: 14,
+          minRadiusDesktop: 485,
+          minRadiusDesktopGrand: 560,
+          minRadiusMobile: 230,
+          minRadiusMobileGrand: 240,
+          tiltDesktop: -15.5,
+          tiltDesktopGrand: -12.5,
+          tiltMobile: -15,
+          tiltMobileGrand: -9,
           curve: 0.94,
           perspectiveDesktop: 2360,
+          perspectiveDesktopGrand: 2150,
           perspectiveMobile: 1750,
+          perspectiveMobileGrand: 1650,
           speed: 16,
+          speedGrandDesktop: 9.5,
+          speedGrandMobile: 10,
           direction: 'left',
           draggable: true,
           momentum: 0.73,
@@ -19989,13 +20001,18 @@
         var cc = {
           items: [],
           sourcesKey: '',
-          cardEls: [],
+          frontCardEls: [],
+          backCardEls: [],
           tiles: [],
           cardW: CONFIG.cardWidthDesktop,
           cardH: CONFIG.cardWidthDesktop,
           gap: CONFIG.gapDesktop,
           radius: 440,
           step: 36,
+          tilt: CONFIG.tiltDesktop,
+          speed: CONFIG.speed,
+          isGrand: false,
+          tilesPerCard: 6,
           perspective: CONFIG.perspectiveDesktop,
           isSmall: false,
           angle: 0,
@@ -20011,6 +20028,8 @@
           pitch: 0,
           intro: null,
           introDone: false,
+          introJustEnded: false,
+          lastSwell: -1,
           ready: false,
           holdUntil: 0,
           suppressClick: false,
@@ -20086,14 +20105,13 @@
           }
           if (captionTitle && (forceTitle || captionTitle.getAttribute('data-cc-title-key') !== item.id + '|' + state.lang)) {
             captionTitle.setAttribute('data-cc-title-key', item.id + '|' + state.lang);
-            captionTitle.innerHTML =
+            var titleInner = document.createElement('span');
+            titleInner.className = 'circular-carousel__title-inner';
+            titleInner.innerHTML =
               escapeHtml(item.title || item.alt) +
               (item.subtitle ? '<span class="circular-carousel__subtitle">' + escapeHtml(item.subtitle) + '</span>' : '');
-            if (!reducedMotion) {
-              captionTitle.style.animation = 'none';
-              void captionTitle.offsetWidth;
-              captionTitle.style.animation = '';
-            }
+            captionTitle.innerHTML = '';
+            captionTitle.appendChild(titleInner);
           }
           if (liveEl) {
             liveEl.textContent = (item.title || item.alt) + ', ' + (idx + 1) + ' / ' + count;
@@ -20104,10 +20122,25 @@
           var count = Math.max(1, cc.items.length);
           var w = (root && root.clientWidth) ? root.clientWidth : window.innerWidth;
           cc.isSmall = w <= 768;
-          cc.cardW = Math.max(40, cc.isSmall ? CONFIG.cardWidthMobile : CONFIG.cardWidthDesktop);
+          cc.isGrand = count > 12;
+
+          var targetCardW = cc.isSmall
+            ? (cc.isGrand ? CONFIG.cardWidthMobileGrand : CONFIG.cardWidthMobile)
+            : (cc.isGrand ? CONFIG.cardWidthDesktopGrand : CONFIG.cardWidthDesktop);
+          cc.cardW = Math.max(40, targetCardW);
           cc.cardH = cc.cardW / clampNum(CONFIG.aspectRatio, 0.2, 5);
-          cc.gap = cc.isSmall ? CONFIG.gapMobile : CONFIG.gapDesktop;
-          cc.perspective = cc.isSmall ? CONFIG.perspectiveMobile : CONFIG.perspectiveDesktop;
+          cc.gap = cc.isSmall
+            ? (cc.isGrand ? CONFIG.gapMobileGrand : CONFIG.gapMobile)
+            : (cc.isGrand ? CONFIG.gapDesktopGrand : CONFIG.gapDesktop);
+          cc.tilt = cc.isSmall
+            ? (cc.isGrand ? CONFIG.tiltMobileGrand : CONFIG.tiltMobile)
+            : (cc.isGrand ? CONFIG.tiltDesktopGrand : CONFIG.tiltDesktop);
+          cc.perspective = cc.isSmall
+            ? (cc.isGrand ? CONFIG.perspectiveMobileGrand : CONFIG.perspectiveMobile)
+            : (cc.isGrand ? CONFIG.perspectiveDesktopGrand : CONFIG.perspectiveDesktop);
+          cc.speed = cc.isGrand
+            ? (cc.isSmall ? CONFIG.speedGrandMobile : CONFIG.speedGrandDesktop)
+            : CONFIG.speed;
           cc.step = 360 / count;
 
           var n = Math.max(count, 3);
@@ -20115,10 +20148,15 @@
           var chord = pitch / (2 * Math.sin(Math.PI / n));
           var arc = (n * pitch) / (2 * Math.PI);
           var rawRadius = Math.max(chord + (arc - chord) * CONFIG.curve, cc.cardW * 0.6);
-          var minR = cc.isSmall ? CONFIG.minRadiusMobile : CONFIG.minRadiusDesktop;
+          var minR = cc.isSmall
+            ? (cc.isGrand ? CONFIG.minRadiusMobileGrand : CONFIG.minRadiusMobile)
+            : (cc.isGrand ? CONFIG.minRadiusDesktopGrand : CONFIG.minRadiusDesktop);
           cc.radius = Math.max(rawRadius, minR);
 
-          var total = CONFIG.curve > 0.001 ? TILES : 1;
+          // Tiras adaptativas: 2 facetas curvas en 28 proyectos (5.8°/faceta, solo 56+56 nodos -> 60fps estables) y 6 en filtros cortos
+          var adaptiveTiles = count >= 18 ? 2 : (count >= 12 ? 4 : 6);
+          cc.tilesPerCard = adaptiveTiles;
+          var total = CONFIG.curve > 0.001 ? adaptiveTiles : 1;
           var length = cc.cardW / total;
           var bend = CONFIG.curve > 0.001 ? cc.radius / CONFIG.curve : 0;
           var tiles = [];
@@ -20185,6 +20223,9 @@
           imgEl.style.top = '0px';
           imgEl.style.width = cc.cardW.toFixed(2) + 'px';
           imgEl.style.height = cc.cardH.toFixed(2) + 'px';
+          if (item.coverPos) {
+            imgEl.style.objectPosition = item.coverPos;
+          }
           applyFallbackImage(imgEl, item.fallbackUrl);
           frameEl.appendChild(imgEl);
 
@@ -20199,6 +20240,7 @@
           frameEl.appendChild(shadeEl);
 
           tileEl.appendChild(frameEl);
+          tileEl._shade = shadeEl;
           return tileEl;
         }
 
@@ -20206,63 +20248,91 @@
           if (!ringBack || !ringFront) return;
           ringBack.innerHTML = '';
           ringFront.innerHTML = '';
-          cc.cardEls = [];
+          cc.frontCardEls = [];
+          cc.backCardEls = [];
+          cc.lastSwell = -1;
           var count = cc.items.length;
 
+          // Teorema del cilindro convexo: caras exteriores fijas en ringFront (z:30) y caras interiores fijas en ringBack (z:10).
+          // La GPU oculta automáticamente cada cara en su mitad opuesta con backface-visibility: hidden (0 mutaciones DOM).
           for (var i = 0; i < count; i++) {
             var item = cc.items[i];
-            var card = document.createElement('div');
-            card.className = 'circular-carousel__card';
-            card.setAttribute('data-cc-index', String(i));
-            card.setAttribute('data-project-id', item.id);
-            card.setAttribute('role', 'group');
-            card.setAttribute('aria-roledescription', 'slide');
-            card.setAttribute('aria-label', (item.title || item.alt) + ', ' + (i + 1) + ' / ' + count);
-            card.__isFront = null;
+            var base = i * cc.step;
+            var staticTr = 'rotateY(' + base.toFixed(3) + 'deg) translateZ(' + cc.radius.toFixed(2) + 'px)';
+
+            var cardFront = document.createElement('div');
+            cardFront.className = 'circular-carousel__card circular-carousel__card--front';
+            cardFront.setAttribute('data-cc-index', String(i));
+            cardFront.setAttribute('data-project-id', item.id);
+            cardFront.setAttribute('role', 'group');
+            cardFront.setAttribute('aria-roledescription', 'slide');
+            cardFront.setAttribute('aria-label', (item.title || item.alt) + ', ' + (i + 1) + ' / ' + count);
+            cardFront.style.transform = staticTr;
+            cardFront._shades = [];
+            cardFront._lastFade = -1;
+            cardFront._clickable = null;
 
             for (var f = 0; f < cc.tiles.length; f++) {
-              card.appendChild(createTileElement(item, cc.tiles[f], false));
-            }
-            for (var b = 0; b < cc.tiles.length; b++) {
-              card.appendChild(createTileElement(item, cc.tiles[b], true));
+              var fTile = createTileElement(item, cc.tiles[f], false);
+              cardFront.appendChild(fTile);
+              if (fTile._shade) cardFront._shades.push(fTile._shade);
             }
 
-            ringFront.appendChild(card);
-            card.__isFront = true;
-            cc.cardEls.push(card);
+            var cardBack = document.createElement('div');
+            cardBack.className = 'circular-carousel__card circular-carousel__card--back';
+            cardBack.setAttribute('aria-hidden', 'true');
+            cardBack.style.transform = staticTr;
+            cardBack._shades = [];
+
+            for (var b = 0; b < cc.tiles.length; b++) {
+              var bTile = createTileElement(item, cc.tiles[b], true);
+              cardBack.appendChild(bTile);
+              if (bTile._shade) cardBack._shades.push(bTile._shade);
+            }
+
+            ringFront.appendChild(cardFront);
+            ringBack.appendChild(cardBack);
+            cc.frontCardEls.push(cardFront);
+            cc.backCardEls.push(cardBack);
           }
         }
 
         function crossfadeCardImages(previousItems, nextItems) {
           clearTimeout(cc.swapTimer);
-          var count = cc.cardEls.length;
+          var count = cc.frontCardEls.length;
           var leavingImgs = [];
 
           for (var i = 0; i < count; i++) {
-            var card = cc.cardEls[i];
+            var pair = [cc.frontCardEls[i], cc.backCardEls[i]];
             var nextItem = nextItems[i];
             var prevItem = previousItems[i];
-            if (!card || !nextItem) continue;
-            card.setAttribute('data-project-id', nextItem.id);
-            card.setAttribute('aria-label', (nextItem.title || nextItem.alt) + ', ' + (i + 1) + ' / ' + count);
-
+            if (!nextItem) continue;
+            if (pair[0]) {
+              pair[0].setAttribute('data-project-id', nextItem.id);
+              pair[0].setAttribute('aria-label', (nextItem.title || nextItem.alt) + ', ' + (i + 1) + ' / ' + count);
+            }
             var delayMs = Math.round((Math.abs(wrapDeg(i * cc.step + cc.angle)) / 180) * SWAP_SPREAD);
-            var frames = card.querySelectorAll('.circular-carousel__frame');
-            for (var fi = 0; fi < frames.length; fi++) {
-              var frame = frames[fi];
-              var oldLeaving = frame.querySelector('.circular-carousel__photo--leaving');
-              if (oldLeaving) oldLeaving.remove();
-              var mainPhoto = frame.querySelector('.circular-carousel__photo');
-              if (!mainPhoto) continue;
-              if (!reducedMotion && prevItem && prevItem.src && prevItem.src !== nextItem.src) {
-                var ghost = mainPhoto.cloneNode(false);
-                ghost.className = 'circular-carousel__photo circular-carousel__photo--leaving';
-                ghost.style.animationDelay = delayMs + 'ms';
-                frame.insertBefore(ghost, mainPhoto.nextSibling);
-                leavingImgs.push(ghost);
+            for (var pi = 0; pi < pair.length; pi++) {
+              var card = pair[pi];
+              if (!card) continue;
+              var frames = card.querySelectorAll('.circular-carousel__frame');
+              for (var fi = 0; fi < frames.length; fi++) {
+                var frame = frames[fi];
+                var oldLeaving = frame.querySelector('.circular-carousel__photo--leaving');
+                if (oldLeaving) oldLeaving.remove();
+                var mainPhoto = frame.querySelector('.circular-carousel__photo');
+                if (!mainPhoto) continue;
+                if (!reducedMotion && prevItem && prevItem.src && prevItem.src !== nextItem.src) {
+                  var ghost = mainPhoto.cloneNode(false);
+                  ghost.className = 'circular-carousel__photo circular-carousel__photo--leaving';
+                  ghost.style.animationDelay = delayMs + 'ms';
+                  frame.insertBefore(ghost, mainPhoto.nextSibling);
+                  leavingImgs.push(ghost);
+                }
+                mainPhoto.src = nextItem.src;
+                mainPhoto.style.objectPosition = nextItem.coverPos || '50% 50%';
+                applyFallbackImage(mainPhoto, nextItem.fallbackUrl);
               }
-              mainPhoto.src = nextItem.src;
-              applyFallbackImage(mainPhoto, nextItem.fallbackUrl);
             }
           }
 
@@ -20281,8 +20351,9 @@
           if (!root || !stageBack || !stageFront) return;
           var prevSmall = cc.isSmall;
           var prevCardW = cc.cardW;
+          var prevTiles = cc.tilesPerCard;
           computeGeometry();
-          if (cc.cardEls.length && (prevSmall !== cc.isSmall || Math.abs(prevCardW - cc.cardW) > 0.5)) {
+          if (cc.frontCardEls.length && (prevSmall !== cc.isSmall || Math.abs(prevCardW - cc.cardW) > 0.5 || prevTiles !== cc.tilesPerCard)) {
             rebuildCardsDom();
           }
 
@@ -20290,8 +20361,8 @@
           if (!rect.width || !rect.height) return;
 
           var captionRoom = cc.isSmall ? 78 : 88;
-          var widthAvail = rect.width * (cc.isSmall ? 1.10 : 0.94);
-          var heightAvail = (rect.height - captionRoom) * (cc.isSmall ? 0.88 : 0.90);
+          var widthAvail = rect.width * (cc.isSmall ? 1.10 : 0.96);
+          var heightAvail = (rect.height - captionRoom) * (cc.isSmall ? 0.88 : 0.92);
           var P = cc.perspective;
           var minX = Infinity;
           var maxX = -Infinity;
@@ -20306,7 +20377,7 @@
           ];
           for (var a = -180; a <= 180; a += 7.5) {
             for (var ci = 0; ci < corners.length; ci++) {
-              var p = rotX3(rotY3([corners[ci][0], corners[ci][1], cc.radius], a), CONFIG.tilt);
+              var p = rotX3(rotY3([corners[ci][0], corners[ci][1], cc.radius], a), cc.tilt);
               p = [p[0], p[1], p[2] - cc.radius];
               if (p[2] >= P * 0.95) continue;
               var k = P / (P - p[2]);
@@ -20319,11 +20390,17 @@
 
           var spanX = Math.max(maxX - minX, 1);
           var spanY = Math.max(maxY - minY, 1);
-          var fit = Math.min(1, widthAvail / spanX, heightAvail / spanY);
+          var fit;
+          if (cc.isSmall && cc.isGrand) {
+            // En móvil con los 28 proyectos, mantiene tarjetas legibles (~115px) dejando que la gran órbita fluya de lado a lado (overflow: clip en sección)
+            fit = clampNum(heightAvail / spanY, 0.84, 1);
+          } else {
+            fit = Math.min(1, widthAvail / spanX, heightAvail / spanY);
+          }
           cc.fit = fit;
 
           // Ancla vertical que apoya la tarjeta frontal justo sobre el caption, dejando rostro, cabeza y capucha 100% libres
-          var targetMaxY = (rect.height * 0.5) - captionRoom - (cc.isSmall ? 10 : 14);
+          var targetMaxY = (rect.height * 0.5) - captionRoom - (cc.isSmall ? 10 : 12);
           cc.shift = targetMaxY - maxY * fit;
           cc.drop = (rect.height / Math.max(fit, 0.25)) * 0.42 + cc.cardH;
 
@@ -20369,11 +20446,12 @@
             if (cc.intro && now - cc.intro.start >= INTRO_LENGTH[cc.intro.type]) {
               cc.intro = null;
               cc.introDone = true;
+              cc.introJustEnded = true;
             }
           }
 
           var paused = (CONFIG.pauseOnHover && cc.hover) || cc.drag || marquee.manualPaused || Boolean(state.activeProject) || now < cc.holdUntil;
-          var cruise = (!reducedMotion && !paused && !cc.intro) ? CONFIG.speed * cc.dir : 0;
+          var cruise = (!reducedMotion && !paused && !cc.intro) ? cc.speed * cc.dir : 0;
           var busy = Boolean(cc.intro) || cc.drag;
 
           if (cc.drag || cc.intro) {
@@ -20436,46 +20514,68 @@
           var angle = cc.angle + spinOffset + scrollSpin;
           var R = cc.radius * swell;
 
-          var camTransform = 'translate3d(0, 0, ' + (-R).toFixed(2) + 'px) rotateX(' + (CONFIG.tilt + cc.pitch).toFixed(3) + 'deg) rotateY(' + cc.yaw.toFixed(3) + 'deg)';
+          var camTransform = 'translate3d(0, 0, ' + (-R).toFixed(2) + 'px) rotateX(' + (cc.tilt + cc.pitch).toFixed(3) + 'deg) rotateY(' + cc.yaw.toFixed(3) + 'deg)';
           var ringTransform = 'rotateY(' + angle.toFixed(3) + 'deg)';
           cameraBack.style.transform = camTransform;
           cameraFront.style.transform = camTransform;
           ringBack.style.transform = ringTransform;
           ringFront.style.transform = ringTransform;
 
+          var needCardTransforms = Boolean(cc.intro) || cc.introJustEnded || Math.abs(swell - cc.lastSwell) > 0.0012;
+          if (needCardTransforms) {
+            cc.lastSwell = swell;
+            cc.introJustEnded = false;
+          }
+
           for (var i = 0; i < count; i++) {
-            var card = cc.cardEls[i];
-            if (!card) continue;
+            var cardFront = cc.frontCardEls[i];
+            var cardBack = cc.backCardEls[i];
+            if (!cardFront || !cardBack) continue;
             var base = i * cc.step;
-            var mod = introCard(elapsed, base);
-            var r = R * mod.radius;
-            var tr = 'rotateY(' + base.toFixed(3) + 'deg) translateZ(' + r.toFixed(2) + 'px)';
-            if (mod.lift) tr += ' translateY(' + mod.lift.toFixed(2) + 'px)';
-            card.style.transform = tr;
-            card.style.opacity = mod.opacity < 0.999 ? mod.opacity.toFixed(3) : '';
+
+            if (needCardTransforms) {
+              var mod = introCard(elapsed, base);
+              var r = R * mod.radius;
+              var tr = 'rotateY(' + base.toFixed(3) + 'deg) translateZ(' + r.toFixed(2) + 'px)';
+              if (mod.lift) tr += ' translateY(' + mod.lift.toFixed(2) + 'px)';
+              cardFront.style.transform = tr;
+              cardBack.style.transform = tr;
+              var opStr = mod.opacity < 0.999 ? mod.opacity.toFixed(3) : '';
+              cardFront.style.opacity = opStr;
+              cardBack.style.opacity = opStr;
+            }
 
             var world = wrapDeg(base + angle);
             var facing = Math.cos(world * TO_RAD);
-            var isFrontHalf = facing >= 0;
 
-            // Oclusión 3D real: mitad trasera detrás del retrato (z:10), mitad delantera delante de la zona baja (z:30)
-            if (card.__isFront !== isFrontHalf) {
-              (isFrontHalf ? ringFront : ringBack).appendChild(card);
-              card.__isFront = isFrontHalf;
+            var isClickable = facing > 0.22;
+            if (cardFront._clickable !== isClickable) {
+              cardFront._clickable = isClickable;
+              cardFront.style.pointerEvents = isClickable ? 'auto' : 'none';
             }
-            card.classList.toggle('is-cc-occluded', facing < -0.25);
 
             var fade = CONFIG.depthFade * Math.pow((1 - facing) / 2, 1.25);
-            card.style.setProperty('--cc-depth', fade.toFixed(3));
+            var fadeQ = Math.round(fade * 40) / 40;
+            if (cardFront._lastFade !== fadeQ) {
+              cardFront._lastFade = fadeQ;
+              var fadeStr = fadeQ.toFixed(3);
+              for (var sf = 0; sf < cardFront._shades.length; sf++) {
+                cardFront._shades[sf].style.opacity = fadeStr;
+              }
+              for (var sb = 0; sb < cardBack._shades.length; sb++) {
+                cardBack._shades[sb].style.opacity = fadeStr;
+              }
+            }
           }
 
           var nextActive = ((Math.round(-cc.angle / cc.step) % count) + count) % count || 0;
           if (nextActive !== cc.active) {
+            if (cc.active >= 0 && cc.frontCardEls[cc.active]) {
+              cc.frontCardEls[cc.active].classList.remove('is-cc-front');
+            }
             cc.active = nextActive;
-            for (var j = 0; j < count; j++) {
-              if (cc.cardEls[j]) {
-                cc.cardEls[j].classList.toggle('is-cc-front', j === nextActive);
-              }
+            if (cc.frontCardEls[nextActive]) {
+              cc.frontCardEls[nextActive].classList.add('is-cc-front');
             }
             updateCaptionDom(true);
           }
@@ -20524,7 +20624,7 @@
           var list = (nextItems || []).slice();
           var nextKey = list.map(function (it) { return it.id + '@' + it.src; }).join('|');
 
-          if (nextKey === cc.sourcesKey && cc.cardEls.length === list.length) {
+          if (nextKey === cc.sourcesKey && cc.frontCardEls.length === list.length) {
             // Solo actualización de textos / idioma sin reiniciar animación ni giro
             cc.items = list;
             updateCaptionDom(true);
@@ -20532,12 +20632,14 @@
           }
 
           var prevItems = cc.items.slice();
-          var canCrossfade = Boolean(opts.preferCrossfade && cc.ready && list.length === prevItems.length && cc.cardEls.length === list.length);
+          var canCrossfade = Boolean(opts.preferCrossfade && cc.ready && list.length === prevItems.length && cc.frontCardEls.length === list.length);
           cc.items = list;
           cc.sourcesKey = nextKey;
 
           var token = ++cc.loadToken;
-          var preloadPromises = list.slice(0, 16).map(function (it) {
+          // Prioriza precarga de las tarjetas del arco frontal (primeras 6 y últimas 6) para una entrada rise inmediata
+          var preloadItems = list.length <= 14 ? list : list.slice(0, 6).concat(list.slice(list.length - 6));
+          var preloadPromises = preloadItems.map(function (it) {
             return new Promise(function (resolve) {
               if (!it.src) { resolve(); return; }
               var im = new Image();
@@ -20550,7 +20652,7 @@
               im.src = it.src;
             });
           });
-          var timeoutPromise = new Promise(function (resolve) { setTimeout(resolve, 2400); });
+          var timeoutPromise = new Promise(function (resolve) { setTimeout(resolve, 1400); });
 
           if (!canCrossfade) {
             cc.ready = false;
@@ -20588,12 +20690,12 @@
 
         function setHoveredIndex(nextIdx) {
           if (cc.hoveredIdx === nextIdx) return;
-          if (cc.hoveredIdx >= 0 && cc.cardEls[cc.hoveredIdx]) {
-            cc.cardEls[cc.hoveredIdx].classList.remove('is-cc-hover');
+          if (cc.hoveredIdx >= 0 && cc.frontCardEls[cc.hoveredIdx]) {
+            cc.frontCardEls[cc.hoveredIdx].classList.remove('is-cc-hover');
           }
           cc.hoveredIdx = nextIdx;
-          if (nextIdx >= 0 && cc.cardEls[nextIdx] && cc.items[nextIdx]) {
-            cc.cardEls[nextIdx].classList.add('is-cc-hover');
+          if (nextIdx >= 0 && cc.frontCardEls[nextIdx] && cc.items[nextIdx]) {
+            cc.frontCardEls[nextIdx].classList.add('is-cc-hover');
             cc.hover = true;
             marquee.hoverPaused = true;
             updateShowcaseStatusUI();
@@ -20636,7 +20738,7 @@
               }
               if (!cc.drag) {
                 var cardEl = event.target && event.target.closest ? event.target.closest('[data-cc-index]') : null;
-                if (cardEl && !cardEl.classList.contains('is-cc-occluded')) {
+                if (cardEl && cardEl._clickable !== false) {
                   setHoveredIndex(Number(cardEl.getAttribute('data-cc-index')));
                 } else {
                   setHoveredIndex(-1);
@@ -20714,7 +20816,7 @@
             }
             if (event.target && event.target.closest && event.target.closest('#cc-caption')) return;
             var card = event.target && event.target.closest ? event.target.closest('[data-cc-index]') : null;
-            if (!card || card.classList.contains('is-cc-occluded')) return;
+            if (!card || card._clickable === false) return;
             var index = Number(card.getAttribute('data-cc-index'));
             if (CONFIG.focusOnClick) focusIndex(index);
             var item = cc.items[index];
@@ -20864,10 +20966,7 @@
 
         buildOdometerDom();
         var initialFiltered = getFilteredProjects();
-        renderRingPager(initialFiltered);
-        var initialChunks = getRingChunks(initialFiltered);
-        var firstChunk = initialChunks[state.ringPage] || initialChunks[0] || [];
-        setItems(firstChunk.map(getProjectCoverItem), { resetAngle: true });
+        setItems(initialFiltered.map(getProjectCoverItem), { resetAngle: true });
       }
 
       // Extrae automáticamente la paleta HEX real dominante desde las imágenes del proyecto
@@ -21787,11 +21886,15 @@
         var fill = document.getElementById('jersey-progress-fill');
         if (!fill) return;
         fill.style.transition = 'none';
-        fill.style.width = '0%';
-        void fill.offsetWidth;
+        fill.style.transformOrigin = 'left center';
+        fill.style.width = '100%';
+        fill.style.transform = 'scaleX(0)';
         if (!jerseyState.isPaused && !jerseyState.isHovered && !jerseyState.modalOpen && sectionVisible.camisetas) {
-          fill.style.transition = 'width ' + jerseyState.durationMs + 'ms linear';
-          fill.style.width = '100%';
+          requestAnimationFrame(function () {
+            if (jerseyState.isPaused || jerseyState.isHovered || jerseyState.modalOpen || !sectionVisible.camisetas) return;
+            fill.style.transition = 'transform ' + jerseyState.durationMs + 'ms linear';
+            fill.style.transform = 'scaleX(1)';
+          });
         }
       }
 
@@ -23615,7 +23718,7 @@
         return;
       }
 
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth <= 768 ? 1.25 : 1.5));
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 0.78;
@@ -23759,12 +23862,14 @@
         document.getElementById('hero'),
         document.getElementById('trabajos'),
         document.getElementById('marcas-strip'),
+        document.getElementById('camisetas'),
         document.getElementById('valoracion'),
         document.querySelector('.site-footer')
       ].filter(Boolean);
+      const cachedDarkCards = Array.from(document.querySelectorAll('#about-profile-card, .edu-card--featured, .edu-card--green, .composer-card, .rating-banner'));
 
       function updateBubbleContrast() {
-        if (!bubble) return;
+        if (!bubble || !isDockVisible) return;
         const bRect = bubble.getBoundingClientRect();
         const hasBox = bRect.width > 0 && bRect.height > 0;
         const cx = hasBox ? (bRect.left + bRect.width * 0.5) : (window.innerWidth - 110);
@@ -23780,9 +23885,8 @@
         }
 
         if (!onDark) {
-          const darkCards = document.querySelectorAll('#about-profile-card, .edu-card--featured, .edu-card--green, .composer-card, .rating-banner');
-          for (let j = 0; j < darkCards.length; j++) {
-            const cr = darkCards[j].getBoundingClientRect();
+          for (let j = 0; j < cachedDarkCards.length; j++) {
+            const cr = cachedDarkCards[j].getBoundingClientRect();
             if (cx >= cr.left - 10 && cx <= cr.right + 10 && cy >= cr.top && cy <= cr.bottom) {
               onDark = true;
               break;
@@ -23800,9 +23904,14 @@
           updateBubbleContrast();
         };
       }
+      let avatarScrollRaf = 0;
       window.addEventListener('scroll', () => {
-        updateDockVisibility();
-        updateBubbleContrast();
+        if (avatarScrollRaf) return;
+        avatarScrollRaf = requestAnimationFrame(() => {
+          avatarScrollRaf = 0;
+          updateDockVisibility();
+          updateBubbleContrast();
+        });
       }, { passive: true });
       window.addEventListener('resize', updateBubbleContrast, { passive: true });
       refreshBubble();
@@ -23988,12 +24097,18 @@
         return isDockVisible && (!dock || !dock.classList.contains('is-minimized')) && !document.hidden;
       }
 
-      function animate() {
+      let lastAvatarRenderAt = 0;
+      function animate(now) {
         if (!shouldRender3D()) {
           avatarRafId = null;
           return;
         }
         avatarRafId = requestAnimationFrame(animate);
+        // Cadencia fluida: 60fps al interactuar (arrastre/salto/guiño) y 30fps en reposo para liberar GPU al resto de la página
+        const activeGesture = isDragging || hopImpulse > 0.02 || winkTimer > 0.01 || Math.abs(entrySpin) > 0.05;
+        const minInterval = activeGesture ? 14 : 31;
+        if (now && lastAvatarRenderAt && (now - lastAvatarRenderAt) < minInterval) return;
+        lastAvatarRenderAt = now || performance.now();
         const dt = Math.min(clock.getDelta(), 0.05);
         const elapsed = clock.getElapsedTime();
 
