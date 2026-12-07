@@ -3448,14 +3448,14 @@
       transition: filter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Retrato protagonista recortado real (con alpha) ampliado hasta la altura del título */
+    /* Retrato protagonista recortado real (con alpha) centrado dentro del cilindro 3D (z:20) */
     .work-subject-centerpiece {
       position: absolute;
       left: 50%;
-      top: 44.5%;
+      top: 41.5%;
       z-index: 20;
       transform: translate3d(-50%, -50%, 0);
-      height: clamp(535px, 80vh, 725px);
+      height: clamp(510px, 75vh, 675px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -4196,7 +4196,7 @@
       color: #0D0303;
     }
 
-    /* Escenario orbital 3D ancho a pantalla completa con paso real detrás/delante del retrato */
+    /* Escenario cilíndrico 3D (CircularCarousel) a ancho completo orbitando alrededor del retrato */
     .marquee-viewport {
       position: relative;
       z-index: 5;
@@ -4210,83 +4210,377 @@
 
     @media (min-width: 1060px) {
       .marquee-viewport {
-        margin-top: -146px;
+        margin-top: -128px;
       }
     }
 
-    .work-orbit-stage {
+    .work-orbit-stage.circular-carousel {
+      --cc-fade: #07050B;
+      --cc-radius: 12px;
+      --cc-inner: 0.4;
       position: relative;
       isolation: isolate;
       width: 100%;
-      height: clamp(610px, 80vh, 760px);
-      cursor: grab;
+      height: clamp(650px, 84vh, 790px);
+      overflow: visible;
+      outline: none;
+      touch-action: pan-y;
       user-select: none;
       -webkit-user-select: none;
-      touch-action: pan-y;
-      overflow: visible;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .work-orbit-stage.is-dragging {
+    .circular-carousel[data-axis='x'] {
+      touch-action: pan-x;
+    }
+
+    .circular-carousel[data-draggable] {
+      cursor: grab;
+    }
+
+    .circular-carousel[data-dragging] {
       cursor: grabbing;
     }
 
-    .work-orbit-ring-svg {
+    .circular-carousel:focus-visible {
+      box-shadow: inset 0 0 0 2px rgba(187, 239, 31, 0.48);
+      border-radius: 24px;
+    }
+
+    .circular-carousel__view {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
       pointer-events: none;
       overflow: visible;
     }
 
-    .work-orbit-ring-svg--back {
-      z-index: 4;
+    .circular-carousel__view--back {
+      z-index: 10;
     }
 
-    .work-orbit-ring-svg--front {
-      z-index: 23;
+    .circular-carousel__view--front {
+      z-index: 30;
     }
 
-    /* Sin z-index ni transform-style para que cada tarjeta comparta plano 3D directo con el retrato (z-index: 20) */
-    .work-orbit-cards {
+    .circular-carousel__stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+
+    .circular-carousel[data-ready] .circular-carousel__stage {
+      opacity: 1;
+    }
+
+    .circular-carousel__camera,
+    .circular-carousel__ring,
+    .circular-carousel__card {
+      width: 0;
+      height: 0;
+      transform-style: preserve-3d;
+    }
+
+    .circular-carousel__camera {
+      position: relative;
+    }
+
+    .circular-carousel__ring,
+    .circular-carousel__card {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .circular-carousel__card {
+      pointer-events: auto;
+    }
+
+    .circular-carousel__card.is-cc-occluded,
+    .circular-carousel__card.is-cc-occluded .circular-carousel__tile {
+      pointer-events: none !important;
+    }
+
+    .circular-carousel__tile {
+      position: absolute;
+      outline: 1px solid transparent;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .circular-carousel[data-dragging] .circular-carousel__tile {
+      cursor: grabbing;
+    }
+
+    .circular-carousel__tile--back {
+      pointer-events: none;
+    }
+
+    .circular-carousel__frame {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      overflow: hidden;
+      background: #0F0B18;
+      box-shadow:
+        inset 0 1px 0 rgba(239, 248, 255, 0.16),
+        inset 0 -1px 0 rgba(239, 248, 255, 0.10);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .circular-carousel__card.is-cc-front .circular-carousel__tile--front .circular-carousel__frame {
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 42, 95, 0.72),
+        inset 0 -1.5px 0 rgba(187, 239, 31, 0.56);
+    }
+
+    .circular-carousel__card.is-cc-hover .circular-carousel__tile--front .circular-carousel__frame {
+      box-shadow:
+        inset 0 2px 0 rgba(187, 239, 31, 0.95),
+        inset 0 -2px 0 rgba(187, 239, 31, 0.90);
+    }
+
+    .circular-carousel__photo {
+      position: absolute;
+      display: block;
+      max-width: none;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .circular-carousel__photo--leaving {
+      animation: circular-carousel-leave 700ms cubic-bezier(0.33, 1, 0.68, 1) both;
+    }
+
+    .circular-carousel__shade,
+    .circular-carousel__inner {
       position: absolute;
       inset: 0;
       pointer-events: none;
     }
 
-    .work-orbit-hud {
-      position: relative;
-      z-index: 16;
-      margin: 10px auto 0;
-      width: fit-content;
-      max-width: 100%;
+    .circular-carousel__shade {
+      background: var(--cc-fade);
+      opacity: var(--cc-depth, 0);
+    }
+
+    .circular-carousel__inner {
+      background: #000000;
+      opacity: var(--cc-inner);
+    }
+
+    .circular-carousel__caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      z-index: 40;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 0 16px;
+      color: #EFF8FF;
+      text-align: center;
+      pointer-events: none;
+      animation: circular-carousel-reveal 900ms ease both;
+    }
+
+    .circular-carousel__caption-btn {
+      pointer-events: auto;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 22px 9px;
+      border-radius: 18px;
+      background: rgba(11, 8, 18, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(239, 248, 255, 0.14);
+      color: inherit;
+      font-family: inherit;
+      text-align: center;
+      transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .circular-carousel__caption-btn:hover {
+      border-color: rgba(187, 239, 31, 0.56);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -12px rgba(187, 239, 31, 0.26);
+    }
+
+    .circular-carousel__title {
+      display: flex;
+      max-width: 100%;
+      flex-direction: column;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      color: #EFF8FF;
+      animation: circular-carousel-title 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .circular-carousel__subtitle {
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.65;
+      margin-top: 1px;
+    }
+
+    .circular-carousel__meta-row {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 7px 15px;
+      margin-top: 2px;
+    }
+
+    .circular-carousel__count {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      color: var(--lime-bright);
+      opacity: 0.92;
+    }
+
+    .circular-carousel__slash {
+      opacity: 0.5;
+      color: rgba(239, 248, 255, 0.72);
+    }
+
+    .circular-carousel__digits {
+      display: inline-flex;
+    }
+
+    .circular-carousel__digit {
+      display: inline-block;
+      height: 1em;
+      overflow: hidden;
+    }
+
+    .circular-carousel__reel {
+      display: flex;
+      flex-direction: column;
+      transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .circular-carousel__reel > span {
+      height: 1em;
+    }
+
+    .circular-carousel__open-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(11, 8, 18, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(239, 248, 255, 0.16);
+      background: rgba(187, 239, 31, 0.14);
+      border: 1px solid rgba(187, 239, 31, 0.38);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--lime-bright);
+    }
+
+    .circular-carousel__live {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .work-ring-pager {
+      position: relative;
+      z-index: 42;
+      margin: 8px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .work-ring-pager.is-hidden {
+      display: none;
+    }
+
+    .work-ring-page-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(14, 10, 24, 0.76);
+      border: 1px solid rgba(239, 248, 255, 0.14);
+      color: rgba(239, 248, 255, 0.74);
       font-family: var(--font-mono);
       font-size: 11px;
-      color: rgba(239, 248, 255, 0.86);
+      font-weight: 700;
       letter-spacing: 0.04em;
+      transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
     }
 
-    .work-orbit-hud-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #FF0055;
-      box-shadow: 0 0 12px rgba(255, 0, 85, 0.9);
-      flex-shrink: 0;
+    .work-ring-page-btn:hover {
+      border-color: rgba(187, 239, 31, 0.5);
+      color: #EFF8FF;
+      transform: translateY(-1px);
     }
 
-    .work-orbit-hud strong {
-      color: var(--lime-bright);
-      font-weight: 800;
+    .work-ring-page-btn.is-active {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #0D0303;
+    }
+
+    @keyframes circular-carousel-title {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes circular-carousel-leave {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes circular-carousel-reveal {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
     }
 
     .projects-grid-view {
@@ -4317,127 +4611,27 @@
       transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.32s ease;
     }
 
-    .work-orbit-cards .project-screen {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 244px;
-      pointer-events: auto;
-      will-change: transform, opacity, filter;
-      transition: border-color 0.26s ease, box-shadow 0.28s ease;
-    }
-
-    .work-orbit-cards .project-screen .project-visual {
-      height: 134px;
-      padding: 10px;
-    }
-
-    .work-orbit-cards .project-screen .project-num-badge,
-    .work-orbit-cards .project-screen .project-cat-badge {
-      top: 10px;
-      font-size: 9.5px;
-      padding: 3px 8px;
-    }
-
-    .work-orbit-cards .project-screen .project-num-badge { left: 10px; }
-    .work-orbit-cards .project-screen .project-cat-badge { right: 10px; }
-
-    .work-orbit-cards .project-screen .project-count-badge {
-      bottom: 8px;
-      right: 8px;
-      font-size: 9px;
-      padding: 3px 7px;
-    }
-
-    .work-orbit-cards .project-screen .project-body {
-      padding: 12px 14px 13px;
-      gap: 6px;
-    }
-
-    .work-orbit-cards .project-screen .project-title {
-      font-size: 0.98rem;
-    }
-
-    .work-orbit-cards .project-screen .project-summary {
-      font-size: 11.4px;
-      line-height: 1.42;
-      min-height: 32px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .work-orbit-cards .project-screen .project-footer-row {
-      padding-top: 8px;
-    }
-
-    .work-orbit-cards .project-screen .palette-dot {
-      width: 11px;
-      height: 11px;
-    }
-
-    .work-orbit-cards .project-screen .open-case-lbl {
-      font-size: 11px;
-    }
-
-    .work-orbit-cards .project-screen.is-orbit-front {
-      border-color: rgba(255, 42, 95, 0.56);
-      box-shadow:
-        0 28px 60px -16px rgba(0, 0, 0, 0.94),
-        0 0 34px -10px rgba(255, 0, 85, 0.44),
-        0 0 0 1px rgba(239, 248, 255, 0.16);
-    }
-
-    .work-orbit-cards .project-screen:hover,
-    .work-orbit-cards .project-screen.is-orbit-hover {
-      border-color: var(--lime);
-      box-shadow:
-        0 32px 68px -16px rgba(187, 239, 31, 0.34),
-        0 0 42px -10px rgba(129, 22, 224, 0.54),
-        0 0 0 1px rgba(187, 239, 31, 0.48);
-    }
-
     @media (max-width: 768px) {
-      .work-orbit-stage {
-        height: 360px;
+      .work-orbit-stage.circular-carousel {
+        height: 470px;
       }
       .work-subject-centerpiece {
-        height: 272px;
-        top: 43%;
+        height: 256px;
+        top: 31%;
       }
-      .work-orbit-cards .project-screen {
-        width: 104px;
-        border-radius: 11px;
+      .circular-carousel__caption {
+        bottom: 4px;
       }
-      .work-orbit-cards .project-screen .project-visual {
-        height: 60px;
-        padding: 3px;
+      .circular-carousel__caption-btn {
+        padding: 7px 14px;
+        border-radius: 14px;
+        max-width: calc(100vw - 32px);
       }
-      .work-orbit-cards .project-screen .project-num-badge {
-        top: 4px;
-        left: 4px;
-        font-size: 7px;
-        padding: 1.5px 4.5px;
+      .circular-carousel__title {
+        font-size: 13.5px;
       }
-      .work-orbit-cards .project-screen .project-cat-badge,
-      .work-orbit-cards .project-screen .project-count-badge {
-        display: none;
-      }
-      .work-orbit-cards .project-screen .project-body {
-        padding: 5px 6px 6px;
-        gap: 2px;
-      }
-      .work-orbit-cards .project-screen .project-title {
-        font-size: 0.64rem;
-        line-height: 1.15;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .work-orbit-cards .project-screen .project-summary,
-      .work-orbit-cards .project-screen .project-footer-row {
-        display: none;
+      .circular-carousel__subtitle {
+        font-size: 11px;
       }
     }
 
@@ -4727,6 +4921,14 @@
       .work-glitch-lines {
         animation: none !important;
         opacity: 0 !important;
+      }
+      .circular-carousel__stage,
+      .circular-carousel__reel {
+        transition: none !important;
+      }
+      .circular-carousel__caption,
+      .circular-carousel__title {
+        animation: none !important;
       }
     }
 
@@ -11373,10 +11575,27 @@
         </div>
       </div>
 
-      <!-- Escenario orbital 3D a ancho completo: anillo trasero (z:9) -> retrato recortado real difuminado (z:20) -> anillo delantero (z:24) + tarjetas (z:6..65) -->
+      <!-- Escenario cilíndrico 3D (CircularCarousel) orbitando alrededor del retrato: anillo trasero (z:10) -> retrato recortado (z:20) -> anillo delantero (z:30) -->
       <div id="marquee-viewport" class="marquee-viewport">
-        <div id="work-orbit-stage" class="work-orbit-stage" role="region" aria-label="Órbita 3D de proyectos">
-          <svg id="work-orbit-ring-back" class="work-orbit-ring-svg work-orbit-ring-svg--back" aria-hidden="true"></svg>
+        <div
+          id="work-orbit-stage"
+          class="work-orbit-stage circular-carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Carrusel circular 3D de proyectos"
+          tabindex="0"
+          data-axis="y"
+          data-shape="cylinder"
+          data-draggable=""
+          style="--cc-fade: #07050B; --cc-radius: 12px; --cc-inner: 0.400;"
+        >
+          <div class="circular-carousel__view circular-carousel__view--back" aria-hidden="true">
+            <div id="cc-stage-back" class="circular-carousel__stage">
+              <div id="cc-camera-back" class="circular-carousel__camera">
+                <div id="cc-ring-back" class="circular-carousel__ring"></div>
+              </div>
+            </div>
+          </div>
 
           <div id="work-subject-centerpiece" class="work-subject-centerpiece" aria-hidden="true">
             <div class="work-subject-halo"></div>
@@ -11398,13 +11617,27 @@
             </div>
           </div>
 
-          <svg id="work-orbit-ring-front" class="work-orbit-ring-svg work-orbit-ring-svg--front" aria-hidden="true"></svg>
-          <div id="work-orbit-cards" class="work-orbit-cards"></div>
+          <div class="circular-carousel__view circular-carousel__view--front">
+            <div id="cc-stage-front" class="circular-carousel__stage">
+              <div id="cc-camera-front" class="circular-carousel__camera">
+                <div id="cc-ring-front" class="circular-carousel__ring"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="cc-caption" class="circular-carousel__caption">
+            <button id="cc-caption-btn" type="button" class="circular-carousel__caption-btn" aria-label="Ver proyecto activo">
+              <span id="cc-caption-title" class="circular-carousel__title"></span>
+              <span class="circular-carousel__meta-row">
+                <span id="cc-caption-count" class="circular-carousel__count"></span>
+                <span id="cc-caption-open" class="circular-carousel__open-pill" data-i18n="work.openCase">Ver caso →</span>
+              </span>
+            </button>
+          </div>
+          <div id="cc-live" class="circular-carousel__live" aria-live="polite" aria-atomic="true"></div>
         </div>
-        <div id="work-orbit-hud" class="work-orbit-hud" aria-live="polite">
-          <span class="work-orbit-hud-dot" aria-hidden="true"></span>
-          <span id="work-orbit-hud-text"><strong>01 / 09</strong> · Chachín</span>
-        </div>
+
+        <div id="work-ring-pager" class="work-ring-pager is-hidden" role="group" aria-label="Colecciones del anillo 3D"></div>
       </div>
 
       <div class="container work-inner">
@@ -12421,9 +12654,9 @@
           'work.fBroadcast': 'Motion Graphics & Video',
           'work.fSocial': 'Social & Digital',
           'work.fFlyers': 'Flyers & Afiches',
-          'work.statusPlaying': 'Órbita 3D activa · Pasá el cursor para cámara lenta',
-          'work.statusHover': 'Cámara lenta · Explorando proyecto',
-          'work.statusManual': 'Órbita pausada manualmente',
+          'work.statusPlaying': 'Carrusel 3D activo · Arrastrá o pasá el cursor para frenar',
+          'work.statusHover': 'En pausa · Hacé clic para abrir el proyecto',
+          'work.statusManual': 'Carrusel pausado manualmente',
           'work.statusGrid': 'Vista en grilla ordenada',
           'work.pause': 'Pausar',
           'work.play': 'Reanudar',
@@ -12670,9 +12903,9 @@
           'work.fBroadcast': 'Motion Graphics & Video',
           'work.fSocial': 'Social & Digital',
           'work.fFlyers': 'Flyers & Posters',
-          'work.statusPlaying': '3D Orbit active · Hover for slow motion',
-          'work.statusHover': 'Slow motion · Inspecting project',
-          'work.statusManual': 'Orbit paused manually',
+          'work.statusPlaying': '3D Carousel active · Drag or hover to pause',
+          'work.statusHover': 'Paused · Click to open case study',
+          'work.statusManual': 'Carousel paused manually',
           'work.statusGrid': 'Structured grid view',
           'work.pause': 'Pause',
           'work.play': 'Resume',
@@ -14776,6 +15009,7 @@
       var state = {
         lang: 'es',
         filter: 'all',
+        ringPage: 0,
         viewMode: 'carousel',
         activeProject: null,
         activeProjectSlide: 0,
@@ -14808,6 +15042,7 @@
         spinBoost: 0
       };
       var syncWorkOrbitRender = null;
+      var workCircularCarousel = null;
 
       var prepressMarquee = {
         offset: 0,
@@ -19494,11 +19729,85 @@
         bar.querySelectorAll('button[data-filter]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             state.filter = btn.getAttribute('data-filter');
-            marquee.angle = Math.PI * 0.5;
+            state.ringPage = 0;
+            marquee.angle = 0;
             marquee.targetStepDelta = 0;
             marquee.dragVel = 0;
             renderFilters();
             renderProjects();
+          });
+        });
+      }
+
+      function getProjectCoverItem(proj) {
+        var customSrc = state.customMockups && state.customMockups[proj.id];
+        var galleryItems = getLoadedGalleryItems(proj);
+        var lead = null;
+        if (galleryItems.length) {
+          var firstIdx = Array.isArray(proj.cardPreviewIndices) && proj.cardPreviewIndices.length
+            ? proj.cardPreviewIndices[0]
+            : 0;
+          lead = galleryItems[firstIdx] || galleryItems[0];
+        }
+        var src = customSrc || (lead && lead.url) || '';
+        var fallbackUrl = (!customSrc && lead && lead.fallbackUrl) ? lead.fallbackUrl : '';
+        var catTxt = (proj.catLabel && (proj.catLabel[state.lang] || proj.catLabel.es)) || '';
+        return {
+          id: proj.id,
+          src: src,
+          fallbackUrl: fallbackUrl,
+          alt: proj.title,
+          title: proj.title,
+          subtitle: catTxt + (proj.year ? ' · ' + proj.year : ''),
+          project: proj
+        };
+      }
+
+      function getRingChunks(list) {
+        if (!list || !list.length) return [];
+        if (list.length <= 10) return [list];
+        var chunks = [];
+        for (var i = 0; i < list.length; i += 10) {
+          chunks.push(list.slice(i, i + 10));
+        }
+        return chunks;
+      }
+
+      function renderRingPager(filteredList) {
+        var pager = document.getElementById('work-ring-pager');
+        if (!pager) return;
+        var chunks = getRingChunks(filteredList);
+        if (chunks.length <= 1) {
+          pager.innerHTML = '';
+          pager.classList.add('is-hidden');
+          state.ringPage = 0;
+          return;
+        }
+        if (state.ringPage >= chunks.length) state.ringPage = 0;
+        pager.classList.remove('is-hidden');
+        var offset = 0;
+        pager.innerHTML = chunks.map(function (chunk, idx) {
+          var fromN = offset + 1;
+          var toN = offset + chunk.length;
+          offset += chunk.length;
+          var fromStr = (fromN < 10 ? '0' : '') + fromN;
+          var toStr = (toN < 10 ? '0' : '') + toN;
+          var activeCls = idx === state.ringPage ? ' is-active' : '';
+          return '<button type="button" class="work-ring-page-btn' + activeCls + '" data-ring-page="' + idx + '">' +
+            fromStr + '–' + toStr +
+          '</button>';
+        }).join('');
+
+        pager.querySelectorAll('button[data-ring-page]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var nextPage = Number(btn.getAttribute('data-ring-page'));
+            if (isNaN(nextPage) || nextPage === state.ringPage) return;
+            state.ringPage = nextPage;
+            renderRingPager(filteredList);
+            if (workCircularCarousel) {
+              var activeChunk = chunks[state.ringPage] || chunks[0] || [];
+              workCircularCarousel.setItems(activeChunk.map(getProjectCoverItem), { preferCrossfade: true });
+            }
           });
         });
       }
@@ -19548,22 +19857,12 @@
 
           card.addEventListener('mouseenter', function () {
             marquee.hoverPaused = true;
-            if (isOrbitCard) {
-              marquee.hoveredId = pid;
-              card.classList.add('is-orbit-hover');
-              if (typeof syncWorkOrbitRender === 'function') syncWorkOrbitRender();
-            }
             updateShowcaseStatusUI();
             window.__portfolioBridge.setHoverQuote(proj.quote[state.lang] || proj.quote.es);
           });
 
           card.addEventListener('mouseleave', function () {
             marquee.hoverPaused = false;
-            if (isOrbitCard) {
-              if (marquee.hoveredId === pid) marquee.hoveredId = null;
-              card.classList.remove('is-orbit-hover');
-              if (typeof syncWorkOrbitRender === 'function') syncWorkOrbitRender();
-            }
             updateShowcaseStatusUI();
             window.__portfolioBridge.clearHoverQuote();
           });
@@ -19586,20 +19885,19 @@
       }
 
       function renderProjects() {
-        var orbitCards = document.getElementById('work-orbit-cards');
         var grid = document.getElementById('projects-grid-view');
         var list = getFilteredProjects();
-        if (!orbitCards || !grid) return;
-
-        orbitCards.innerHTML = list.map(buildProjectCardHtml).join('');
-        grid.innerHTML = list.map(buildProjectCardHtml).join('');
-
-        bindProjectCardEvents(orbitCards, true);
-        bindProjectCardEvents(grid, false);
-        updateShowcaseStatusUI();
-        if (typeof syncWorkOrbitRender === 'function') {
-          syncWorkOrbitRender(true);
+        if (grid) {
+          grid.innerHTML = list.map(buildProjectCardHtml).join('');
+          bindProjectCardEvents(grid, false);
         }
+        renderRingPager(list);
+        if (workCircularCarousel) {
+          var chunks = getRingChunks(list);
+          var activeChunk = chunks[state.ringPage] || chunks[0] || [];
+          workCircularCarousel.setItems(activeChunk.map(getProjectCoverItem), { preferCrossfade: false });
+        }
+        updateShowcaseStatusUI();
       }
 
       function initShowcaseControls() {
@@ -19610,254 +19908,903 @@
         var viewGridBtn = document.getElementById('view-grid-btn');
         var viewport = document.getElementById('marquee-viewport');
         var gridView = document.getElementById('projects-grid-view');
-        var stage = document.getElementById('work-orbit-stage');
-        var ringBackSvg = document.getElementById('work-orbit-ring-back');
-        var ringFrontSvg = document.getElementById('work-orbit-ring-front');
-        var orbitCards = document.getElementById('work-orbit-cards');
-        var hudText = document.getElementById('work-orbit-hud-text');
+        var root = document.getElementById('work-orbit-stage');
+        var stageBack = document.getElementById('cc-stage-back');
+        var cameraBack = document.getElementById('cc-camera-back');
+        var ringBack = document.getElementById('cc-ring-back');
+        var stageFront = document.getElementById('cc-stage-front');
+        var cameraFront = document.getElementById('cc-camera-front');
+        var ringFront = document.getElementById('cc-ring-front');
+        var captionBtn = document.getElementById('cc-caption-btn');
+        var captionTitle = document.getElementById('cc-caption-title');
+        var captionCount = document.getElementById('cc-caption-count');
+        var captionOpen = document.getElementById('cc-caption-open');
+        var liveEl = document.getElementById('cc-live');
 
-        var TILT_DEG = -7.5;
-        var TILT_RAD = TILT_DEG * Math.PI / 180;
-        var COS_TILT = Math.cos(TILT_RAD);
-        var SIN_TILT = Math.sin(TILT_RAD);
-        var lastFrontId = '';
-        var lastSvgKey = '';
-        var dragState = { active: false, pointerId: null, lastX: 0, moved: 0 };
+        // Parámetros exactos de CircularCarousel (React Bits: cylinder) adaptados a escritorio y móvil
+        var TILES = 8;
+        var OVERLAP = 2.5;
+        var DRAG_THRESHOLD = 5;
+        var SPRING = 118;
+        var SETTLE_SPEED = 9;
+        var INTRO_LENGTH = { assemble: 1500, rise: 1400, spin: 1800, none: 0 };
+        var SWAP_LENGTH = 700;
+        var SWAP_SPREAD = 420;
+        var TO_RAD = Math.PI / 180;
 
-        function getOrbitGeom() {
-          if (!stage) return { w: 1280, h: 610, cx: 640, cy: 356, rx: 560, ry: 122, isSmall: false };
-          var w = stage.clientWidth || 1280;
-          var h = stage.clientHeight || 610;
-          var isSmall = w <= 768;
-          var cardEstW = isSmall ? 104 : 252;
-          var baseRx = isSmall ? Math.min(Math.max(134, w * 0.43), 240) : Math.min(Math.max(122, w * 0.49 - cardEstW * 0.36), 700);
-          var baseRy = Math.min(h * (isSmall ? 0.175 : 0.215), isSmall ? 66 : 134);
-          var rSc = workOrbitCinema.radiusScale || 1;
-          return {
-            w: w,
-            h: h,
-            cx: w * 0.5,
-            cy: h * (isSmall ? 0.56 : 0.60),
-            rx: baseRx * rSc,
-            ry: baseRy * rSc,
-            isSmall: isSmall
-          };
+        var CONFIG = {
+          intro: 'rise',
+          cardWidthDesktop: 230,
+          cardWidthMobile: 196,
+          aspectRatio: 1,
+          gapDesktop: 46,
+          gapMobile: 18,
+          minRadiusDesktop: 390,
+          minRadiusMobile: 215,
+          tilt: -16,
+          curve: 0.94,
+          perspectiveDesktop: 2360,
+          perspectiveMobile: 1750,
+          speed: 16,
+          direction: 'left',
+          draggable: true,
+          momentum: 0.73,
+          snap: true,
+          pauseOnHover: true,
+          focusOnClick: true,
+          parallax: 0.65,
+          stretch: 0.53,
+          depthFade: 0.55,
+          fadeColor: '#07050B',
+          innerShade: 0.6,
+          cornerRadius: 12
+        };
+
+        var reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+        var reducedMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+        if (reducedMotionQuery && reducedMotionQuery.addEventListener) {
+          reducedMotionQuery.addEventListener('change', function (ev) {
+            reducedMotion = Boolean(ev.matches);
+            wake();
+          });
         }
 
-        function updateOrbitRingSvg(g) {
-          if (!ringBackSvg || !ringFrontSvg) return;
-          var key = Math.round(g.w) + 'x' + Math.round(g.h) + 'x' + Math.round(g.rx) + 'x' + Math.round(g.ry);
-          if (key === lastSvgKey) return;
-          lastSvgKey = key;
-
-          var rxOuter = g.rx * 1.03;
-          var ryOuter = g.ry * 1.05;
-          var rxInner = g.rx * 0.90;
-          var ryInner = g.ry * 0.90;
-          var cx = g.cx.toFixed(1);
-          var cy = g.cy.toFixed(1);
-          var vb = '0 0 ' + Math.round(g.w) + ' ' + Math.round(g.h);
-
-          var backOuterD = 'M ' + (-rxOuter).toFixed(1) + ' 0 A ' + rxOuter.toFixed(1) + ' ' + ryOuter.toFixed(1) + ' 0 0 1 ' + rxOuter.toFixed(1) + ' 0';
-          var backInnerD = 'M ' + (-rxInner).toFixed(1) + ' 0 A ' + rxInner.toFixed(1) + ' ' + ryInner.toFixed(1) + ' 0 0 1 ' + rxInner.toFixed(1) + ' 0';
-          var frontOuterD = 'M ' + rxOuter.toFixed(1) + ' 0 A ' + rxOuter.toFixed(1) + ' ' + ryOuter.toFixed(1) + ' 0 0 1 ' + (-rxOuter).toFixed(1) + ' 0';
-          var frontInnerD = 'M ' + rxInner.toFixed(1) + ' 0 A ' + rxInner.toFixed(1) + ' ' + ryInner.toFixed(1) + ' 0 0 1 ' + (-rxInner).toFixed(1) + ' 0';
-
-          ringBackSvg.setAttribute('viewBox', vb);
-          ringBackSvg.innerHTML =
-            '<defs>' +
-              '<linearGradient id="workOrbitBackGrad" x1="0%" y1="50%" x2="100%" y2="50%">' +
-                '<stop offset="0%" stop-color="#FF0055" stop-opacity="0.60" />' +
-                '<stop offset="50%" stop-color="#8116E0" stop-opacity="0.52" />' +
-                '<stop offset="100%" stop-color="#BBEF1F" stop-opacity="0.60" />' +
-              '</linearGradient>' +
-            '</defs>' +
-            '<g transform="translate(' + cx + ' ' + cy + ') rotate(' + TILT_DEG + ')">' +
-              '<path d="' + backOuterD + '" fill="none" stroke="url(#workOrbitBackGrad)" stroke-width="1.6" stroke-linecap="round" />' +
-              '<path d="' + backInnerD + '" fill="none" stroke="rgba(239,248,255,0.14)" stroke-width="1" stroke-dasharray="5 9" />' +
-            '</g>';
-
-          ringFrontSvg.setAttribute('viewBox', vb);
-          ringFrontSvg.innerHTML =
-            '<defs>' +
-              '<linearGradient id="workOrbitFrontGrad" x1="0%" y1="50%" x2="100%" y2="50%">' +
-                '<stop offset="0%" stop-color="#FF0055" stop-opacity="0.60" />' +
-                '<stop offset="50%" stop-color="#8116E0" stop-opacity="0.52" />' +
-                '<stop offset="100%" stop-color="#BBEF1F" stop-opacity="0.60" />' +
-              '</linearGradient>' +
-            '</defs>' +
-            '<g transform="translate(' + cx + ' ' + cy + ') rotate(' + TILT_DEG + ')">' +
-              '<path d="' + frontOuterD + '" fill="none" stroke="url(#workOrbitFrontGrad)" stroke-width="1.6" stroke-linecap="round" />' +
-              '<path d="' + frontInnerD + '" fill="none" stroke="rgba(239,248,255,0.14)" stroke-width="1" stroke-dasharray="5 9" />' +
-            '</g>';
+        function clampNum(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+        function wrapDeg(deg) { return ((((deg + 180) % 360) + 360) % 360) - 180; }
+        function easeOut4(t) { return 1 - Math.pow(1 - t, 4); }
+        function easeOut5(t) { return 1 - Math.pow(1 - t, 5); }
+        function rotX3(p, deg) {
+          var r = deg * TO_RAD;
+          var c = Math.cos(r);
+          var s = Math.sin(r);
+          return [p[0], p[1] * c - p[2] * s, p[1] * s + p[2] * c];
+        }
+        function rotY3(p, deg) {
+          var r = deg * TO_RAD;
+          var c = Math.cos(r);
+          var s = Math.sin(r);
+          return [p[0] * c + p[2] * s, p[1], -p[0] * s + p[2] * c];
         }
 
-        function renderOrbitFrame(forceSvg) {
-          if (!orbitCards || !stage || state.viewMode !== 'carousel') return;
-          var cards = orbitCards.children;
-          var count = cards.length;
-          if (!count) return;
+        var cc = {
+          items: [],
+          sourcesKey: '',
+          cardEls: [],
+          tiles: [],
+          cardW: CONFIG.cardWidthDesktop,
+          cardH: CONFIG.cardWidthDesktop,
+          gap: CONFIG.gapDesktop,
+          radius: 440,
+          step: 36,
+          perspective: CONFIG.perspectiveDesktop,
+          isSmall: false,
+          angle: 0,
+          velocity: 0,
+          target: null,
+          dir: CONFIG.direction === 'right' ? 1 : -1,
+          press: null,
+          drag: false,
+          hover: false,
+          hoveredIdx: -1,
+          pointer: { inside: false, x: 0, y: 0 },
+          yaw: 0,
+          pitch: 0,
+          intro: null,
+          introDone: false,
+          ready: false,
+          holdUntil: 0,
+          suppressClick: false,
+          wheelTimer: 0,
+          swapTimer: 0,
+          loadToken: 0,
+          fit: 1,
+          shift: 0,
+          drop: 420,
+          last: 0,
+          active: -1,
+          visible: false,
+          raf: 0,
+          digitReels: [],
+          totalSpan: null
+        };
 
-          var g = getOrbitGeom();
-          if (forceSvg) {
-            lastSvgKey = '';
-            lastFrontId = '';
+        if (root) {
+          root.style.setProperty('--cc-fade', CONFIG.fadeColor);
+          root.style.setProperty('--cc-radius', CONFIG.cornerRadius + 'px');
+          root.style.setProperty('--cc-inner', (1 - clampNum(CONFIG.innerShade, 0, 1)).toFixed(3));
+        }
+
+        function buildOdometerDom() {
+          if (!captionCount) return;
+          captionCount.innerHTML = '';
+          cc.digitReels = [];
+          var digitsWrap = document.createElement('span');
+          digitsWrap.className = 'circular-carousel__digits';
+          for (var d = 0; d < 2; d++) {
+            var digitEl = document.createElement('span');
+            digitEl.className = 'circular-carousel__digit';
+            var reel = document.createElement('span');
+            reel.className = 'circular-carousel__reel';
+            for (var n = 0; n < 10; n++) {
+              var sp = document.createElement('span');
+              sp.textContent = String(n);
+              reel.appendChild(sp);
+            }
+            digitEl.appendChild(reel);
+            digitsWrap.appendChild(digitEl);
+            cc.digitReels.push(reel);
           }
-          updateOrbitRingSvg(g);
+          var slash = document.createElement('span');
+          slash.className = 'circular-carousel__slash';
+          slash.textContent = '/';
+          var totalSp = document.createElement('span');
+          totalSp.textContent = '00';
+          cc.totalSpan = totalSp;
+          captionCount.appendChild(digitsWrap);
+          captionCount.appendChild(slash);
+          captionCount.appendChild(totalSp);
+        }
 
-          var baseAngle = marquee.angle + (workOrbitCinema.spinBoost || 0);
-          var bestDepth = -999;
-          var bestCard = null;
-          var bestIdx = 0;
+        function updateCaptionDom(forceTitle) {
+          var count = cc.items.length;
+          if (!count) return;
+          var idx = cc.active >= 0 && cc.active < count ? cc.active : 0;
+          var item = cc.items[idx] || cc.items[0];
+          if (!item) return;
+
+          if (cc.digitReels.length === 2) {
+            var numStr = String(idx + 1);
+            if (numStr.length < 2) numStr = '0' + numStr;
+            cc.digitReels[0].style.transform = 'translateY(' + (-Number(numStr.charAt(0)) * 10) + '%)';
+            cc.digitReels[1].style.transform = 'translateY(' + (-Number(numStr.charAt(1)) * 10) + '%)';
+          }
+          if (cc.totalSpan) {
+            cc.totalSpan.textContent = (count < 10 ? '0' : '') + count;
+          }
+          if (captionOpen) {
+            captionOpen.textContent = t('work.openCase') + ' →';
+          }
+          if (captionTitle && (forceTitle || captionTitle.getAttribute('data-cc-title-key') !== item.id + '|' + state.lang)) {
+            captionTitle.setAttribute('data-cc-title-key', item.id + '|' + state.lang);
+            captionTitle.innerHTML =
+              escapeHtml(item.title || item.alt) +
+              (item.subtitle ? '<span class="circular-carousel__subtitle">' + escapeHtml(item.subtitle) + '</span>' : '');
+            if (!reducedMotion) {
+              captionTitle.style.animation = 'none';
+              void captionTitle.offsetWidth;
+              captionTitle.style.animation = '';
+            }
+          }
+          if (liveEl) {
+            liveEl.textContent = (item.title || item.alt) + ', ' + (idx + 1) + ' / ' + count;
+          }
+        }
+
+        function computeGeometry() {
+          var count = Math.max(1, cc.items.length);
+          var w = (root && root.clientWidth) ? root.clientWidth : window.innerWidth;
+          cc.isSmall = w <= 768;
+          cc.cardW = Math.max(40, cc.isSmall ? CONFIG.cardWidthMobile : CONFIG.cardWidthDesktop);
+          cc.cardH = cc.cardW / clampNum(CONFIG.aspectRatio, 0.2, 5);
+          cc.gap = cc.isSmall ? CONFIG.gapMobile : CONFIG.gapDesktop;
+          cc.perspective = cc.isSmall ? CONFIG.perspectiveMobile : CONFIG.perspectiveDesktop;
+          cc.step = 360 / count;
+
+          var n = Math.max(count, 3);
+          var pitch = cc.cardW + cc.gap;
+          var chord = pitch / (2 * Math.sin(Math.PI / n));
+          var arc = (n * pitch) / (2 * Math.PI);
+          var rawRadius = Math.max(chord + (arc - chord) * CONFIG.curve, cc.cardW * 0.6);
+          var minR = cc.isSmall ? CONFIG.minRadiusMobile : CONFIG.minRadiusDesktop;
+          cc.radius = Math.max(rawRadius, minR);
+
+          var total = CONFIG.curve > 0.001 ? TILES : 1;
+          var length = cc.cardW / total;
+          var bend = CONFIG.curve > 0.001 ? cc.radius / CONFIG.curve : 0;
+          var tiles = [];
+          for (var i = 0; i < total; i++) {
+            var start = i * length - (i > 0 ? OVERLAP / 2 : 0);
+            var end = (i + 1) * length + (i < total - 1 ? OVERLAP / 2 : 0);
+            var center = (start + end) / 2 - cc.cardW / 2;
+            var alpha = bend ? center / bend : 0;
+            var shift = bend ? bend * Math.sin(alpha) : center;
+            var sink = bend ? bend * (1 - Math.cos(alpha)) : 0;
+            var depth = -sink;
+            var turn = (alpha * 180) / Math.PI;
+            tiles.push({
+              index: i,
+              total: total,
+              start: start,
+              end: end,
+              size: end - start,
+              move: 'translate3d(' + shift.toFixed(2) + 'px, 0px, ' + depth.toFixed(2) + 'px) rotateY(' + turn.toFixed(3) + 'deg)'
+            });
+          }
+          cc.tiles = tiles;
+        }
+
+        function applyFallbackImage(imgEl, fallbackUrl) {
+          if (!fallbackUrl) return;
+          imgEl.addEventListener('error', function () {
+            if (imgEl.src !== fallbackUrl) {
+              imgEl.src = fallbackUrl;
+            }
+          });
+        }
+
+        function createTileElement(item, tile, isBack) {
+          var strip = isBack ? (tile.total - 1 - tile.index) : tile.index;
+          var first = strip === 0;
+          var last = strip === tile.total - 1;
+          var r = 'var(--cc-radius)';
+          var frameRadius = (first ? r : '0') + ' ' + (last ? r : '0') + ' ' + (last ? r : '0') + ' ' + (first ? r : '0');
+          var offset = isBack ? (cc.cardW - tile.end) : tile.start;
+          var size = tile.size;
+
+          var tileEl = document.createElement('div');
+          tileEl.className = 'circular-carousel__tile ' + (isBack ? 'circular-carousel__tile--back' : 'circular-carousel__tile--front');
+          tileEl.setAttribute('aria-hidden', 'true');
+          tileEl.style.left = (-size / 2).toFixed(2) + 'px';
+          tileEl.style.top = (-cc.cardH / 2).toFixed(2) + 'px';
+          tileEl.style.width = size.toFixed(2) + 'px';
+          tileEl.style.height = cc.cardH.toFixed(2) + 'px';
+          tileEl.style.transform = tile.move + (isBack ? ' rotateY(180deg)' : '');
+
+          var frameEl = document.createElement('div');
+          frameEl.className = 'circular-carousel__frame';
+          frameEl.style.height = cc.cardH.toFixed(2) + 'px';
+          frameEl.style.borderRadius = frameRadius;
+
+          var imgEl = document.createElement('img');
+          imgEl.className = 'circular-carousel__photo';
+          imgEl.src = item.src;
+          imgEl.alt = '';
+          imgEl.draggable = false;
+          imgEl.decoding = 'async';
+          imgEl.style.left = (-offset).toFixed(2) + 'px';
+          imgEl.style.top = '0px';
+          imgEl.style.width = cc.cardW.toFixed(2) + 'px';
+          imgEl.style.height = cc.cardH.toFixed(2) + 'px';
+          applyFallbackImage(imgEl, item.fallbackUrl);
+          frameEl.appendChild(imgEl);
+
+          if (isBack) {
+            var innerEl = document.createElement('div');
+            innerEl.className = 'circular-carousel__inner';
+            frameEl.appendChild(innerEl);
+          }
+
+          var shadeEl = document.createElement('div');
+          shadeEl.className = 'circular-carousel__shade';
+          frameEl.appendChild(shadeEl);
+
+          tileEl.appendChild(frameEl);
+          return tileEl;
+        }
+
+        function rebuildCardsDom() {
+          if (!ringBack || !ringFront) return;
+          ringBack.innerHTML = '';
+          ringFront.innerHTML = '';
+          cc.cardEls = [];
+          var count = cc.items.length;
 
           for (var i = 0; i < count; i++) {
-            var card = cards[i];
-            var pid = card.getAttribute('data-project-id');
-            var theta;
-            if (count === 1) {
-              theta = Math.PI * 0.5 + Math.sin(baseAngle * 0.85) * 0.36;
-            } else {
-              theta = baseAngle + (i / count) * Math.PI * 2;
+            var item = cc.items[i];
+            var card = document.createElement('div');
+            card.className = 'circular-carousel__card';
+            card.setAttribute('data-cc-index', String(i));
+            card.setAttribute('data-project-id', item.id);
+            card.setAttribute('role', 'group');
+            card.setAttribute('aria-roledescription', 'slide');
+            card.setAttribute('aria-label', (item.title || item.alt) + ', ' + (i + 1) + ' / ' + count);
+            card.__isFront = null;
+
+            for (var f = 0; f < cc.tiles.length; f++) {
+              card.appendChild(createTileElement(item, cc.tiles[f], false));
+            }
+            for (var b = 0; b < cc.tiles.length; b++) {
+              card.appendChild(createTileElement(item, cc.tiles[b], true));
             }
 
-            var cosT = Math.cos(theta);
-            var sinT = Math.sin(theta);
-            var isFrontHalf = sinT >= 0;
-            var depth = (sinT + 1) * 0.5; // 0 = atrás detrás de Fabricio, 1 = frente protagonista
-
-            var flatX = cosT * g.rx;
-            var flatY = sinT * g.ry;
-            var x = g.cx + flatX * COS_TILT - flatY * SIN_TILT;
-            var y = g.cy + flatX * SIN_TILT + flatY * COS_TILT;
-
-            var cardW = card.offsetWidth || 244;
-            var cardH = card.offsetHeight || 252;
-
-            var isHovered = marquee.hoveredId && pid === marquee.hoveredId && depth >= 0.22;
-            var sc = g.isSmall
-              ? (0.48 + depth * 0.46 + (isHovered ? 0.06 : 0))
-              : (0.62 + depth * 0.42 + (isHovered ? 0.075 : 0));
-            var rotY = isHovered ? 0 : (-cosT * (18 + (1 - depth) * 14));
-            var rotZ = isHovered ? 0 : (cosT * -2.0);
-
-            // Oclusión real: detrás del retrato (sinT < 0 -> zIndex 6..15 < 20), delante del retrato (sinT >= 0 -> zIndex 28..65 > 20)
-            var zIdx;
-            if (isHovered) {
-              zIdx = 85;
-            } else if (isFrontHalf) {
-              zIdx = Math.round(28 + (depth - 0.5) * 74);
-            } else {
-              zIdx = Math.round(6 + depth * 18);
-            }
-
-            var isDenseOrbit = count > 10;
-            var isVeryDenseOrbit = count > 18;
-            var op = isHovered
-              ? 1
-              : (isFrontHalf
-                ? (isVeryDenseOrbit ? (0.78 + (depth - 0.5) * 0.44) : 1)
-                : (g.isSmall
-                  ? (isVeryDenseOrbit ? (0.12 + (depth / 0.5) * 0.34) : (0.22 + (depth / 0.5) * 0.46))
-                  : (isVeryDenseOrbit ? (0.16 + (depth / 0.5) * 0.52) : (isDenseOrbit ? (0.34 + (depth / 0.5) * 0.52) : (0.58 + (depth / 0.5) * 0.36)))));
-            var blurPx = (g.isSmall || isHovered || isFrontHalf) ? 0 : (1 - depth / 0.5) * (isVeryDenseOrbit ? 2.4 : (isDenseOrbit ? 2.1 : 1.4));
-            var bright = isHovered ? 1.06 : (isFrontHalf ? (0.86 + (depth - 0.5) * 0.28) : (0.50 + (depth / 0.5) * 0.30));
-
-            card.style.zIndex = String(zIdx);
-            card.style.pointerEvents = depth < 0.20 ? 'none' : 'auto';
-            card.style.opacity = op.toFixed(3);
-            card.style.filter = (blurPx > 0.08 || bright < 0.99 || isHovered)
-              ? ('brightness(' + bright.toFixed(2) + ')' + (blurPx > 0.08 ? ' blur(' + blurPx.toFixed(2) + 'px)' : ''))
-              : '';
-            card.style.transform =
-              'perspective(1400px) ' +
-              'translate3d(' + (x - cardW * 0.5).toFixed(1) + 'px, ' + (y - cardH * 0.5).toFixed(1) + 'px, 0) ' +
-              'scale(' + sc.toFixed(4) + ') ' +
-              'rotateY(' + rotY.toFixed(2) + 'deg) ' +
-              'rotateZ(' + rotZ.toFixed(2) + 'deg)';
-
-            if (depth > bestDepth) {
-              bestDepth = depth;
-              bestCard = card;
-              bestIdx = i;
-            }
-          }
-
-          if (bestCard) {
-            var frontPid = bestCard.getAttribute('data-project-id') || '';
-            if (frontPid !== lastFrontId) {
-              lastFrontId = frontPid;
-              for (var j = 0; j < count; j++) {
-                cards[j].classList.toggle('is-orbit-front', cards[j] === bestCard);
-              }
-              if (hudText) {
-                var projObj = PROJECTS.find(function (p) { return p.id === frontPid; });
-                var numStr = (bestIdx + 1 < 10 ? '0' : '') + (bestIdx + 1) + ' / ' + (count < 10 ? '0' : '') + count;
-                hudText.innerHTML = '<strong>' + numStr + '</strong> · ' + escapeHtml(projObj ? projObj.title : '');
-              }
-            }
+            ringFront.appendChild(card);
+            card.__isFront = true;
+            cc.cardEls.push(card);
           }
         }
 
-        syncWorkOrbitRender = renderOrbitFrame;
+        function crossfadeCardImages(previousItems, nextItems) {
+          clearTimeout(cc.swapTimer);
+          var count = cc.cardEls.length;
+          var leavingImgs = [];
+
+          for (var i = 0; i < count; i++) {
+            var card = cc.cardEls[i];
+            var nextItem = nextItems[i];
+            var prevItem = previousItems[i];
+            if (!card || !nextItem) continue;
+            card.setAttribute('data-project-id', nextItem.id);
+            card.setAttribute('aria-label', (nextItem.title || nextItem.alt) + ', ' + (i + 1) + ' / ' + count);
+
+            var delayMs = Math.round((Math.abs(wrapDeg(i * cc.step + cc.angle)) / 180) * SWAP_SPREAD);
+            var frames = card.querySelectorAll('.circular-carousel__frame');
+            for (var fi = 0; fi < frames.length; fi++) {
+              var frame = frames[fi];
+              var oldLeaving = frame.querySelector('.circular-carousel__photo--leaving');
+              if (oldLeaving) oldLeaving.remove();
+              var mainPhoto = frame.querySelector('.circular-carousel__photo');
+              if (!mainPhoto) continue;
+              if (!reducedMotion && prevItem && prevItem.src && prevItem.src !== nextItem.src) {
+                var ghost = mainPhoto.cloneNode(false);
+                ghost.className = 'circular-carousel__photo circular-carousel__photo--leaving';
+                ghost.style.animationDelay = delayMs + 'ms';
+                frame.insertBefore(ghost, mainPhoto.nextSibling);
+                leavingImgs.push(ghost);
+              }
+              mainPhoto.src = nextItem.src;
+              applyFallbackImage(mainPhoto, nextItem.fallbackUrl);
+            }
+          }
+
+          if (leavingImgs.length) {
+            cc.swapTimer = setTimeout(function () {
+              for (var k = 0; k < leavingImgs.length; k++) {
+                if (leavingImgs[k] && leavingImgs[k].parentNode) {
+                  leavingImgs[k].parentNode.removeChild(leavingImgs[k]);
+                }
+              }
+            }, SWAP_LENGTH + SWAP_SPREAD + 90);
+          }
+        }
+
+        function measure() {
+          if (!root || !stageBack || !stageFront) return;
+          var prevSmall = cc.isSmall;
+          var prevCardW = cc.cardW;
+          computeGeometry();
+          if (cc.cardEls.length && (prevSmall !== cc.isSmall || Math.abs(prevCardW - cc.cardW) > 0.5)) {
+            rebuildCardsDom();
+          }
+
+          var rect = root.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+
+          var captionRoom = cc.isSmall ? 78 : 88;
+          var widthAvail = rect.width * (cc.isSmall ? 1.10 : 0.94);
+          var heightAvail = (rect.height - captionRoom) * (cc.isSmall ? 0.88 : 0.90);
+          var P = cc.perspective;
+          var minX = Infinity;
+          var maxX = -Infinity;
+          var minY = Infinity;
+          var maxY = -Infinity;
+
+          var corners = [
+            [-cc.cardW / 2, -cc.cardH / 2],
+            [cc.cardW / 2, -cc.cardH / 2],
+            [-cc.cardW / 2, cc.cardH / 2],
+            [cc.cardW / 2, cc.cardH / 2]
+          ];
+          for (var a = -180; a <= 180; a += 7.5) {
+            for (var ci = 0; ci < corners.length; ci++) {
+              var p = rotX3(rotY3([corners[ci][0], corners[ci][1], cc.radius], a), CONFIG.tilt);
+              p = [p[0], p[1], p[2] - cc.radius];
+              if (p[2] >= P * 0.95) continue;
+              var k = P / (P - p[2]);
+              minX = Math.min(minX, p[0] * k);
+              maxX = Math.max(maxX, p[0] * k);
+              minY = Math.min(minY, p[1] * k);
+              maxY = Math.max(maxY, p[1] * k);
+            }
+          }
+
+          var spanX = Math.max(maxX - minX, 1);
+          var spanY = Math.max(maxY - minY, 1);
+          var fit = Math.min(1, widthAvail / spanX, heightAvail / spanY);
+          cc.fit = fit;
+
+          // Ancla vertical que apoya la tarjeta frontal justo sobre el caption, dejando rostro, cabeza y capucha 100% libres
+          var targetMaxY = (rect.height * 0.5) - captionRoom - (cc.isSmall ? 10 : 14);
+          cc.shift = targetMaxY - maxY * fit;
+          cc.drop = (rect.height / Math.max(fit, 0.25)) * 0.42 + cc.cardH;
+
+          var stageTransform = 'translate3d(0, ' + cc.shift.toFixed(2) + 'px, 0) scale(' + fit.toFixed(4) + ')';
+          stageBack.style.perspective = P + 'px';
+          stageFront.style.perspective = P + 'px';
+          stageBack.style.transform = stageTransform;
+          stageFront.style.transform = stageTransform;
+        }
+
+        function nearestAngle(angle) {
+          return Math.round(angle / cc.step) * cc.step;
+        }
+
+        function introCard(elapsed, landing) {
+          if (!cc.intro) return { radius: 1, lift: 0, opacity: 1 };
+          var type = cc.intro.type;
+          var reach = Math.abs(wrapDeg(landing + cc.angle));
+          if (type === 'assemble') {
+            var dA = (reach / 180) * 420;
+            var pA = easeOut4(clampNum((elapsed - dA) / 1080, 0, 1));
+            return { radius: 1 + 0.6 * (1 - pA), lift: 0, opacity: clampNum(pA / 0.35, 0, 1) };
+          }
+          if (type === 'rise') {
+            var dR = (reach / 180) * 480;
+            var pR = easeOut5(clampNum((elapsed - dR) / 900, 0, 1));
+            return { radius: 1, lift: (1 - pR) * cc.drop, opacity: clampNum(pR / 0.32, 0, 1) };
+          }
+          if (type === 'spin') {
+            var pS = easeOut4(clampNum(elapsed / INTRO_LENGTH.spin, 0, 1));
+            return { radius: 1 + 0.28 * (1 - pS), lift: 0, opacity: 1 };
+          }
+          return { radius: 1, lift: 0, opacity: 1 };
+        }
+
+        function advance(dt, now) {
+          if (!cc.introDone && cc.ready && cc.visible) {
+            if (!cc.intro) {
+              var introMode = reducedMotion ? 'none' : CONFIG.intro;
+              if (introMode === 'none') cc.introDone = true;
+              else cc.intro = { type: introMode, start: now };
+            }
+            if (cc.intro && now - cc.intro.start >= INTRO_LENGTH[cc.intro.type]) {
+              cc.intro = null;
+              cc.introDone = true;
+            }
+          }
+
+          var paused = (CONFIG.pauseOnHover && cc.hover) || cc.drag || marquee.manualPaused || Boolean(state.activeProject) || now < cc.holdUntil;
+          var cruise = (!reducedMotion && !paused && !cc.intro) ? CONFIG.speed * cc.dir : 0;
+          var busy = Boolean(cc.intro) || cc.drag;
+
+          if (cc.drag || cc.intro) {
+            cc.velocity = cc.drag ? cc.velocity : 0;
+          } else if (cc.target !== null) {
+            var remaining = dt;
+            var damping = 2 * Math.sqrt(SPRING);
+            while (remaining > 0) {
+              var h = Math.min(remaining, 1 / 240);
+              var accel = SPRING * (cc.target - cc.angle) - damping * cc.velocity;
+              cc.velocity += accel * h;
+              cc.angle += cc.velocity * h;
+              remaining -= h;
+            }
+            if (Math.abs(cc.target - cc.angle) < 0.004 && Math.abs(cc.velocity) < 0.03) {
+              cc.angle = cc.target;
+              cc.velocity = 0;
+              cc.target = null;
+            }
+            busy = true;
+          } else {
+            var tau = 0.18 + CONFIG.momentum * 1.5;
+            cc.velocity += (cruise - cc.velocity) * (1 - Math.exp(-dt / tau));
+            cc.angle += cc.velocity * dt;
+            if (cruise === 0 && CONFIG.snap && !marquee.manualPaused && Math.abs(cc.velocity) < SETTLE_SPEED) {
+              cc.target = nearestAngle(cc.angle);
+            }
+            busy = busy || cruise !== 0 || Math.abs(cc.velocity) > 0.01 || cc.target !== null;
+          }
+
+          if (now < cc.holdUntil) busy = true;
+
+          var parAmt = reducedMotion ? 0 : CONFIG.parallax;
+          var ease = 1 - Math.exp(-dt / 0.35);
+          var aimYaw = cc.pointer.inside ? cc.pointer.x * parAmt * 9 : 0;
+          var aimPitch = cc.pointer.inside ? -cc.pointer.y * parAmt * 6 : 0;
+          cc.yaw += (aimYaw - cc.yaw) * ease;
+          cc.pitch += (aimPitch - cc.pitch) * ease;
+          if (Math.abs(aimYaw - cc.yaw) > 0.01 || Math.abs(aimPitch - cc.pitch) > 0.01) busy = true;
+
+          return busy;
+        }
+
+        function render(now) {
+          var count = cc.items.length;
+          if (!count || !cameraBack || !cameraFront || !ringBack || !ringFront) return;
+
+          var elapsed = cc.intro ? (now - cc.intro.start) : 0;
+          var stretchAmt = reducedMotion ? 0 : CONFIG.stretch;
+          var swell = 1 + stretchAmt * 0.12 * Math.min(1, Math.abs(cc.velocity) / 420);
+          var spinOffset = 0;
+          if (cc.intro && cc.intro.type === 'spin') {
+            var pSpin = easeOut4(clampNum(elapsed / INTRO_LENGTH.spin, 0, 1));
+            spinOffset = -300 * cc.dir * (1 - pSpin);
+          } else if (cc.intro && cc.intro.type === 'assemble') {
+            var pAsm = easeOut4(clampNum(elapsed / INTRO_LENGTH.assemble, 0, 1));
+            spinOffset = -32 * cc.dir * (1 - pAsm);
+          }
+          var scrollSpin = cc.drag ? 0 : ((workOrbitCinema.spinBoost || 0) * 10);
+          var angle = cc.angle + spinOffset + scrollSpin;
+          var R = cc.radius * swell;
+
+          var camTransform = 'translate3d(0, 0, ' + (-R).toFixed(2) + 'px) rotateX(' + (CONFIG.tilt + cc.pitch).toFixed(3) + 'deg) rotateY(' + cc.yaw.toFixed(3) + 'deg)';
+          var ringTransform = 'rotateY(' + angle.toFixed(3) + 'deg)';
+          cameraBack.style.transform = camTransform;
+          cameraFront.style.transform = camTransform;
+          ringBack.style.transform = ringTransform;
+          ringFront.style.transform = ringTransform;
+
+          for (var i = 0; i < count; i++) {
+            var card = cc.cardEls[i];
+            if (!card) continue;
+            var base = i * cc.step;
+            var mod = introCard(elapsed, base);
+            var r = R * mod.radius;
+            var tr = 'rotateY(' + base.toFixed(3) + 'deg) translateZ(' + r.toFixed(2) + 'px)';
+            if (mod.lift) tr += ' translateY(' + mod.lift.toFixed(2) + 'px)';
+            card.style.transform = tr;
+            card.style.opacity = mod.opacity < 0.999 ? mod.opacity.toFixed(3) : '';
+
+            var world = wrapDeg(base + angle);
+            var facing = Math.cos(world * TO_RAD);
+            var isFrontHalf = facing >= 0;
+
+            // Oclusión 3D real: mitad trasera detrás del retrato (z:10), mitad delantera delante de la zona baja (z:30)
+            if (card.__isFront !== isFrontHalf) {
+              (isFrontHalf ? ringFront : ringBack).appendChild(card);
+              card.__isFront = isFrontHalf;
+            }
+            card.classList.toggle('is-cc-occluded', facing < -0.25);
+
+            var fade = CONFIG.depthFade * Math.pow((1 - facing) / 2, 1.25);
+            card.style.setProperty('--cc-depth', fade.toFixed(3));
+          }
+
+          var nextActive = ((Math.round(-cc.angle / cc.step) % count) + count) % count || 0;
+          if (nextActive !== cc.active) {
+            cc.active = nextActive;
+            for (var j = 0; j < count; j++) {
+              if (cc.cardEls[j]) {
+                cc.cardEls[j].classList.toggle('is-cc-front', j === nextActive);
+              }
+            }
+            updateCaptionDom(true);
+          }
+        }
+
+        function frame(now) {
+          cc.raf = 0;
+          if (!cc.visible || state.viewMode !== 'carousel' || document.hidden) {
+            cc.last = 0;
+            return;
+          }
+          var dt = cc.last ? Math.min((now - cc.last) / 1000, 0.05) : (1 / 60);
+          cc.last = now;
+          var busy = advance(dt, now);
+          render(now);
+          if (busy && cc.visible && state.viewMode === 'carousel' && !document.hidden) {
+            cc.raf = requestAnimationFrame(frame);
+          } else {
+            cc.last = 0;
+          }
+        }
+
+        function wake() {
+          if (!cc.raf && cc.visible && state.viewMode === 'carousel' && !document.hidden && cc.items.length) {
+            cc.raf = requestAnimationFrame(frame);
+          }
+        }
+
+        function focusIndex(index) {
+          var target = -index * cc.step;
+          target += 360 * Math.round((cc.angle - target) / 360);
+          cc.target = target;
+          cc.holdUntil = performance.now() + 2800;
+          wake();
+        }
+
+        function stepBy(delta) {
+          var base = cc.target !== null ? cc.target : nearestAngle(cc.angle);
+          cc.target = base - delta * cc.step;
+          cc.holdUntil = performance.now() + 2800;
+          wake();
+        }
+
+        function setItems(nextItems, opts) {
+          opts = opts || {};
+          var list = (nextItems || []).slice();
+          var nextKey = list.map(function (it) { return it.id + '@' + it.src; }).join('|');
+
+          if (nextKey === cc.sourcesKey && cc.cardEls.length === list.length) {
+            // Solo actualización de textos / idioma sin reiniciar animación ni giro
+            cc.items = list;
+            updateCaptionDom(true);
+            return;
+          }
+
+          var prevItems = cc.items.slice();
+          var canCrossfade = Boolean(opts.preferCrossfade && cc.ready && list.length === prevItems.length && cc.cardEls.length === list.length);
+          cc.items = list;
+          cc.sourcesKey = nextKey;
+
+          var token = ++cc.loadToken;
+          var preloadPromises = list.slice(0, 16).map(function (it) {
+            return new Promise(function (resolve) {
+              if (!it.src) { resolve(); return; }
+              var im = new Image();
+              im.decoding = 'async';
+              im.onload = function () {
+                if (im.decode) im.decode().then(resolve, resolve);
+                else resolve();
+              };
+              im.onerror = resolve;
+              im.src = it.src;
+            });
+          });
+          var timeoutPromise = new Promise(function (resolve) { setTimeout(resolve, 2400); });
+
+          if (!canCrossfade) {
+            cc.ready = false;
+            cc.active = -1;
+            cc.hoveredIdx = -1;
+            if (opts.resetAngle !== false) {
+              cc.angle = 0;
+              cc.velocity = 0;
+              cc.target = null;
+            }
+            if (root) root.removeAttribute('data-ready');
+            computeGeometry();
+            rebuildCardsDom();
+            measure();
+            render(performance.now());
+          }
+
+          Promise.race([Promise.all(preloadPromises), timeoutPromise]).then(function () {
+            if (token !== cc.loadToken) return;
+            if (canCrossfade) {
+              crossfadeCardImages(prevItems, list);
+              updateCaptionDom(true);
+              wake();
+              return;
+            }
+            cc.introDone = false;
+            cc.intro = null;
+            cc.ready = true;
+            if (root) root.setAttribute('data-ready', '');
+            measure();
+            render(performance.now());
+            wake();
+          });
+        }
+
+        function setHoveredIndex(nextIdx) {
+          if (cc.hoveredIdx === nextIdx) return;
+          if (cc.hoveredIdx >= 0 && cc.cardEls[cc.hoveredIdx]) {
+            cc.cardEls[cc.hoveredIdx].classList.remove('is-cc-hover');
+          }
+          cc.hoveredIdx = nextIdx;
+          if (nextIdx >= 0 && cc.cardEls[nextIdx] && cc.items[nextIdx]) {
+            cc.cardEls[nextIdx].classList.add('is-cc-hover');
+            cc.hover = true;
+            marquee.hoverPaused = true;
+            updateShowcaseStatusUI();
+            var proj = cc.items[nextIdx].project;
+            if (proj && proj.quote) {
+              window.__portfolioBridge.setHoverQuote(proj.quote[state.lang] || proj.quote.es);
+            }
+          } else {
+            cc.hover = false;
+            marquee.hoverPaused = false;
+            updateShowcaseStatusUI();
+            window.__portfolioBridge.clearHoverQuote();
+          }
+          wake();
+        }
+
+        if (root) {
+          root.addEventListener('pointerdown', function (event) {
+            cc.suppressClick = false;
+            if (!CONFIG.draggable || (event.pointerType === 'mouse' && event.button !== 0)) return;
+            if (event.target && event.target.closest && event.target.closest('#cc-caption')) return;
+            cc.press = {
+              id: event.pointerId,
+              x: event.clientX,
+              y: event.clientY,
+              angle: cc.angle,
+              moved: false,
+              origin: 0,
+              samples: [{ time: performance.now(), angle: cc.angle }]
+            };
+          });
+
+          root.addEventListener('pointermove', function (event) {
+            if (event.pointerType === 'mouse') {
+              var rect = root.getBoundingClientRect();
+              if (rect.width && rect.height) {
+                cc.pointer.inside = true;
+                cc.pointer.x = clampNum(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+                cc.pointer.y = clampNum(((event.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+              }
+              if (!cc.drag) {
+                var cardEl = event.target && event.target.closest ? event.target.closest('[data-cc-index]') : null;
+                if (cardEl && !cardEl.classList.contains('is-cc-occluded')) {
+                  setHoveredIndex(Number(cardEl.getAttribute('data-cc-index')));
+                } else {
+                  setHoveredIndex(-1);
+                }
+              }
+            }
+            var press = cc.press;
+            if (!press || press.id !== event.pointerId) {
+              wake();
+              return;
+            }
+            var delta = event.clientX - press.x;
+            var cross = event.clientY - press.y;
+            if (!press.moved) {
+              if (Math.abs(delta) < DRAG_THRESHOLD) return;
+              if (Math.abs(cross) > Math.abs(delta) * 1.2 && event.pointerType !== 'mouse') {
+                cc.press = null;
+                return;
+              }
+              press.moved = true;
+              press.origin = delta;
+              cc.drag = true;
+              cc.target = null;
+              cc.velocity = 0;
+              setHoveredIndex(-1);
+              root.setAttribute('data-dragging', '');
+              try { root.setPointerCapture(event.pointerId); } catch (e) {}
+            }
+            var perPixel = 180 / (Math.PI * cc.radius * Math.max(cc.fit, 0.25));
+            cc.angle = press.angle + (delta - press.origin) * perPixel;
+            var now = performance.now();
+            press.samples.push({ time: now, angle: cc.angle });
+            while (press.samples.length > 2 && now - press.samples[0].time > 110) press.samples.shift();
+            wake();
+          });
+
+          function releasePointer(event) {
+            var press = cc.press;
+            if (!press || press.id !== event.pointerId) return;
+            cc.press = null;
+            if (!press.moved) return;
+            cc.drag = false;
+            root.removeAttribute('data-dragging');
+            cc.suppressClick = true;
+            marquee.suppressClickUntil = performance.now() + 200;
+            var first = press.samples[0];
+            var last = press.samples[press.samples.length - 1];
+            var span = (last.time - first.time) / 1000;
+            var velocity = span > 0.008 ? clampNum((last.angle - first.angle) / span, -1400, 1400) : 0;
+            cc.velocity = velocity;
+            if (Math.abs(velocity) > 60) cc.dir = velocity > 0 ? 1 : -1;
+            var coasting = !reducedMotion && !marquee.manualPaused && !(CONFIG.pauseOnHover && cc.hover && event.pointerType === 'mouse');
+            if (CONFIG.snap && !coasting) {
+              var tau = 0.18 + CONFIG.momentum * 1.5;
+              cc.target = Math.round((cc.angle + velocity * tau * 0.55) / cc.step) * cc.step;
+            }
+            wake();
+          }
+
+          root.addEventListener('pointerup', releasePointer);
+          root.addEventListener('pointercancel', releasePointer);
+
+          root.addEventListener('pointerleave', function (event) {
+            if (event.pointerType === 'mouse') {
+              cc.pointer.inside = false;
+              setHoveredIndex(-1);
+            }
+            wake();
+          });
+
+          root.addEventListener('click', function (event) {
+            if (cc.suppressClick) {
+              cc.suppressClick = false;
+              return;
+            }
+            if (event.target && event.target.closest && event.target.closest('#cc-caption')) return;
+            var card = event.target && event.target.closest ? event.target.closest('[data-cc-index]') : null;
+            if (!card || card.classList.contains('is-cc-occluded')) return;
+            var index = Number(card.getAttribute('data-cc-index'));
+            if (CONFIG.focusOnClick) focusIndex(index);
+            var item = cc.items[index];
+            if (item && item.project) {
+              openProjectModal(item.project);
+            }
+          });
+
+          root.addEventListener('keydown', function (event) {
+            if (event.key === 'ArrowRight') stepBy(1);
+            else if (event.key === 'ArrowLeft') stepBy(-1);
+            else if (event.key === 'Home') focusIndex(0);
+            else if (event.key === 'End') focusIndex(Math.max(0, cc.items.length - 1));
+            else if (event.key === 'Enter' || event.key === ' ') {
+              var cur = cc.items[cc.active >= 0 ? cc.active : 0];
+              if (cur && cur.project) openProjectModal(cur.project);
+            } else return;
+            event.preventDefault();
+          });
+
+          root.addEventListener('wheel', function (event) {
+            if (!CONFIG.draggable) return;
+            var delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : 0;
+            if (!delta) return;
+            event.preventDefault();
+            var perPixel = 180 / (Math.PI * cc.radius * Math.max(cc.fit, 0.25));
+            cc.target = null;
+            cc.angle -= delta * perPixel;
+            cc.velocity = -delta * perPixel * 30;
+            cc.holdUntil = performance.now() + 1600;
+            clearTimeout(cc.wheelTimer);
+            cc.wheelTimer = setTimeout(function () {
+              if (CONFIG.snap) cc.target = nearestAngle(cc.angle + cc.velocity * 0.12);
+              wake();
+            }, 140);
+            wake();
+          }, { passive: false });
+
+          if (window.ResizeObserver) {
+            var ro = new ResizeObserver(function () {
+              measure();
+              render(performance.now());
+              wake();
+            });
+            ro.observe(root);
+          }
+
+          if (window.IntersectionObserver) {
+            var io = new IntersectionObserver(function (entries) {
+              var ent = entries[0];
+              cc.visible = Boolean(ent && ent.isIntersecting);
+              if (cc.visible) {
+                measure();
+                render(performance.now());
+                wake();
+              } else {
+                cancelAnimationFrame(cc.raf);
+                cc.raf = 0;
+                cc.last = 0;
+              }
+            }, { threshold: 0.02 });
+            io.observe(root);
+          } else {
+            cc.visible = true;
+          }
+        }
+
+        if (captionBtn) {
+          captionBtn.addEventListener('click', function () {
+            var cur = cc.items[cc.active >= 0 ? cc.active : 0];
+            if (cur && cur.project) openProjectModal(cur.project);
+          });
+        }
 
         if (pauseBtn) {
           pauseBtn.addEventListener('click', function () {
             marquee.manualPaused = !marquee.manualPaused;
             updateShowcaseStatusUI();
+            wake();
           });
         }
         if (prevBtn) {
           prevBtn.addEventListener('click', function () {
-            var count = Math.max(1, getFilteredProjects().length);
-            marquee.targetStepDelta += (Math.PI * 2) / count;
-            ensureWorkRunning();
+            stepBy(-1);
           });
         }
         if (nextBtn) {
           nextBtn.addEventListener('click', function () {
-            var count = Math.max(1, getFilteredProjects().length);
-            marquee.targetStepDelta -= (Math.PI * 2) / count;
-            ensureWorkRunning();
+            stepBy(1);
           });
-        }
-
-        // Arrastre interactivo con inercia sobre la órbita 3D
-        if (stage) {
-          stage.addEventListener('pointerdown', function (e) {
-            if (e.button !== 0 && e.pointerType === 'mouse') return;
-            dragState.active = true;
-            dragState.pointerId = e.pointerId;
-            dragState.lastX = e.clientX;
-            dragState.moved = 0;
-            marquee.dragVel = 0;
-            stage.classList.add('is-dragging');
-            ensureWorkRunning();
-          });
-
-          window.addEventListener('pointermove', function (e) {
-            if (!dragState.active || (dragState.pointerId !== null && e.pointerId !== dragState.pointerId)) return;
-            var dx = e.clientX - dragState.lastX;
-            dragState.lastX = e.clientX;
-            dragState.moved += Math.abs(dx);
-            var dAngle = dx * 0.0046;
-            marquee.angle += dAngle;
-            marquee.dragVel = dAngle * 42;
-            renderOrbitFrame(false);
-          }, { passive: true });
-
-          function endDrag(e) {
-            if (!dragState.active) return;
-            if (dragState.pointerId !== null && e && e.pointerId !== dragState.pointerId) return;
-            dragState.active = false;
-            dragState.pointerId = null;
-            stage.classList.remove('is-dragging');
-            if (dragState.moved > 8) {
-              marquee.suppressClickUntil = performance.now() + 200;
-            }
-          }
-
-          window.addEventListener('pointerup', endDrag, { passive: true });
-          window.addEventListener('pointercancel', endDrag, { passive: true });
         }
 
         function setViewMode(mode) {
@@ -19868,75 +20815,59 @@
           if (gridView) gridView.classList.toggle('is-visible', mode === 'grid');
           updateShowcaseStatusUI();
           if (mode === 'carousel') {
-            renderOrbitFrame(true);
-            ensureWorkRunning();
-          }
-        }
-
-        var workRaf = null;
-
-        function loop(now) {
-          if (!sectionVisible.trabajos || state.viewMode !== 'carousel' || document.hidden) {
-            workRaf = null;
-            return;
-          }
-          var dt = Math.min((now - marquee.lastTime) / 1000, 0.05);
-          marquee.lastTime = now;
-
-          var targetVel;
-          if (marquee.manualPaused || state.activeProject || dragState.active) {
-            targetVel = 0;
-          } else if (marquee.hoverPaused) {
-            // Cámara lenta fluida al pasar el cursor: desacelera gradualmente pero nunca frena en seco
-            targetVel = -0.036;
-          } else {
-            targetVel = -0.24;
-          }
-          var dampRate = (marquee.manualPaused || dragState.active) ? 6.5 : 2.6;
-          marquee.vel += (targetVel - marquee.vel) * Math.min(1, dt * dampRate);
-
-          if (!dragState.active) {
-            marquee.angle += marquee.vel * dt;
-            if (Math.abs(marquee.dragVel) > 0.001) {
-              marquee.angle += marquee.dragVel * dt;
-              marquee.dragVel *= Math.pow(0.06, dt);
-            } else {
-              marquee.dragVel = 0;
-            }
-          }
-
-          if (Math.abs(marquee.targetStepDelta) > 0.0008) {
-            var step = marquee.targetStepDelta * Math.min(1, dt * 7.5);
-            marquee.angle += step;
-            marquee.targetStepDelta -= step;
-          } else {
-            marquee.targetStepDelta = 0;
-          }
-
-          renderOrbitFrame(false);
-          workRaf = requestAnimationFrame(loop);
-        }
-
-        function ensureWorkRunning() {
-          if (workRaf === null && sectionVisible.trabajos && state.viewMode === 'carousel' && !document.hidden) {
-            marquee.lastTime = performance.now();
-            workRaf = requestAnimationFrame(loop);
+            measure();
+            render(performance.now());
+            wake();
           }
         }
 
         if (viewCarBtn) viewCarBtn.addEventListener('click', function () { setViewMode('carousel'); });
         if (viewGridBtn) viewGridBtn.addEventListener('click', function () { setViewMode('grid'); });
 
+        syncWorkOrbitRender = function (forceMeasure) {
+          if (state.viewMode !== 'carousel') return;
+          if (forceMeasure) measure();
+          render(performance.now());
+          wake();
+        };
+
+        workCircularCarousel = {
+          setItems: setItems,
+          stepBy: stepBy,
+          focusIndex: focusIndex,
+          wake: wake,
+          measure: measure
+        };
+
         onSectionVisibility('trabajos', function (vis) {
+          cc.visible = Boolean(vis);
           if (vis) {
-            renderOrbitFrame(true);
-            ensureWorkRunning();
+            measure();
+            render(performance.now());
+            wake();
           }
         });
-        window.addEventListener('resize', function () { renderOrbitFrame(true); }, { passive: true });
-        document.addEventListener('visibilitychange', ensureWorkRunning);
-        renderOrbitFrame(true);
-        ensureWorkRunning();
+        window.addEventListener('resize', function () {
+          measure();
+          render(performance.now());
+          wake();
+        }, { passive: true });
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) {
+            cancelAnimationFrame(cc.raf);
+            cc.raf = 0;
+            cc.last = 0;
+          } else {
+            wake();
+          }
+        });
+
+        buildOdometerDom();
+        var initialFiltered = getFilteredProjects();
+        renderRingPager(initialFiltered);
+        var initialChunks = getRingChunks(initialFiltered);
+        var firstChunk = initialChunks[state.ringPage] || initialChunks[0] || [];
+        setItems(firstChunk.map(getProjectCoverItem), { resetAngle: true });
       }
 
       // Extrae automáticamente la paleta HEX real dominante desde las imágenes del proyecto
@@ -21720,6 +22651,7 @@
           state.activeProject = null;
           state.activeCert = null;
           state.activePrepress = null;
+          if (typeof syncWorkOrbitRender === 'function') syncWorkOrbitRender(false);
         }
 
         function stepActiveProject(delta) {
