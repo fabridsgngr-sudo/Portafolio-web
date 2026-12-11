@@ -1855,56 +1855,6 @@
       }
     }
 
-    @media (max-width: 768px) {
-      .hero-title-anchor {
-        bottom: 68px;
-        left: 16px;
-        right: 16px;
-        max-width: 340px;
-      }
-      .hero-sub {
-        font-size: 13px;
-        line-height: 1.44;
-        margin-top: 8px;
-        text-shadow: 0 2px 12px rgba(4, 2, 10, 0.88);
-      }
-      .hero-subject-depth {
-        padding-bottom: 5vh;
-        align-items: flex-end;
-      }
-      .hero-subject-frame {
-        height: min(82vh, 690px);
-        max-width: none;
-      }
-      .hero-subject-img {
-        max-width: none;
-        width: auto;
-        height: 100%;
-        filter: brightness(1.01) contrast(1.04) saturate(1.02) drop-shadow(0 10px 16px rgba(0, 0, 0, 0.46));
-      }
-      .orbit-card {
-        padding: 3px 6px;
-        gap: 4px;
-        border-radius: 8px;
-        background: rgba(254, 255, 252, 0.94);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        box-shadow: 0 6px 14px -8px rgba(13, 3, 3, 0.40);
-      }
-      .orbit-badge {
-        width: 16px;
-        height: 16px;
-        border-radius: 4.5px;
-        font-size: 7px;
-      }
-      .orbit-title {
-        font-size: 8.5px;
-      }
-      .orbit-sub {
-        display: none;
-      }
-    }
-
     .hero-h1 {
       display: flex;
       flex-direction: column;
@@ -2238,6 +2188,67 @@
       border-color: var(--lime);
       color: #0D0303;
       transform: translateX(-50%) translateY(-2px);
+    }
+
+    /* Portada exclusiva para dispositivos móviles (<= 768px): sin retrato, título y descripción grandes y centrados (escritorio intacto) */
+    @media (max-width: 768px) {
+      .hero-section {
+        justify-content: center;
+        align-items: center;
+      }
+      .hero-subject-depth,
+      .saturn-stage {
+        display: none !important;
+      }
+      .hero-title-anchor {
+        position: relative;
+        top: auto;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        transform: none;
+        width: 100%;
+        max-width: min(92vw, 560px);
+        margin: 0 auto;
+        padding: 82px 18px 98px;
+        text-align: center;
+      }
+      .hero-h1 {
+        align-items: center;
+        text-align: center;
+        gap: 18px;
+      }
+      .hero-line-kicker {
+        font-size: clamp(0.98rem, 3.7vw, 1.28rem);
+        letter-spacing: 0.20em;
+        justify-content: center;
+        color: rgba(239, 248, 255, 0.92);
+      }
+      .hero-line-kicker::before {
+        width: 24px;
+        height: 3px;
+      }
+      .hero-line-main {
+        font-size: clamp(3.05rem, 13.8vw, 5.2rem);
+        padding: 12px 26px 16px;
+        border-radius: 20px;
+        max-width: 100%;
+      }
+      .hero-sub {
+        font-size: clamp(1.12rem, 4.6vw, 1.44rem);
+        line-height: 1.56;
+        font-weight: 500;
+        color: rgba(244, 248, 255, 0.94);
+        max-width: 32ch;
+        margin: 26px auto 0;
+        text-align: center;
+        text-shadow: 0 4px 20px rgba(4, 2, 10, 0.78);
+      }
+      .hero-scroll-pill {
+        bottom: 28px;
+        padding: 10px 22px;
+        font-size: 12px;
+      }
     }
 
     /* =========================================================================
@@ -15716,7 +15727,7 @@
         window.addEventListener('resize', updateStageSize, { passive: true });
 
         function tick(now) {
-          if (!sectionVisible.hero || document.hidden) {
+          if (!sectionVisible.hero || document.hidden || window.innerWidth <= 768) {
             rafId = null;
             return;
           }
@@ -15795,11 +15806,13 @@
         }
 
         function ensureOrbitRunning() {
-          if (rafId === null && sectionVisible.hero && !document.hidden) {
+          if (rafId === null && sectionVisible.hero && !document.hidden && window.innerWidth > 768) {
             lastTime = performance.now();
             rafId = requestAnimationFrame(tick);
           }
         }
+
+        window.addEventListener('resize', ensureOrbitRunning, { passive: true });
 
         onSectionVisibility('hero', function (vis) {
           if (vis) ensureOrbitRunning();
@@ -18425,7 +18438,7 @@
         var timer = null;
 
         function triggerBurst() {
-          if (document.hidden || window.scrollY > hero.offsetHeight * 0.85) {
+          if (document.hidden || window.innerWidth <= 768 || window.scrollY > hero.offsetHeight * 0.85) {
             scheduleNext();
             return;
           }
