@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="image" href="./YOparaPortada-clean.webp" fetchpriority="high" />
   <link rel="preload" as="image" href="./hero-studio-bg.jpg" fetchpriority="high" />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Import map para Three.js y loaders de GLB/DRACO -->
   <script type="importmap">
@@ -6488,7 +6488,7 @@
     .edu-section {
       position: relative;
       z-index: 12;
-      height: 340vh;
+      height: 430vh;
       background: #06040A;
       color: #EFF8FF;
       border-top: 1px solid rgba(129, 22, 224, 0.24);
@@ -6905,7 +6905,7 @@
 
     @media (max-width: 720px) {
       .edu-section {
-        height: 280vh;
+        height: 340vh;
       }
       .edu-seal {
         width: 48px;
@@ -11160,6 +11160,1354 @@
         display: none !important;
       }
     }
+
+    /* =========================================================================
+       CINEMÁTICA 3D INTERACTIVA — FIESTA AZTECA (GPU PURE, 60FPS DESKTOP & MÓVIL)
+       ========================================================================= */
+    .azc-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 980;
+      display: none;
+      background: #060302;
+      color: #FFF7EC;
+      overflow: hidden;
+      isolation: isolate;
+      opacity: 0;
+      transition: opacity 0.54s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .azc-overlay.is-mounted {
+      display: block;
+    }
+    .azc-overlay.is-open {
+      opacity: 1;
+    }
+    .azc-overlay .azc-stage,
+    .azc-overlay .azc-layers,
+    .azc-overlay .azc-topbar,
+    .azc-overlay .azc-hud {
+      transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .azc-overlay:not(.is-open) .azc-layers {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0) scale(0.95);
+    }
+    .azc-overlay:not(.is-open) .azc-topbar {
+      opacity: 0;
+      transform: translate3d(0, -14px, 0);
+    }
+    .azc-overlay:not(.is-open) .azc-hud {
+      opacity: 0;
+      transform: translate(-50%, 16px);
+    }
+    .azc-overlay:not(.is-open) .azc-col--left {
+      transform: translate3d(-110px, 0, 0) scale(1.06) !important;
+      opacity: 0;
+    }
+    .azc-overlay:not(.is-open) .azc-col--right {
+      transform: translate3d(110px, 0, 0) scale(1.06) !important;
+      opacity: 0;
+    }
+    .azc-col {
+      position: absolute;
+      top: -6%;
+      height: 112%;
+      width: clamp(110px, 16vw, 240px);
+      object-fit: cover;
+      will-change: transform, opacity;
+      opacity: 0.94;
+      transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Escenario 3D fijo de fondo (solo transform/opacity -> 0 reflows, 0 blur en vivo) */
+    .azc-stage {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: #060302;
+    }
+    .azc-bg-atmo {
+      position: absolute;
+      inset: -8%;
+      width: 116%;
+      height: 116%;
+      object-fit: cover;
+      will-change: transform, opacity;
+      opacity: 0.92;
+      transform: translate3d(0, 0, 0) scale(1.06);
+    }
+    .azc-glow-amber {
+      position: absolute;
+      inset: -10%;
+      background:
+        radial-gradient(ellipse 58% 48% at 50% 42%, rgba(232, 122, 20, 0.28) 0%, rgba(168, 52, 8, 0.14) 44%, transparent 74%),
+        radial-gradient(ellipse 74% 38% at 50% 96%, rgba(217, 56, 20, 0.22) 0%, transparent 66%);
+      will-change: transform, opacity;
+    }
+    .azc-glow-turq {
+      position: absolute;
+      inset: -10%;
+      background:
+        radial-gradient(ellipse 52% 46% at 50% 52%, rgba(24, 164, 184, 0.30) 0%, rgba(14, 96, 118, 0.12) 48%, transparent 76%);
+      opacity: 0;
+      will-change: opacity;
+    }
+    .azc-sunstone-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(82vw, 760px);
+      height: min(82vw, 760px);
+      margin-left: calc(min(82vw, 760px) * -0.5);
+      margin-top: calc(min(82vw, 760px) * -0.5);
+      will-change: transform, opacity;
+      opacity: 0.24;
+    }
+    .azc-sunstone-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .azc-col--left { left: -12px; object-position: left center; }
+    .azc-col--right { right: -12px; object-position: right center; }
+    .azc-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 84% 78% at 50% 48%, transparent 34%, rgba(5, 2, 1, 0.86) 100%);
+    }
+
+    /* Brasas flotantes ligeras (CSS transform/opacity puro) */
+    .azc-embers {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .azc-ember {
+      position: absolute;
+      bottom: -18px;
+      left: var(--ex, 50%);
+      width: var(--es, 4px);
+      height: var(--es, 4px);
+      border-radius: 50%;
+      background: var(--ec, #FF9A2E);
+      box-shadow: 0 0 10px var(--ec, #FF9A2E);
+      opacity: 0;
+      animation: azcEmberRise var(--ed, 7s) linear var(--edel, 0s) infinite;
+      will-change: transform, opacity;
+    }
+    .azc-overlay:not(.is-open) .azc-ember {
+      animation-play-state: paused;
+    }
+    @keyframes azcEmberRise {
+      0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.7); }
+      14% { opacity: 0.85; }
+      72% { opacity: 0.55; }
+      100% { opacity: 0; transform: translate3d(var(--edrift, 30px), -106vh, 0) scale(0.25); }
+    }
+
+    /* Pista de scroll nativa (100% inercia real en rueda, trackpad y dedo móvil) */
+    .azc-scroller {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      overscroll-behavior: contain;
+    }
+    .azc-scroller::-webkit-scrollbar { display: none; }
+    .azc-scroll-spacer {
+      height: 640vh;
+      width: 1px;
+      pointer-events: none;
+    }
+
+    /* Escena 1: Exhibición del Flyer completo en gran escala */
+    .azc-flyer-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .azc-flyer-hero-frame {
+      height: min(72svh, 640px);
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(232, 122, 20, 0.54);
+      background: #0A0604;
+      box-shadow: 0 38px 88px -20px rgba(0, 0, 0, 0.96), 0 0 64px -18px rgba(232, 122, 20, 0.44);
+    }
+    .azc-flyer-hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .azc-flyer-caption {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 214, 166, 0.86);
+    }
+
+    /* Capas narrativas centrales en profundidad 3D */
+    .azc-layers {
+      position: fixed;
+      inset: 0;
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      padding: 76px 24px 82px;
+    }
+    .azc-scene {
+      grid-area: 1 / 1;
+      width: min(92vw, 1080px);
+      max-height: calc(100svh - 156px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0) scale(0.72);
+    }
+    .azc-scene.is-active button {
+      pointer-events: auto;
+    }
+
+    /* Escena 0: Portada ritual */
+    .azc-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #F39B38;
+      margin-bottom: 14px;
+    }
+    .azc-hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.6rem, 7.6vw, 6.4rem);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-shadow: 0 12px 44px rgba(0, 0, 0, 0.92), 0 0 36px rgba(232, 122, 20, 0.42);
+      margin: 0 0 18px;
+    }
+    .azc-hero-title span {
+      display: block;
+      font-size: clamp(1rem, 2vw, 1.45rem);
+      letter-spacing: 0.46em;
+      color: #F39B38;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .azc-hero-sub {
+      max-width: 560px;
+      font-size: clamp(15px, 1.35vw, 18.5px);
+      line-height: 1.58;
+      color: rgba(255, 244, 232, 0.86);
+      margin: 0 0 34px;
+    }
+    .azc-scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(232, 122, 20, 0.56);
+      background: rgba(16, 8, 4, 0.78);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFD39E;
+      box-shadow: 0 12px 32px -12px rgba(232, 122, 20, 0.45);
+      animation: azcCuePulse 2.2s ease-in-out infinite;
+    }
+    .azc-wheel-icon {
+      width: 18px;
+      height: 28px;
+      border-radius: 10px;
+      border: 1.8px solid #F39B38;
+      position: relative;
+      flex: none;
+    }
+    .azc-wheel-icon::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 5px;
+      width: 3px;
+      height: 6px;
+      margin-left: -1.5px;
+      border-radius: 2px;
+      background: #F39B38;
+      animation: azcWheelDot 1.6s ease-in-out infinite;
+    }
+    .azc-cue-mobile { display: none; }
+    @keyframes azcWheelDot {
+      0%, 100% { transform: translate3d(0, 0, 0); opacity: 1; }
+      70% { transform: translate3d(0, 9px, 0); opacity: 0.2; }
+    }
+    @keyframes azcCuePulse {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, 5px, 0); }
+    }
+
+    /* Escenas 1, 2, 3: Placas de proceso flotando en el templo */
+    .azc-board-card {
+      width: min(90vw, 920px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .azc-board-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+    }
+    .azc-board-step {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #E87A14;
+    }
+    .azc-board-step--turq { color: #36CFE4; }
+    .azc-board-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.3rem, 2.5vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin: 0;
+    }
+    .azc-board-frame {
+      position: relative;
+      width: 100%;
+      max-height: calc(100svh - 270px);
+      aspect-ratio: 1600 / 1131;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(232, 122, 20, 0.42);
+      background: #0C0704;
+      box-shadow: 0 32px 76px -22px rgba(0, 0, 0, 0.92), 0 0 42px -16px rgba(232, 122, 20, 0.34);
+    }
+    .azc-board-frame--turq {
+      border-color: rgba(24, 164, 184, 0.48);
+      box-shadow: 0 32px 76px -22px rgba(0, 0, 0, 0.92), 0 0 46px -14px rgba(24, 164, 184, 0.38);
+    }
+    .azc-board-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .azc-board-desc {
+      max-width: 680px;
+      font-size: clamp(14px, 1.15vw, 16px);
+      line-height: 1.5;
+      color: rgba(255, 240, 224, 0.84);
+      margin: 0;
+    }
+
+    /* Escena 4: Revelación final de AZTECA.webp + botones de cierre / ver caso detallado */
+    .azc-finale {
+      display: grid;
+      grid-template-columns: auto minmax(260px, 440px);
+      gap: clamp(22px, 4vw, 54px);
+      align-items: center;
+      text-align: left;
+      width: min(92vw, 960px);
+    }
+    .azc-finale-poster {
+      height: min(64svh, 540px);
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(232, 122, 20, 0.56);
+      box-shadow: 0 34px 80px -20px rgba(0, 0, 0, 0.95), 0 0 60px -18px rgba(232, 122, 20, 0.48);
+      background: #0A0604;
+    }
+    .azc-finale-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .azc-finale-copy h3 {
+      font-family: var(--font-head);
+      font-size: clamp(1.75rem, 3.2vw, 2.7rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: #FFFFFF;
+      margin: 0 0 14px;
+    }
+    .azc-finale-copy h3 em {
+      font-style: normal;
+      color: #E87A14;
+    }
+    .azc-finale-copy p {
+      font-size: clamp(14.5px, 1.15vw, 16.5px);
+      line-height: 1.58;
+      color: rgba(255, 240, 224, 0.84);
+      margin: 0 0 26px;
+    }
+    .azc-finale-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .azc-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #F38E20 0%, #D4580A 100%);
+      color: #140802;
+      font-family: var(--font-head);
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 14px 32px -12px rgba(232, 122, 20, 0.65);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .azc-btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .azc-btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 232, 206, 0.30);
+      background: rgba(16, 9, 5, 0.72);
+      color: #FFF4E6;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .azc-btn-ghost:hover { border-color: #E87A14; background: rgba(232, 122, 20, 0.16); }
+
+    /* Barra superior & HUD inferior de la cinemática */
+    .azc-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px clamp(16px, 3vw, 38px);
+      pointer-events: none;
+    }
+    .azc-topbar > * { pointer-events: auto; }
+    .azc-brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(14, 7, 3, 0.78);
+      border: 1px solid rgba(232, 122, 20, 0.34);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFD7A8;
+    }
+    .azc-brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E87A14;
+      box-shadow: 0 0 10px #E87A14;
+    }
+    .azc-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .azc-top-skip {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 224, 190, 0.28);
+      background: rgba(14, 7, 3, 0.78);
+      color: #FFF2E4;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .azc-top-skip:hover { border-color: #E87A14; color: #FFB35C; }
+    .azc-top-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 224, 190, 0.28);
+      background: rgba(14, 7, 3, 0.82);
+      color: #FFF2E4;
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .azc-top-close:hover { border-color: #E87A14; background: rgba(232, 122, 20, 0.22); }
+
+    .azc-hud {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(12, 6, 3, 0.80);
+      border: 1px solid rgba(232, 122, 20, 0.30);
+    }
+    .azc-hud-step {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #F39B38;
+      min-width: 48px;
+    }
+    .azc-hud-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .azc-hud-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: rgba(255, 232, 204, 0.26);
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .azc-hud-dot.is-active {
+      width: 24px;
+      background: #E87A14;
+    }
+    .azc-progress-line {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      z-index: 9;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .azc-progress-fill {
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, #E87A14 0%, #FFB84D 65%, #18A4B8 100%);
+      will-change: transform;
+    }
+
+    .azc-hero-logo {
+      display: block;
+      width: min(82vw, 680px);
+      height: auto;
+      max-height: 22svh;
+      object-fit: contain;
+      margin: 4px auto 22px;
+      filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 28px rgba(232, 122, 20, 0.44));
+    }
+    .azc-hero-logo--shaggy {
+      width: min(86vw, 720px);
+      max-height: 26svh;
+      filter: drop-shadow(0 14px 34px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 34px rgba(0, 255, 42, 0.50));
+    }
+
+    /* Tema específico: Aniversario Shaggy Barbería (humo verde neón #00FF2A, sin columnas aztecas) */
+    .azc-overlay--shaggy {
+      background: #030804;
+      color: #F2FFF4;
+    }
+    .azc-overlay--shaggy .azc-stage {
+      background: #030804;
+    }
+    .azc-glow-green {
+      position: absolute;
+      inset: -10%;
+      background:
+        radial-gradient(ellipse 68% 46% at 50% 96%, rgba(0, 255, 42, 0.34) 0%, rgba(10, 130, 32, 0.18) 42%, transparent 74%),
+        radial-gradient(ellipse 52% 40% at 50% 34%, rgba(0, 230, 48, 0.16) 0%, transparent 68%);
+      will-change: transform, opacity;
+    }
+    .azc-smoke-plume {
+      position: absolute;
+      bottom: -8%;
+      width: clamp(260px, 42vw, 620px);
+      height: auto;
+      opacity: 0.82;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .azc-smoke-plume--left { left: -6%; }
+    .azc-smoke-plume--right { right: -6%; }
+    .azc-overlay--shaggy:not(.is-open) .azc-smoke-plume--left {
+      transform: translate3d(-90px, 60px, 0) scale(1.1) !important;
+      opacity: 0;
+    }
+    .azc-overlay--shaggy:not(.is-open) .azc-smoke-plume--right {
+      transform: translate3d(90px, 60px, 0) scale(1.1) !important;
+      opacity: 0;
+    }
+    .azc-overlay--shaggy .azc-progress-fill {
+      background: linear-gradient(90deg, #00C820 0%, #00FF2A 60%, #B8FF4A 100%);
+    }
+    .azc-overlay--shaggy .azc-brand-pill {
+      background: rgba(4, 14, 6, 0.80);
+      border-color: rgba(0, 255, 42, 0.38);
+      color: #C4FFCE;
+    }
+    .azc-overlay--shaggy .azc-brand-dot {
+      background: #00FF2A;
+      box-shadow: 0 0 10px #00FF2A;
+    }
+    .azc-overlay--shaggy .azc-top-skip:hover,
+    .azc-overlay--shaggy .azc-top-close:hover {
+      border-color: #00FF2A;
+      color: #7CFF92;
+      background: rgba(0, 255, 42, 0.14);
+    }
+    .azc-overlay--shaggy .azc-kicker,
+    .azc-overlay--shaggy .azc-board-step,
+    .azc-overlay--shaggy .azc-hud-step,
+    .azc-overlay--shaggy .azc-finale-copy h3 em {
+      color: #00FF2A;
+    }
+    .azc-overlay--shaggy .azc-scroll-cue {
+      border-color: rgba(0, 255, 42, 0.56);
+      background: rgba(4, 15, 6, 0.80);
+      color: #C9FFD2;
+      box-shadow: 0 12px 32px -12px rgba(0, 255, 42, 0.42);
+    }
+    .azc-overlay--shaggy .azc-wheel-icon { border-color: #00FF2A; }
+    .azc-overlay--shaggy .azc-wheel-icon::after { background: #00FF2A; }
+    .azc-overlay--shaggy .azc-flyer-hero-frame,
+    .azc-overlay--shaggy .azc-board-frame,
+    .azc-overlay--shaggy .azc-finale-poster {
+      border-color: rgba(0, 255, 42, 0.46);
+      background: #040905;
+      box-shadow: 0 34px 82px -20px rgba(0, 0, 0, 0.95), 0 0 54px -18px rgba(0, 255, 42, 0.36);
+    }
+    .azc-overlay--shaggy .azc-flyer-caption { color: rgba(196, 255, 206, 0.88); }
+    .azc-overlay--shaggy .azc-btn-primary {
+      background: linear-gradient(135deg, #00FF2A 0%, #09B824 100%);
+      color: #031205;
+      box-shadow: 0 14px 32px -12px rgba(0, 255, 42, 0.62);
+    }
+    .azc-overlay--shaggy .azc-btn-ghost:hover {
+      border-color: #00FF2A;
+      background: rgba(0, 255, 42, 0.14);
+    }
+    .azc-overlay--shaggy .azc-hud {
+      background: rgba(4, 12, 6, 0.82);
+      border-color: rgba(0, 255, 42, 0.32);
+    }
+    .azc-overlay--shaggy .azc-hud-dot.is-active { background: #00FF2A; }
+
+    /* Tema específico: App Gaming Ten (ciruela profundo #180820 + verde menta #67C2A3 + topografía + personajes) */
+    .azc-overlay--ten {
+      background: #14061B;
+      color: #F2FBF8;
+    }
+    .azc-overlay--ten .azc-stage {
+      background: #14061B;
+    }
+    .azc-glow-mint {
+      position: absolute;
+      inset: -10%;
+      background:
+        radial-gradient(ellipse 62% 46% at 50% 42%, rgba(103, 194, 163, 0.24) 0%, rgba(61, 140, 114, 0.10) 45%, transparent 74%),
+        radial-gradient(ellipse 56% 42% at 50% 96%, rgba(103, 194, 163, 0.20) 0%, transparent 70%);
+      will-change: transform, opacity;
+    }
+    .ten-flank {
+      position: absolute;
+      top: 50%;
+      width: clamp(130px, 15vw, 220px);
+      height: clamp(130px, 15vw, 220px);
+      margin-top: calc(clamp(130px, 15vw, 220px) / -2);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(237, 249, 244, 0.24) 0%, rgba(103, 194, 163, 0.14) 50%, transparent 74%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.42;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ten-flank img {
+      width: 78%;
+      height: 78%;
+      object-fit: contain;
+      display: block;
+    }
+    .ten-flank--left { left: clamp(10px, 2.2vw, 34px); }
+    .ten-flank--right { right: clamp(10px, 2.2vw, 34px); }
+    .azc-overlay--ten:not(.is-open) .ten-flank--left {
+      transform: translate3d(-90px, 24px, 0) scale(0.84) !important;
+      opacity: 0;
+    }
+    .azc-overlay--ten:not(.is-open) .ten-flank--right {
+      transform: translate3d(90px, 24px, 0) scale(0.84) !important;
+      opacity: 0;
+    }
+    .azc-hero-logo--ten {
+      width: min(64vw, 340px);
+      max-height: 31svh;
+      margin: 4px auto 18px;
+      filter: drop-shadow(0 16px 36px rgba(8, 2, 12, 0.88)) drop-shadow(0 0 28px rgba(103, 194, 163, 0.36));
+    }
+    .azc-overlay--ten .azc-progress-fill {
+      background: linear-gradient(90deg, #3D8C72 0%, #67C2A3 65%, #A7F3D8 100%);
+    }
+    .azc-overlay--ten .azc-brand-pill {
+      background: rgba(24, 9, 32, 0.84);
+      border-color: rgba(103, 194, 163, 0.42);
+      color: #C9F5E5;
+    }
+    .azc-overlay--ten .azc-brand-dot {
+      background: #67C2A3;
+      box-shadow: 0 0 10px #67C2A3;
+    }
+    .azc-overlay--ten .azc-top-skip,
+    .azc-overlay--ten .azc-top-close {
+      background: rgba(24, 9, 32, 0.84);
+      border-color: rgba(103, 194, 163, 0.34);
+      color: #EEFCF7;
+    }
+    .azc-overlay--ten .azc-top-skip:hover,
+    .azc-overlay--ten .azc-top-close:hover {
+      border-color: #67C2A3;
+      color: #9BF0D2;
+      background: rgba(103, 194, 163, 0.16);
+    }
+    .azc-overlay--ten .azc-kicker,
+    .azc-overlay--ten .azc-board-step,
+    .azc-overlay--ten .azc-hud-step,
+    .azc-overlay--ten .azc-finale-copy h3 em {
+      color: #67C2A3;
+    }
+    .azc-overlay--ten .azc-hero-sub,
+    .azc-overlay--ten .azc-board-desc,
+    .azc-overlay--ten .azc-finale-copy p {
+      color: rgba(235, 250, 245, 0.86);
+    }
+    .azc-overlay--ten .azc-scroll-cue {
+      border-color: rgba(103, 194, 163, 0.56);
+      background: rgba(24, 9, 32, 0.84);
+      color: #D2F7EA;
+      box-shadow: 0 12px 32px -12px rgba(103, 194, 163, 0.42);
+    }
+    .azc-overlay--ten .azc-wheel-icon { border-color: #67C2A3; }
+    .azc-overlay--ten .azc-wheel-icon::after { background: #67C2A3; }
+    .azc-overlay--ten .azc-flyer-hero-frame,
+    .azc-overlay--ten .azc-board-frame,
+    .azc-overlay--ten .azc-finale-poster {
+      border-color: rgba(103, 194, 163, 0.48);
+      background: #F6FCFA;
+      box-shadow: 0 34px 82px -20px rgba(8, 2, 14, 0.94), 0 0 54px -18px rgba(103, 194, 163, 0.36);
+    }
+    .azc-overlay--ten .azc-flyer-hero-frame--wide {
+      height: auto;
+      width: min(88vw, 760px);
+      max-height: calc(100svh - 210px);
+      aspect-ratio: 1400 / 1080;
+    }
+    .azc-overlay--ten .azc-flyer-hero-frame--wide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .azc-overlay--ten .azc-finale-poster--wide {
+      height: auto;
+      width: min(46vw, 460px);
+      max-height: 58svh;
+      aspect-ratio: 1400 / 1080;
+    }
+    .azc-overlay--ten .azc-finale-poster--wide img {
+      object-fit: contain;
+    }
+    .azc-overlay--ten .azc-flyer-caption { color: rgba(201, 245, 229, 0.90); }
+    .azc-overlay--ten .azc-btn-primary {
+      background: linear-gradient(135deg, #74D4B4 0%, #4BA688 100%);
+      color: #16061F;
+      box-shadow: 0 14px 32px -12px rgba(103, 194, 163, 0.62);
+    }
+    .azc-overlay--ten .azc-btn-ghost {
+      background: rgba(24, 9, 32, 0.78);
+      border-color: rgba(103, 194, 163, 0.36);
+      color: #EEFCF7;
+    }
+    .azc-overlay--ten .azc-btn-ghost:hover {
+      border-color: #67C2A3;
+      background: rgba(103, 194, 163, 0.16);
+    }
+    .azc-overlay--ten .azc-hud {
+      background: rgba(22, 8, 30, 0.86);
+      border-color: rgba(103, 194, 163, 0.36);
+    }
+    .azc-overlay--ten .azc-hud-dot.is-active { background: #67C2A3; }
+    .azc-overlay--ten .azc-ember { border-radius: 2px; }
+
+    /* Escena creativa SELECT PLAYER — Roster interactivo de los 7 personajes de App Gaming Ten */
+    .ten-roster-stage {
+      width: min(94vw, 940px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .ten-roster-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .ten-roster-title {
+      font-family: var(--font-head);
+      font-size: clamp(1.35rem, 2.7vw, 2.15rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin: 0;
+    }
+    .ten-roster-title em {
+      font-style: normal;
+      color: #67C2A3;
+    }
+    .ten-roster-readout {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(46, 17, 56, 0.88);
+      border: 1px solid rgba(103, 194, 163, 0.48);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: #D2F7EA;
+    }
+    .ten-roster-readout b { color: #67C2A3; }
+    .ten-roster-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+    .ten-char-card {
+      position: relative;
+      width: clamp(120px, 19vw, 198px);
+      padding: 10px 10px 12px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(103, 194, 163, 0.30);
+      background: rgba(34, 12, 44, 0.88);
+      color: #F2FBF8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+    }
+    .ten-char-card:hover,
+    .ten-char-card.is-selected {
+      transform: translate3d(0, -6px, 0) scale(1.03);
+      border-color: #67C2A3;
+      background: rgba(46, 17, 56, 0.96);
+      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.88), 0 0 28px -8px rgba(103, 194, 163, 0.55);
+    }
+    .ten-char-slot {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(24, 9, 32, 0.84);
+      border: 1px solid rgba(103, 194, 163, 0.36);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #9BF0D2;
+      z-index: 2;
+    }
+    .ten-char-card.is-selected .ten-char-slot {
+      background: #67C2A3;
+      color: #1A0822;
+      border-color: #67C2A3;
+    }
+    .ten-char-stage {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 152px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 50% 60%, #F7FDFB 0%, #E2F5EE 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+    }
+    .ten-char-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .ten-char-name {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: #EEFCF7;
+      white-space: nowrap;
+    }
+    .ten-char-card.is-selected .ten-char-name {
+      color: #7CE0BE;
+    }
+
+    /* =========================================================================
+       MOTOR CINEMÁTICO 3D UNIVERSAL — ESTÉTICA PROPIA POR PROYECTO (27 MUNDOS)
+       ========================================================================= */
+    .azc-overlay--uni {
+      --uni-bg: #0A0A0D;
+      --uni-accent: #C9A46E;
+      --uni-accent2: #784824;
+      --uni-accent-rgb: 201, 164, 110;
+      --uni-accent2-rgb: 120, 72, 36;
+      --uni-btn-ink: #0B0806;
+      background: var(--uni-bg);
+      color: #F6F4F2;
+    }
+    .azc-overlay--uni .azc-stage {
+      background: var(--uni-bg);
+    }
+    .uni-glow {
+      position: absolute;
+      inset: -10%;
+      background:
+        radial-gradient(ellipse 64% 48% at 50% 42%, rgba(var(--uni-accent-rgb), 0.24) 0%, rgba(var(--uni-accent-rgb), 0.06) 46%, transparent 74%),
+        radial-gradient(ellipse 56% 42% at 50% 96%, rgba(var(--uni-accent2-rgb), 0.26) 0%, transparent 72%);
+      will-change: transform, opacity;
+    }
+    .uni-deco {
+      position: absolute;
+      top: 50%;
+      pointer-events: none;
+      opacity: 0.34;
+      will-change: transform, opacity;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      color: var(--uni-accent);
+    }
+    .uni-deco--a {
+      left: clamp(8px, 2.4vw, 40px);
+      width: clamp(140px, 18vw, 270px);
+      height: clamp(140px, 18vw, 270px);
+      margin-top: calc(clamp(140px, 18vw, 270px) / -2);
+    }
+    .uni-deco--b {
+      right: clamp(8px, 2.4vw, 40px);
+      width: clamp(140px, 18vw, 270px);
+      height: clamp(140px, 18vw, 270px);
+      margin-top: calc(clamp(140px, 18vw, 270px) / -2);
+      color: var(--uni-accent2);
+    }
+    .uni-deco svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .azc-overlay--uni:not(.is-open) .uni-deco--a {
+      transform: translate3d(-90px, 24px, 0) scale(0.84) !important;
+      opacity: 0;
+    }
+    .azc-overlay--uni:not(.is-open) .uni-deco--b {
+      transform: translate3d(90px, -24px, 0) scale(0.84) !important;
+      opacity: 0;
+    }
+    .azc-overlay--uni .azc-progress-fill {
+      background: linear-gradient(90deg, var(--uni-accent2) 0%, var(--uni-accent) 70%, #FFFFFF 100%);
+    }
+    .azc-overlay--uni .azc-brand-pill {
+      background: rgba(10, 10, 14, 0.80);
+      border-color: rgba(var(--uni-accent-rgb), 0.42);
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .azc-overlay--uni .azc-brand-dot {
+      background: var(--uni-accent);
+      box-shadow: 0 0 10px var(--uni-accent);
+    }
+    .azc-overlay--uni .azc-top-skip,
+    .azc-overlay--uni .azc-top-close {
+      background: rgba(10, 10, 14, 0.82);
+      border-color: rgba(var(--uni-accent-rgb), 0.34);
+      color: #FFFFFF;
+    }
+    .azc-overlay--uni .azc-top-skip:hover,
+    .azc-overlay--uni .azc-top-close:hover {
+      border-color: var(--uni-accent);
+      color: var(--uni-accent);
+      background: rgba(var(--uni-accent-rgb), 0.14);
+    }
+    .azc-overlay--uni .azc-kicker,
+    .azc-overlay--uni .azc-board-step,
+    .azc-overlay--uni .azc-hud-step,
+    .azc-overlay--uni .azc-finale-copy h3 em {
+      color: var(--uni-accent);
+    }
+    .azc-overlay--uni .azc-hero-sub,
+    .azc-overlay--uni .azc-board-desc,
+    .azc-overlay--uni .azc-finale-copy p {
+      color: rgba(246, 246, 248, 0.86);
+    }
+    .azc-overlay--uni .azc-scroll-cue {
+      border-color: rgba(var(--uni-accent-rgb), 0.56);
+      background: rgba(10, 10, 14, 0.82);
+      color: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 32px -12px rgba(var(--uni-accent-rgb), 0.44);
+    }
+    .azc-overlay--uni .azc-wheel-icon { border-color: var(--uni-accent); }
+    .azc-overlay--uni .azc-wheel-icon::after { background: var(--uni-accent); }
+    .azc-overlay--uni .azc-board-frame,
+    .azc-overlay--uni .uni-piece-frame,
+    .azc-overlay--uni .azc-finale-poster--auto {
+      border: 1.5px solid rgba(var(--uni-accent-rgb), 0.48);
+      background: rgba(8, 8, 10, 0.92);
+      box-shadow: 0 34px 82px -20px rgba(0, 0, 0, 0.94), 0 0 54px -18px rgba(var(--uni-accent-rgb), 0.36);
+    }
+    .uni-piece-frame {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: min(90vw, 880px);
+      max-height: calc(100svh - 210px);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .uni-piece-frame img {
+      display: block;
+      max-width: min(89vw, 876px);
+      max-height: calc(100svh - 214px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .azc-finale-poster--auto {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      max-width: min(44vw, 440px);
+      max-height: min(58svh, 480px);
+      width: auto;
+      height: auto;
+      aspect-ratio: auto;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .azc-finale-poster--auto img {
+      display: block;
+      max-width: 100%;
+      max-height: min(58svh, 480px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+    .azc-overlay--uni .azc-flyer-caption {
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .azc-overlay--uni .azc-btn-primary {
+      background: linear-gradient(135deg, var(--uni-accent) 0%, var(--uni-accent2) 100%);
+      color: var(--uni-btn-ink);
+      box-shadow: 0 14px 32px -12px rgba(var(--uni-accent-rgb), 0.62);
+    }
+    .azc-overlay--uni .azc-btn-ghost {
+      background: rgba(12, 12, 16, 0.78);
+      border-color: rgba(var(--uni-accent-rgb), 0.36);
+      color: #FFFFFF;
+    }
+    .azc-overlay--uni .azc-btn-ghost:hover {
+      border-color: var(--uni-accent);
+      background: rgba(var(--uni-accent-rgb), 0.16);
+    }
+    .azc-overlay--uni .azc-hud {
+      background: rgba(10, 10, 14, 0.84);
+      border-color: rgba(var(--uni-accent-rgb), 0.34);
+    }
+    .azc-overlay--uni .azc-hud-dot.is-active { background: var(--uni-accent); }
+
+    /* Voces tipográficas propias de cada mundo en la portada */
+    .uni-hero-logo {
+      display: block;
+      max-width: min(76vw, 440px);
+      max-height: 24svh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      margin: 6px auto 20px;
+      filter: drop-shadow(0 14px 34px rgba(0, 0, 0, 0.90)) drop-shadow(0 0 26px rgba(var(--uni-accent-rgb), 0.38));
+    }
+    .uni-hero-logo--white {
+      filter: brightness(0) invert(1) drop-shadow(0 14px 34px rgba(0, 0, 0, 0.90)) drop-shadow(0 0 26px rgba(var(--uni-accent-rgb), 0.42));
+    }
+    .uni-hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.4rem, 6.4vw, 5.4rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-shadow: 0 12px 40px rgba(0, 0, 0, 0.90), 0 0 34px rgba(var(--uni-accent-rgb), 0.36);
+      margin: 0 auto 18px;
+      max-width: min(90vw, 880px);
+    }
+    .uni-hero-title em {
+      font-style: normal;
+      color: var(--uni-accent);
+    }
+    .azc-overlay--uni[data-font="serif"] .uni-hero-title,
+    .azc-overlay--uni[data-font="serif"] .azc-board-title,
+    .azc-overlay--uni[data-font="serif"] .azc-finale-copy h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .azc-overlay--uni[data-font="serif"] .uni-hero-title {
+      font-size: clamp(2.9rem, 7.2vw, 6.2rem);
+      line-height: 0.96;
+    }
+    .azc-overlay--uni[data-font="serif"] .uni-hero-title em,
+    .azc-overlay--uni[data-font="serif"] .azc-finale-copy h3 em {
+      font-style: italic;
+    }
+    .azc-overlay--uni[data-font="tech"] .uni-hero-title {
+      font-family: var(--font-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: clamp(2.1rem, 5.6vw, 4.6rem);
+    }
+    .uni-hero-rule {
+      width: 72px;
+      height: 2px;
+      border-radius: 999px;
+      margin: 0 auto 18px;
+      background: linear-gradient(90deg, transparent, var(--uni-accent), transparent);
+    }
+    .azc-overlay--uni[data-particle="pixels"] .azc-ember { border-radius: 1.5px; }
+    .azc-overlay--uni[data-particle="stars"] .azc-ember { border-radius: 50%; box-shadow: 0 0 10px var(--ec, #FFF); }
+    .azc-overlay--uni[data-particle="leaves"] .azc-ember { border-radius: 0 50% 0 50%; }
+    .azc-overlay--uni[data-particle="waves"] .azc-ember { width: 10px; height: 2px; border-radius: 999px; }
+
+    /* Portada con logotipo real protagonista */
+    .azc-overlay--uni .uni-hero-logo {
+      max-width: min(82vw, 520px);
+      max-height: 29svh;
+    }
+
+    /* Animación especial de radiación amarilla pulsante para Radio Activa FM 103.1 */
+    .azc-overlay--uni[data-deco="radiation"] .uni-deco--a {
+      left: 50%;
+      top: 50%;
+      width: min(88vw, 760px);
+      height: min(88vw, 760px);
+      margin-left: calc(min(88vw, 760px) / -2);
+      margin-top: calc(min(88vw, 760px) / -2);
+      opacity: 0.56;
+      color: #F8D019;
+    }
+    .azc-overlay--uni[data-deco="radiation"] .uni-deco--b {
+      display: none;
+    }
+    .azc-overlay--uni[data-deco="radiation"].is-open .uni-deco--a svg {
+      animation: uniRadPulse 4.6s ease-in-out infinite;
+    }
+    @keyframes uniRadPulse {
+      0%, 100% { transform: scale(0.95) rotate(0deg); opacity: 0.65; }
+      50% { transform: scale(1.06) rotate(10deg); opacity: 0.95; }
+    }
+
+    /* Modo Claro Auténtico para proyectos claros (Radio Activa, Wembley, Chachín, Fanzine, Gorillaz, Harumi, TBS) */
+    .azc-overlay--uni[data-mode="light"] {
+      color: #141418;
+    }
+    .azc-overlay--uni[data-mode="light"] .azc-vignette {
+      background: radial-gradient(ellipse at center, transparent 48%, rgba(20, 18, 16, 0.14) 100%);
+    }
+    .azc-overlay--uni[data-mode="light"] .uni-glow {
+      opacity: 0.22 !important;
+    }
+    .azc-overlay--uni[data-mode="light"] .uni-deco {
+      opacity: 0.26;
+    }
+    .azc-overlay--uni[data-mode="light"][data-deco="radiation"] .uni-deco--a {
+      opacity: 0.62;
+    }
+    .azc-overlay--uni[data-mode="light"] .azc-brand-pill,
+    .azc-overlay--uni[data-mode="light"] .azc-top-skip,
+    .azc-overlay--uni[data-mode="light"] .azc-top-close,
+    .azc-overlay--uni[data-mode="light"] .azc-hud {
+      background: rgba(255, 255, 255, 0.86);
+      border-color: rgba(18, 18, 22, 0.16);
+      color: #141418;
+      box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.22);
+    }
+    .azc-overlay--uni[data-mode="light"] .azc-top-skip:hover,
+    .azc-overlay--uni[data-mode="light"] .azc-top-close:hover {
+      border-color: var(--uni-ink-accent, #141418);
+      color: var(--uni-ink-accent, #141418);
+      background: rgba(255, 255, 255, 0.98);
+    }
+    .azc-overlay--uni[data-mode="light"] .azc-kicker,
+    .azc-overlay--uni[data-mode="light"] .azc-board-step,
+    .azc-overlay--uni[data-mode="light"] .azc-hud-step,
+    .azc-overlay--uni[data-mode="light"] .azc-finale-copy h3 em,
+    .azc-overlay--uni[data-mode="light"] .uni-hero-title em {
+      color: var(--uni-ink-accent, #141418);
+    }
+    .azc-overlay--uni[data-mode="light"] .uni-hero-title,
+    .azc-overlay--uni[data-mode="light"] .azc-board-title,
+    .azc-overlay--uni[data-mode="light"] .azc-finale-copy h3 {
+      color: #141418;
+      text-shadow: 0 6px 24px rgba(255, 255, 255, 0.65);
+    }
+    .azc-overlay--uni[data-mode="light"] .azc-hero-sub,
+    .azc-overlay--uni[data-mode="light"] .azc-board-desc,
+    .azc-overlay--uni[data-mode="light"] .azc-finale-copy p,
+    .azc-overlay--uni[data-mode="light"] .azc-flyer-caption {
+      color: rgba(20, 20, 24, 0.86);
+    }
+    .azc-overlay--uni[data-mode="light"] .azc-hero-sub {
+      background: rgba(255, 255, 255, 0.52);
+      padding: 8px 18px;
+      border-radius: 12px;
+    }
+    .azc-overlay--uni[data-mode="light"] .uni-hero-logo {
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.16));
+    }
+    .azc-overlay--uni[data-mode="light"] .uni-hero-rule {
+      background: linear-gradient(90deg, transparent, var(--uni-ink-accent, #141418), transparent);
+    }
+    .azc-overlay--uni[data-mode="light"] .azc-scroll-cue {
+      background: rgba(255, 255, 255, 0.90);
+      border-color: rgba(18, 18, 22, 0.22);
+      color: #141418;
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.20);
+    }
+    .azc-overlay--uni[data-mode="light"] .azc-wheel-icon { border-color: var(--uni-ink-accent, #141418); }
+    .azc-overlay--uni[data-mode="light"] .azc-wheel-icon::after { background: var(--uni-ink-accent, #141418); }
+    .azc-overlay--uni[data-mode="light"] .azc-hud-dot { background: rgba(18, 18, 22, 0.24); }
+    .azc-overlay--uni[data-mode="light"] .azc-hud-dot.is-active { background: var(--uni-ink-accent, #141418); }
+    .azc-overlay--uni[data-mode="light"] .azc-board-frame,
+    .azc-overlay--uni[data-mode="light"] .uni-piece-frame,
+    .azc-overlay--uni[data-mode="light"] .azc-finale-poster--auto {
+      border-color: rgba(18, 18, 22, 0.18);
+      background: #FFFFFF;
+      box-shadow: 0 28px 66px -18px rgba(15, 15, 22, 0.30);
+    }
+    .azc-overlay--uni[data-mode="light"] .azc-btn-ghost {
+      background: rgba(255, 255, 255, 0.86);
+      border-color: rgba(18, 18, 22, 0.24);
+      color: #141418;
+    }
+    .azc-overlay--uni[data-mode="light"] .azc-btn-ghost:hover {
+      border-color: var(--uni-ink-accent, #141418);
+      background: #FFFFFF;
+    }
+    .azc-overlay--uni[data-mode="light"] .azc-progress-line {
+      background: rgba(18, 18, 22, 0.10);
+    }
+    .azc-overlay--uni[data-mode="light"] .azc-progress-fill {
+      background: linear-gradient(90deg, var(--uni-ink-accent, #141418) 0%, var(--uni-accent) 100%);
+    }
+
+    @media (max-width: 900px) {
+      .ten-flank, .uni-deco { display: none; }
+      .azc-overlay--uni[data-deco="radiation"] .uni-deco--a { display: block; opacity: 0.48; }
+    }
+
+    @media (max-width: 768px), (pointer: coarse) {
+      .uni-piece-frame { max-width: 92vw; max-height: 58svh; }
+      .uni-piece-frame img { max-width: 92vw; max-height: 58svh; }
+      .azc-finale-poster--auto { max-width: 82vw; max-height: 36svh; }
+      .azc-finale-poster--auto img { max-height: 36svh; }
+      .uni-hero-logo { max-width: min(74vw, 280px); max-height: 22svh; }
+      .azc-smoke-plume { width: 230px; opacity: 0.68; }
+      .azc-hero-logo--ten { width: min(62vw, 240px); max-height: 26svh; }
+      .azc-overlay--ten .azc-flyer-hero-frame--wide { width: min(92vw, 520px); max-height: 54svh; }
+      .azc-overlay--ten .azc-finale-poster--wide { width: min(84vw, 340px); max-height: 36svh; }
+      .ten-roster-grid { gap: 8px; }
+      .ten-char-card { width: calc(25% - 8px); min-width: 76px; padding: 6px 6px 8px; border-radius: 12px; gap: 5px; }
+      .ten-char-stage { max-height: 82px; padding: 4px; border-radius: 8px; }
+      .ten-char-name { font-size: 8.5px; letter-spacing: 0.04em; }
+      .ten-char-slot { font-size: 8px; padding: 1px 4px; top: 5px; left: 5px; }
+      .ten-roster-readout { font-size: 10px; padding: 5px 12px; }
+      .azc-hud-dots { gap: 6px; }
+      .azc-hud-dot { width: 7px; height: 7px; }
+      .azc-hud-dot.is-active { width: 18px; }
+      .azc-cue-desktop { display: none; }
+      .azc-cue-mobile { display: inline; }
+      .azc-col { width: 88px; opacity: 0.72; }
+      .azc-ember:nth-child(n+9) { display: none; }
+      .azc-finale {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 16px;
+      }
+      .azc-finale-poster { height: min(40svh, 300px); }
+      .azc-finale-actions { justify-content: center; }
+      .azc-brand-pill span:last-child { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -12129,6 +13477,20 @@
               </article>
             </div>
           </div>
+
+          <!-- Etapa 3: Cierre cinematográfico de transición hacia Certificaciones -->
+          <div class="edu-corridor-layer" data-edu-idx="3">
+            <div class="about-outro-stage">
+              <span class="corridor-kicker" data-i18n="edu.outroKicker">05 // CIERRE DE FORMACIÓN</span>
+              <h3 class="about-outro-headline" data-i18n-html="edu.outroTitle">
+                Base sólida en <span class="cor-hl cor-hl--lime">constante evolución</span><span class="cor-hl cor-hl--violet">.</span>
+              </h3>
+              <p class="about-outro-sub" data-i18n="edu.outroSub">
+                Cada etapa académica se respalda con certificaciones verificadas en comunicación visual, tipografía y estrategia digital.
+              </p>
+              <span class="corridor-enter-cue" data-i18n="edu.toCertsCue">Seguí bajando para ver las certificaciones ↓</span>
+            </div>
+          </div>
         </div>
 
         <div id="edu-corridor-hud" class="corridor-hud" aria-label="Recorrido de formación profesional">
@@ -12137,6 +13499,7 @@
             <button type="button" class="corridor-dot is-active" data-edu-goto="0" aria-label="Formación profesional"></button>
             <button type="button" class="corridor-dot" data-edu-goto="1" aria-label="Licenciatura en Diseño Gráfico — UNSTA"></button>
             <button type="button" class="corridor-dot" data-edu-goto="2" aria-label="Diplomatura — Global Academy"></button>
+            <button type="button" class="corridor-dot" data-edu-goto="3" aria-label="Cierre hacia certificaciones"></button>
           </div>
           <span class="corridor-hint" data-i18n="edu.hint">Deslizá para avanzar en 3D ↕</span>
         </div>
@@ -12489,6 +13852,624 @@
       </div>
     </div>
   </footer>
+
+  <!-- =========================================================================
+       CINEMÁTICA 3D INTERACTIVA — FIESTA AZTECA (SCROLL RUEDITA / DEDO MÓVIL)
+       ========================================================================= -->
+  <div id="azteca-cinematic" class="azc-overlay" role="dialog" aria-modal="true" aria-label="Presentación cinemática Fiesta Azteca">
+    <div class="azc-progress-line" aria-hidden="true"><div id="azc-progress-fill" class="azc-progress-fill"></div></div>
+
+    <div class="azc-stage" aria-hidden="true">
+      <img id="azc-bg-atmo" class="azc-bg-atmo" data-src="./Proyectos/Fiesta%20Azteca/proceso/bg-atmo-3d.webp" alt="" />
+      <div id="azc-glow-amber" class="azc-glow-amber"></div>
+      <div id="azc-glow-turq" class="azc-glow-turq"></div>
+      <div id="azc-sunstone" class="azc-sunstone-wrap">
+        <svg viewBox="0 0 400 400" fill="none">
+          <circle cx="200" cy="200" r="192" stroke="#E87A14" stroke-width="1.2" stroke-dasharray="4 6" />
+          <circle cx="200" cy="200" r="168" stroke="#E87A14" stroke-width="2" />
+          <circle cx="200" cy="200" r="136" stroke="#C97424" stroke-width="1.4" stroke-dasharray="10 6" />
+          <circle cx="200" cy="200" r="98" stroke="#E87A14" stroke-width="1.6" />
+          <circle cx="200" cy="200" r="54" stroke="#E87A14" stroke-width="1.4" />
+          <polygon points="200,12 214,68 186,68" stroke="#E87A14" stroke-width="1.4" />
+          <polygon points="200,388 214,332 186,332" stroke="#E87A14" stroke-width="1.4" />
+          <polygon points="12,200 68,186 68,214" stroke="#E87A14" stroke-width="1.4" />
+          <polygon points="388,200 332,186 332,214" stroke="#E87A14" stroke-width="1.4" />
+          <polygon points="66,66 112,96 96,112" stroke="#E87A14" stroke-width="1.3" />
+          <polygon points="334,66 304,112 288,96" stroke="#E87A14" stroke-width="1.3" />
+          <polygon points="66,334 96,288 112,304" stroke="#E87A14" stroke-width="1.3" />
+          <polygon points="334,334 288,304 304,288" stroke="#E87A14" stroke-width="1.3" />
+        </svg>
+      </div>
+      <img id="azc-col-left" class="azc-col azc-col--left" data-src="./Proyectos/Fiesta%20Azteca/proceso/col-left.webp" alt="" />
+      <img id="azc-col-right" class="azc-col azc-col--right" data-src="./Proyectos/Fiesta%20Azteca/proceso/col-right.webp" alt="" />
+      <div class="azc-vignette"></div>
+      <div class="azc-embers">
+        <span class="azc-ember" style="--ex:14%;--es:4px;--ed:7.4s;--edel:-1.2s;--edrift:26px;--ec:#FF9A2E;"></span>
+        <span class="azc-ember" style="--ex:24%;--es:3px;--ed:6.2s;--edel:-3.8s;--edrift:-18px;--ec:#FFB84D;"></span>
+        <span class="azc-ember" style="--ex:35%;--es:5px;--ed:8.5s;--edel:-2.1s;--edrift:34px;--ec:#E87A14;"></span>
+        <span class="azc-ember" style="--ex:46%;--es:3px;--ed:6.8s;--edel:-4.9s;--edrift:-22px;--ec:#26C6DA;"></span>
+        <span class="azc-ember" style="--ex:58%;--es:4px;--ed:7.9s;--edel:-0.6s;--edrift:20px;--ec:#FF9A2E;"></span>
+        <span class="azc-ember" style="--ex:69%;--es:5px;--ed:9.1s;--edel:-5.4s;--edrift:-28px;--ec:#E87A14;"></span>
+        <span class="azc-ember" style="--ex:78%;--es:3px;--ed:6.4s;--edel:-2.7s;--edrift:18px;--ec:#FFB84D;"></span>
+        <span class="azc-ember" style="--ex:86%;--es:4px;--ed:8.0s;--edel:-4.1s;--edrift:-24px;--ec:#26C6DA;"></span>
+        <span class="azc-ember" style="--ex:20%;--es:3px;--ed:7.1s;--edel:-5.9s;--edrift:14px;--ec:#FF7B1C;"></span>
+        <span class="azc-ember" style="--ex:42%;--es:4px;--ed:8.7s;--edel:-1.8s;--edrift:28px;--ec:#FFB84D;"></span>
+        <span class="azc-ember" style="--ex:63%;--es:3px;--ed:6.9s;--edel:-3.3s;--edrift:-16px;--ec:#FF9A2E;"></span>
+        <span class="azc-ember" style="--ex:82%;--es:4px;--ed:7.6s;--edel:-0.9s;--edrift:22px;--ec:#E87A14;"></span>
+      </div>
+    </div>
+
+    <div id="azc-scroller" class="azc-scroller" tabindex="0">
+      <div class="azc-scroll-spacer" aria-hidden="true"></div>
+    </div>
+
+    <div class="azc-layers">
+      <!-- Escena 0: Portada inmersiva del templo (con la tipografía exacta extraída del flyer) -->
+      <div class="azc-scene" data-azc-idx="0">
+        <span class="azc-kicker">SUPR BAR PRESENTA · KEY VISUAL NOCTURNO</span>
+        <img class="azc-hero-logo" data-src="./Proyectos/Fiesta%20Azteca/proceso/logo-fiesta-azteca.webp" alt="Fiesta Azteca" />
+        <p class="azc-hero-sub">Un recorrido inmersivo por el armado de luces, piedra tallada, atmósfera ritual y contraste cromático detrás de la pieza principal.</p>
+        <div class="azc-scroll-cue">
+          <span class="azc-wheel-icon" aria-hidden="true"></span>
+          <span class="azc-cue-desktop">Deslizá con la ruedita para recorrer el proceso ↓</span>
+          <span class="azc-cue-mobile">Deslizá con el dedo para recorrer el proceso ↑</span>
+        </div>
+      </div>
+
+      <!-- Escena 1: Flyer Completo en Gran Escala (presentación limpia de la pieza antes del proceso) -->
+      <div class="azc-scene" data-azc-idx="1">
+        <div class="azc-flyer-showcase">
+          <div class="azc-flyer-hero-frame">
+            <img data-src="./Proyectos/Fiesta%20Azteca/AZTECA.webp" alt="Flyer principal Fiesta Azteca — Supr Bar" />
+          </div>
+          <span class="azc-flyer-caption">PIEZA PRINCIPAL · FIESTA AZTECA — SUPR BAR</span>
+        </div>
+      </div>
+
+      <!-- Escena 2: Dirección Lumínica & Concepto -->
+      <div class="azc-scene" data-azc-idx="2">
+        <div class="azc-board-card">
+          <div class="azc-board-meta">
+            <span class="azc-board-step">01 / CONCEPTO &amp; ESCENOGRAFÍA</span>
+            <h3 class="azc-board-title">Dirección lumínica y atmósfera ritual</h3>
+          </div>
+          <div class="azc-board-frame">
+            <img data-src="./Proyectos/Fiesta%20Azteca/proceso/01-brief-y-concepto.webp?v=3" alt="Proceso 01 Fiesta Azteca" />
+          </div>
+          <p class="azc-board-desc">Columnas de templo en primer plano, fuego ambiental y un encuadre vertical pensado para dominar redes nocturnas.</p>
+        </div>
+      </div>
+
+      <!-- Escena 3: Construcción en 4 Planos -->
+      <div class="azc-scene" data-azc-idx="3">
+        <div class="azc-board-card">
+          <div class="azc-board-meta">
+            <span class="azc-board-step">02 / ARMADO POR CAPAS</span>
+            <h3 class="azc-board-title">Cuatro planos de profundidad lumínica</h3>
+          </div>
+          <div class="azc-board-frame">
+            <img data-src="./Proyectos/Fiesta%20Azteca/proceso/02-anatomia-y-composicion.webp?v=3" alt="Proceso 02 Fiesta Azteca" />
+          </div>
+          <p class="azc-board-desc">Del cielo lunar y el calendario azteca en piedra hasta la luz de borde en el retrato y el bloque tipográfico inferior.</p>
+        </div>
+      </div>
+
+      <!-- Escena 4: Contraste Cálido / Turquesa -->
+      <div class="azc-scene" data-azc-idx="4">
+        <div class="azc-board-card">
+          <div class="azc-board-meta">
+            <span class="azc-board-step azc-board-step--turq">03 / COLOR &amp; LECTURA</span>
+            <h3 class="azc-board-title">Contraste fuego / turquesa para frenar el scroll</h3>
+          </div>
+          <div class="azc-board-frame azc-board-frame--turq">
+            <img data-src="./Proyectos/Fiesta%20Azteca/proceso/03-sistema-visual.webp?v=3" alt="Proceso 03 Fiesta Azteca" />
+          </div>
+          <p class="azc-board-desc">Equilibrio complementario entre el ámbar incandescente y el turquesa ritual, garantizando legibilidad inmediata en pantallas móviles.</p>
+        </div>
+      </div>
+
+      <!-- Escena 5: Pieza Final + Entrada al Caso Detallado -->
+      <div class="azc-scene" data-azc-idx="5">
+        <div class="azc-finale">
+          <div class="azc-finale-poster">
+            <img data-src="./Proyectos/Fiesta%20Azteca/AZTECA.webp" alt="Flyer final Fiesta Azteca" />
+          </div>
+          <div class="azc-finale-copy">
+            <span class="azc-kicker" style="display:block;margin-bottom:10px;">PIEZA FINAL · SUPR BAR</span>
+            <h3>Fiesta <em>Azteca</em> en detalle.</h3>
+            <p>Ahora podés abrir la vista completa del proyecto para explorar cada lámina con calma, ampliar en pantalla completa y copiar su paleta cromática.</p>
+            <div class="azc-finale-actions">
+              <button type="button" id="azc-open-classic" class="azc-btn-primary">Ver proyecto en detalle →</button>
+              <button type="button" id="azc-finale-close" class="azc-btn-ghost">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="azc-topbar">
+      <div class="azc-brand-pill"><span class="azc-brand-dot"></span><span>FIESTA AZTECA · CINEMÁTICA 3D</span></div>
+      <div class="azc-top-actions">
+        <button type="button" id="azc-skip-classic" class="azc-top-skip">Ver caso clásico</button>
+        <button type="button" id="azc-close-btn" class="azc-top-close" aria-label="Cerrar presentación">×</button>
+      </div>
+    </header>
+
+    <div class="azc-hud" aria-label="Etapas de la cinemática Fiesta Azteca">
+      <span id="azc-hud-step" class="azc-hud-step">01 / 06</span>
+      <div class="azc-hud-dots">
+        <button type="button" class="azc-hud-dot is-active" data-azc-goto="0" aria-label="Portada"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="1" aria-label="Flyer completo"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="2" aria-label="Concepto y escenografía"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="3" aria-label="Armado en 4 planos"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="4" aria-label="Color y contraste"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="5" aria-label="Ver proyecto en detalle"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CINEMÁTICA 3D INTERACTIVA — ANIVERSARIO SHAGGY BARBERÍA (HUMO VERDE NEÓN)
+       ========================================================================= -->
+  <div id="shaggy-cinematic" class="azc-overlay azc-overlay--shaggy" role="dialog" aria-modal="true" aria-label="Presentación cinemática Aniversario Shaggy Barbería">
+    <div class="azc-progress-line" aria-hidden="true"><div id="shg-progress-fill" class="azc-progress-fill"></div></div>
+
+    <div class="azc-stage" aria-hidden="true">
+      <img id="shg-bg-atmo" class="azc-bg-atmo" data-src="./Proyectos/Aniversario%20shaggy/proceso/bg-smoke-3d.webp" alt="" />
+      <div id="shg-glow-green" class="azc-glow-green"></div>
+      <img id="shg-smoke-left" class="azc-smoke-plume azc-smoke-plume--left" data-src="./Proyectos/Aniversario%20shaggy/proceso/smoke-left.webp" alt="" />
+      <img id="shg-smoke-right" class="azc-smoke-plume azc-smoke-plume--right" data-src="./Proyectos/Aniversario%20shaggy/proceso/smoke-right.webp" alt="" />
+      <div class="azc-vignette"></div>
+      <div class="azc-embers">
+        <span class="azc-ember" style="--ex:12%;--es:4px;--ed:7.2s;--edel:-1.0s;--edrift:26px;--ec:#00FF2A;"></span>
+        <span class="azc-ember" style="--ex:22%;--es:3px;--ed:6.4s;--edel:-3.5s;--edrift:-20px;--ec:#8BFF62;"></span>
+        <span class="azc-ember" style="--ex:34%;--es:5px;--ed:8.4s;--edel:-2.2s;--edrift:30px;--ec:#00FF2A;"></span>
+        <span class="azc-ember" style="--ex:46%;--es:3px;--ed:6.8s;--edel:-4.8s;--edrift:-18px;--ec:#C6FF7A;"></span>
+        <span class="azc-ember" style="--ex:57%;--es:4px;--ed:7.8s;--edel:-0.7s;--edrift:22px;--ec:#00FF2A;"></span>
+        <span class="azc-ember" style="--ex:68%;--es:5px;--ed:9.0s;--edel:-5.1s;--edrift:-28px;--ec:#22E848;"></span>
+        <span class="azc-ember" style="--ex:79%;--es:3px;--ed:6.5s;--edel:-2.9s;--edrift:18px;--ec:#8BFF62;"></span>
+        <span class="azc-ember" style="--ex:88%;--es:4px;--ed:8.1s;--edel:-4.0s;--edrift:-24px;--ec:#00FF2A;"></span>
+        <span class="azc-ember" style="--ex:18%;--es:3px;--ed:7.0s;--edel:-5.8s;--edrift:16px;--ec:#48FF66;"></span>
+        <span class="azc-ember" style="--ex:41%;--es:4px;--ed:8.5s;--edel:-1.6s;--edrift:28px;--ec:#00FF2A;"></span>
+        <span class="azc-ember" style="--ex:64%;--es:3px;--ed:6.9s;--edel:-3.4s;--edrift:-15px;--ec:#9AFF70;"></span>
+        <span class="azc-ember" style="--ex:84%;--es:4px;--ed:7.5s;--edel:-0.8s;--edrift:20px;--ec:#00FF2A;"></span>
+      </div>
+    </div>
+
+    <div id="shg-scroller" class="azc-scroller" tabindex="0">
+      <div class="azc-scroll-spacer" aria-hidden="true"></div>
+    </div>
+
+    <div class="azc-layers">
+      <!-- Escena 0: Portada con el logotipo metálico real extraído del flyer -->
+      <div class="azc-scene" data-azc-idx="0">
+        <span class="azc-kicker">BLOW EVENTOS · SÁBADO 21 DE NOVIEMBRE</span>
+        <img class="azc-hero-logo azc-hero-logo--shaggy" data-src="./Proyectos/Aniversario%20shaggy/proceso/logo-aniversario-shaggy.webp" alt="Aniversario Shaggy Barbería" />
+        <p class="azc-hero-sub">Sistema nocturno de 4 flyers entre humo verde neón, avatar 3D y lectura inmediata para frenar el scroll en Instagram.</p>
+        <div class="azc-scroll-cue">
+          <span class="azc-wheel-icon" aria-hidden="true"></span>
+          <span class="azc-cue-desktop">Deslizá con la ruedita para recorrer el proceso ↓</span>
+          <span class="azc-cue-mobile">Deslizá con el dedo para recorrer el proceso ↑</span>
+        </div>
+      </div>
+
+      <!-- Escena 1: Flyer 01 Principal Completo -->
+      <div class="azc-scene" data-azc-idx="1">
+        <div class="azc-flyer-showcase">
+          <div class="azc-flyer-hero-frame">
+            <img data-src="./Proyectos/Aniversario%20shaggy/Aniversario-Shaggy.webp" alt="Flyer 01 Principal Aniversario Shaggy Barbería" />
+          </div>
+          <span class="azc-flyer-caption">FLYER 01 / 04 · LANZAMIENTO PRINCIPAL</span>
+        </div>
+      </div>
+
+      <!-- Escena 2: Flyer 02 Lluvia de Latas & Sorteo Completo -->
+      <div class="azc-scene" data-azc-idx="2">
+        <div class="azc-flyer-showcase">
+          <div class="azc-flyer-hero-frame">
+            <img data-src="./Proyectos/Aniversario%20shaggy/Aniversario-Shaggy2.webp" alt="Flyer 02 Lluvia de Latas y Sorteo Aniversario Shaggy" />
+          </div>
+          <span class="azc-flyer-caption">FLYER 02 / 04 · LLUVIA DE LATAS &amp; SORTEO</span>
+        </div>
+      </div>
+
+      <!-- Escena 3: Flyer 03 No Te Quedes Afuera Completo -->
+      <div class="azc-scene" data-azc-idx="3">
+        <div class="azc-flyer-showcase">
+          <div class="azc-flyer-hero-frame">
+            <img data-src="./Proyectos/Aniversario%20shaggy/Aniversario-Shaggy3.webp" alt="Flyer 03 No te quedes afuera Aniversario Shaggy" />
+          </div>
+          <span class="azc-flyer-caption">FLYER 03 / 04 · NO TE QUEDES AFUERA (ÚLTIMAS ENTRADAS)</span>
+        </div>
+      </div>
+
+      <!-- Escena 4: Flyer 04 DJ Agustín Completo -->
+      <div class="azc-scene" data-azc-idx="4">
+        <div class="azc-flyer-showcase">
+          <div class="azc-flyer-hero-frame">
+            <img data-src="./Proyectos/Aniversario%20shaggy/SHAGGY-DJ-AGUST%C3%8DN.webp" alt="Flyer 04 DJ Agustín Aniversario Shaggy" />
+          </div>
+          <span class="azc-flyer-caption">FLYER 04 / 04 · LINE-UP INVITADO — DJ AGUSTÍN</span>
+        </div>
+      </div>
+
+      <!-- Escena 5: Muro de Campaña (4 Piezas) -->
+      <div class="azc-scene" data-azc-idx="5">
+        <div class="azc-board-card">
+          <div class="azc-board-meta">
+            <span class="azc-board-step">01 / CAMPAÑA COMPLETA</span>
+            <h3 class="azc-board-title">Cuatro piezas coordinadas en humo verde neón</h3>
+          </div>
+          <div class="azc-board-frame">
+            <img data-src="./Proyectos/Aniversario%20shaggy/proceso/01-brief-y-concepto.webp?v=3" alt="Proceso 01 Aniversario Shaggy" />
+          </div>
+          <p class="azc-board-desc">Lanzamiento, lluvia de latas con sorteo, últimas entradas y DJ Agustín unidos bajo una misma atmósfera de club.</p>
+        </div>
+      </div>
+
+      <!-- Escena 6: Estrategia en 4 Etapas -->
+      <div class="azc-scene" data-azc-idx="6">
+        <div class="azc-board-card">
+          <div class="azc-board-meta">
+            <span class="azc-board-step">02 / SECUENCIA PROMOCIONAL</span>
+            <h3 class="azc-board-title">Del anuncio inicial al line-up de la noche</h3>
+          </div>
+          <div class="azc-board-frame">
+            <img data-src="./Proyectos/Aniversario%20shaggy/proceso/02-anatomia-y-composicion.webp?v=3" alt="Proceso 02 Aniversario Shaggy" />
+          </div>
+          <p class="azc-board-desc">Cada flyer cumple un rol claro: impacto de personaje 3D, incentivo de sorteo, urgencia con WhatsApp y artista invitado.</p>
+        </div>
+      </div>
+
+      <!-- Escena 7: Código Lumínico Neón -->
+      <div class="azc-scene" data-azc-idx="7">
+        <div class="azc-board-card">
+          <div class="azc-board-meta">
+            <span class="azc-board-step">03 / SISTEMA PARA PANTALLAS</span>
+            <h3 class="azc-board-title">Rim-light verde y consistencia en cada posteo</h3>
+          </div>
+          <div class="azc-board-frame">
+            <img data-src="./Proyectos/Aniversario%20shaggy/proceso/03-sistema-visual.webp?v=3" alt="Proceso 03 Aniversario Shaggy" />
+          </div>
+          <p class="azc-board-desc">Cabecera fija, lettering metálico y luz de contorno #00FF2A integrando 3D y fotografía real en un mismo feed.</p>
+        </div>
+      </div>
+
+      <!-- Escena 8: Cierre & Entrada al Caso Detallado -->
+      <div class="azc-scene" data-azc-idx="8">
+        <div class="azc-finale">
+          <div class="azc-finale-poster">
+            <img data-src="./Proyectos/Aniversario%20shaggy/Aniversario-Shaggy.webp" alt="Flyer final Aniversario Shaggy" />
+          </div>
+          <div class="azc-finale-copy">
+            <span class="azc-kicker" style="display:block;margin-bottom:10px;">SERIE DE 4 FLYERS · BLOW EVENTOS</span>
+            <h3>Aniversario <em>Shaggy</em> en detalle.</h3>
+            <p>Ahora podés abrir la vista completa del proyecto para recorrer los 4 flyers y sus láminas de proceso con calma, ampliar a pantalla completa y copiar su paleta neón.</p>
+            <div class="azc-finale-actions">
+              <button type="button" id="shg-open-classic" class="azc-btn-primary">Ver proyecto en detalle →</button>
+              <button type="button" id="shg-finale-close" class="azc-btn-ghost">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="azc-topbar">
+      <div class="azc-brand-pill"><span class="azc-brand-dot"></span><span>ANIVERSARIO SHAGGY · CINEMÁTICA 3D</span></div>
+      <div class="azc-top-actions">
+        <button type="button" id="shg-skip-classic" class="azc-top-skip">Ver caso clásico</button>
+        <button type="button" id="shg-close-btn" class="azc-top-close" aria-label="Cerrar presentación">×</button>
+      </div>
+    </header>
+
+    <div class="azc-hud" aria-label="Etapas de la cinemática Aniversario Shaggy">
+      <span id="shg-hud-step" class="azc-hud-step">01 / 09</span>
+      <div class="azc-hud-dots">
+        <button type="button" class="azc-hud-dot is-active" data-azc-goto="0" aria-label="Portada"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="1" aria-label="Flyer 01 Principal"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="2" aria-label="Flyer 02 Lluvia y sorteo"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="3" aria-label="Flyer 03 No te quedes afuera"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="4" aria-label="Flyer 04 DJ Agustín"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="5" aria-label="Campaña completa"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="6" aria-label="Estrategia en 4 etapas"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="7" aria-label="Código lumínico neón"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="8" aria-label="Ver proyecto en detalle"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CINEMÁTICA 3D INTERACTIVA — APP GAMING TEN (PERSONAJES & ICONOGRAFÍA)
+       ========================================================================= -->
+  <div id="ten-cinematic" class="azc-overlay azc-overlay--ten" role="dialog" aria-modal="true" aria-label="Presentación cinemática App Gaming Ten">
+    <div class="azc-progress-line" aria-hidden="true"><div id="ten-progress-fill" class="azc-progress-fill"></div></div>
+
+    <div class="azc-stage" aria-hidden="true">
+      <img id="ten-bg-atmo" class="azc-bg-atmo" data-src="./Proyectos/Personajes%20de%20juego/proceso/bg-ten-3d.webp" alt="" />
+      <div id="ten-glow-mint" class="azc-glow-mint"></div>
+      <div id="ten-flank-left" class="ten-flank ten-flank--left">
+        <img data-src="./Proyectos/Personajes%20de%20juego/proceso/char-05-purohueso.webp" alt="" />
+      </div>
+      <div id="ten-flank-right" class="ten-flank ten-flank--right">
+        <img data-src="./Proyectos/Personajes%20de%20juego/proceso/char-01-johnny.webp" alt="" />
+      </div>
+      <div class="azc-vignette"></div>
+      <div class="azc-embers">
+        <span class="azc-ember" style="--ex:11%;--es:4px;--ed:7.8s;--edel:-1.2s;--edrift:18px;--ec:#67C2A3;"></span>
+        <span class="azc-ember" style="--ex:23%;--es:3px;--ed:6.9s;--edel:-3.4s;--edrift:-16px;--ec:#A7F3D8;"></span>
+        <span class="azc-ember" style="--ex:35%;--es:5px;--ed:8.6s;--edel:-2.1s;--edrift:22px;--ec:#67C2A3;"></span>
+        <span class="azc-ember" style="--ex:48%;--es:3px;--ed:7.2s;--edel:-4.9s;--edrift:-14px;--ec:#D2F7EA;"></span>
+        <span class="azc-ember" style="--ex:61%;--es:4px;--ed:8.1s;--edel:-0.8s;--edrift:20px;--ec:#67C2A3;"></span>
+        <span class="azc-ember" style="--ex:74%;--es:5px;--ed:9.1s;--edel:-5.2s;--edrift:-24px;--ec:#4BA688;"></span>
+        <span class="azc-ember" style="--ex:86%;--es:3px;--ed:6.8s;--edel:-2.7s;--edrift:15px;--ec:#A7F3D8;"></span>
+        <span class="azc-ember" style="--ex:17%;--es:3px;--ed:7.4s;--edel:-5.6s;--edrift:14px;--ec:#67C2A3;"></span>
+        <span class="azc-ember" style="--ex:42%;--es:4px;--ed:8.3s;--edel:-1.9s;--edrift:20px;--ec:#9BF0D2;"></span>
+        <span class="azc-ember" style="--ex:69%;--es:3px;--ed:7.1s;--edel:-3.8s;--edrift:-16px;--ec:#67C2A3;"></span>
+      </div>
+    </div>
+
+    <div id="ten-scroller" class="azc-scroller" tabindex="0">
+      <div class="azc-scroll-spacer" aria-hidden="true"></div>
+    </div>
+
+    <div class="azc-layers">
+      <!-- Escena 0: Portada con el ícono squircle y logotipo real de App Gaming Ten -->
+      <div class="azc-scene" data-azc-idx="0">
+        <span class="azc-kicker">APP GAMING SYSTEM · IDENTIDAD &amp; AVATARES</span>
+        <img class="azc-hero-logo azc-hero-logo--ten" data-src="./Proyectos/Personajes%20de%20juego/proceso/logo-ten-app.webp" alt="App Gaming Ten" />
+        <p class="azc-hero-sub">Ícono móvil y familia de 7 personajes vectoriales en verde menta y ciruela profundo — una identidad gamer limpia, fresca y fuera del cliché.</p>
+        <div class="azc-scroll-cue">
+          <span class="azc-wheel-icon" aria-hidden="true"></span>
+          <span class="azc-cue-desktop">Deslizá con la ruedita para elegir jugador ↓</span>
+          <span class="azc-cue-mobile">Deslizá con el dedo para explorar el universo ↑</span>
+        </div>
+      </div>
+
+      <!-- Escena 1: SELECT PLAYER — Roster interactivo de los 7 personajes extraídos -->
+      <div class="azc-scene" data-azc-idx="1">
+        <div class="ten-roster-stage">
+          <div class="ten-roster-head">
+            <span class="azc-kicker" style="margin-bottom:2px;">SELECT PLAYER // ROSTER DE 7 AVATARES VECTORIALES</span>
+            <h3 class="ten-roster-title">Elegí un <em>personaje</em> de la familia Ten</h3>
+            <div id="ten-roster-readout" class="ten-roster-readout">
+              <b>P5 · PUROHUESO</b><span>— Trazo redondeado uniforme · Base elíptica</span>
+            </div>
+          </div>
+          <div class="ten-roster-grid" id="ten-roster-grid">
+            <button type="button" class="ten-char-card" data-slot="P1" data-name="JOHNNY BRAVO" data-trait="Jopo geométrico y lentes rectos en trazo uniforme">
+              <span class="ten-char-slot">P1</span>
+              <div class="ten-char-stage"><img data-src="./Proyectos/Personajes%20de%20juego/proceso/char-01-johnny.webp" alt="Johnny Bravo — App Gaming Ten" /></div>
+              <span class="ten-char-name">JOHNNY BRAVO</span>
+            </button>
+            <button type="button" class="ten-char-card" data-slot="P2" data-name="POPEYE" data-trait="Gorra marinera y pipa sintetizadas en línea continua">
+              <span class="ten-char-slot">P2</span>
+              <div class="ten-char-stage"><img data-src="./Proyectos/Personajes%20de%20juego/proceso/char-02-popeye.webp" alt="Popeye — App Gaming Ten" /></div>
+              <span class="ten-char-name">POPEYE</span>
+            </button>
+            <button type="button" class="ten-char-card" data-slot="P3" data-name="ANGÉLICA" data-trait="Coletas simétricas y gestualidad minimalista">
+              <span class="ten-char-slot">P3</span>
+              <div class="ten-char-stage"><img data-src="./Proyectos/Personajes%20de%20juego/proceso/char-03-angelica.webp" alt="Angélica — App Gaming Ten" /></div>
+              <span class="ten-char-name">ANGÉLICA</span>
+            </button>
+            <button type="button" class="ten-char-card" data-slot="P4" data-name="PANTERA ROSA" data-trait="Silueta estilizada y cola curva en el mismo módulo">
+              <span class="ten-char-slot">P4</span>
+              <div class="ten-char-stage"><img data-src="./Proyectos/Personajes%20de%20juego/proceso/char-04-pantera.webp" alt="Pantera Rosa — App Gaming Ten" /></div>
+              <span class="ten-char-name">PANTERA ROSA</span>
+            </button>
+            <button type="button" class="ten-char-card is-selected" data-slot="P5" data-name="PUROHUESO" data-trait="Trazo redondeado uniforme · Personaje insignia">
+              <span class="ten-char-slot">P5</span>
+              <div class="ten-char-stage"><img data-src="./Proyectos/Personajes%20de%20juego/proceso/char-05-purohueso.webp" alt="Purohueso — App Gaming Ten" /></div>
+              <span class="ten-char-name">PUROHUESO</span>
+            </button>
+            <button type="button" class="ten-char-card" data-slot="P6" data-name="CORRECAMINOS" data-trait="Cresta y plumas dinámicas adaptadas a lectura chica">
+              <span class="ten-char-slot">P6</span>
+              <div class="ten-char-stage"><img data-src="./Proyectos/Personajes%20de%20juego/proceso/char-06-correcaminos.webp" alt="Correcaminos — App Gaming Ten" /></div>
+              <span class="ten-char-name">CORRECAMINOS</span>
+            </button>
+            <button type="button" class="ten-char-card" data-slot="P7" data-name="ANTEOJITO" data-trait="Anteojos modulares y remolino icónico argentino">
+              <span class="ten-char-slot">P7</span>
+              <div class="ten-char-stage"><img data-src="./Proyectos/Personajes%20de%20juego/proceso/char-07-anteojito.webp" alt="Anteojito — App Gaming Ten" /></div>
+              <span class="ten-char-name">ANTEOJITO</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Escena 2: Pieza 01 — Ícono Oficial de App Ten -->
+      <div class="azc-scene" data-azc-idx="2">
+        <div class="azc-flyer-showcase">
+          <div class="azc-flyer-hero-frame azc-flyer-hero-frame--wide">
+            <img data-src="./Proyectos/Personajes%20de%20juego/Mesa%20de%20trabajo%201%20copia.webp" alt="Ícono Oficial de App Gaming Ten" />
+          </div>
+          <span class="azc-flyer-caption">PIEZA 01 / 06 · ÍCONO OFICIAL SQUIRCLE &amp; LOGOTIPO TEN</span>
+        </div>
+      </div>
+
+      <!-- Escena 3: Pieza 02 — Purohueso en Gran Escala -->
+      <div class="azc-scene" data-azc-idx="3">
+        <div class="azc-flyer-showcase">
+          <div class="azc-flyer-hero-frame azc-flyer-hero-frame--wide">
+            <img data-src="./Proyectos/Personajes%20de%20juego/Mesa%20de%20trabajo%201%20copia%202.webp" alt="Personaje Purohueso en Gran Escala" />
+          </div>
+          <span class="azc-flyer-caption">PIEZA 02 / 06 · PUROHUESO — ESTUDIO DE TRAZO &amp; PROPORCIÓN</span>
+        </div>
+      </div>
+
+      <!-- Escena 4: Pieza 03 — Familia de 7 Personajes en Trazo Puro B&N -->
+      <div class="azc-scene" data-azc-idx="4">
+        <div class="azc-flyer-showcase">
+          <div class="azc-flyer-hero-frame azc-flyer-hero-frame--wide">
+            <img data-src="./Proyectos/Personajes%20de%20juego/Mesa%20de%20trabajo%201%20copia%203.webp" alt="Familia de 7 Personajes en Línea Pura B&N" />
+          </div>
+          <span class="azc-flyer-caption">PIEZA 03 / 06 · CONSTRUCCIÓN VECTORIAL EN LÍNEA PURA (B&amp;N)</span>
+        </div>
+      </div>
+
+      <!-- Escena 5: Pieza 04 — Familia de 7 Personajes en Sistema Bicolor -->
+      <div class="azc-scene" data-azc-idx="5">
+        <div class="azc-flyer-showcase">
+          <div class="azc-flyer-hero-frame azc-flyer-hero-frame--wide">
+            <img data-src="./Proyectos/Personajes%20de%20juego/Mesa%20de%20trabajo%201%20copia%203-1.webp" alt="Familia de 7 Personajes Sistema Bicolor Menta y Ciruela" />
+          </div>
+          <span class="azc-flyer-caption">PIEZA 04 / 06 · SISTEMA BICOLOR MENTA #67C2A3 &amp; CIRUELA #2E1138</span>
+        </div>
+      </div>
+
+      <!-- Escena 6: Pieza 05 — Mockup UI Móvil Splash & Select Player -->
+      <div class="azc-scene" data-azc-idx="6">
+        <div class="azc-flyer-showcase">
+          <div class="azc-flyer-hero-frame azc-flyer-hero-frame--wide">
+            <img data-src="./Proyectos/Personajes%20de%20juego/Mesa%20de%20trabajo%201%20copia%203-2.webp" alt="Interfaz Móvil App Ten Splash y Select Player" />
+          </div>
+          <span class="azc-flyer-caption">PIEZA 05 / 06 · INTERFAZ DE APP — SPLASH &amp; SELECT PLAYER</span>
+        </div>
+      </div>
+
+      <!-- Escena 7: Pieza 06 — Validación Real en Launcher Smartphone -->
+      <div class="azc-scene" data-azc-idx="7">
+        <div class="azc-flyer-showcase">
+          <div class="azc-flyer-hero-frame azc-flyer-hero-frame--wide">
+            <img data-src="./Proyectos/Personajes%20de%20juego/Mesa%20de%20trabajo%201%20copia%204.webp" alt="Ícono Ten en Pantalla Real de Smartphone" />
+          </div>
+          <span class="azc-flyer-caption">PIEZA 06 / 06 · VALIDACIÓN REAL EN LAUNCHER MÓVIL (48 PX)</span>
+        </div>
+      </div>
+
+      <!-- Escena 8: Proceso 01 — Ecosistema Gaming -->
+      <div class="azc-scene" data-azc-idx="8">
+        <div class="azc-board-card">
+          <div class="azc-board-meta">
+            <span class="azc-board-step">01 / ECOSISTEMA &amp; PRODUCTO</span>
+            <h3 class="azc-board-title">Iconografía y personajes fuera del cliché gamer</h3>
+          </div>
+          <div class="azc-board-frame">
+            <img data-src="./Proyectos/Personajes%20de%20juego/proceso/01-brief-y-concepto.webp?v=3" alt="Proceso 01 App Gaming Ten" />
+          </div>
+          <p class="azc-board-desc">Un mismo grosor de línea y curvas cerradas vinculan el símbolo del mando con los 7 personajes sobre trama topográfica.</p>
+        </div>
+      </div>
+
+      <!-- Escena 9: Proceso 02 — Evolución Vectorial -->
+      <div class="azc-scene" data-azc-idx="9">
+        <div class="azc-board-card">
+          <div class="azc-board-meta">
+            <span class="azc-board-step">02 / EVOLUCIÓN VECTORIAL</span>
+            <h3 class="azc-board-title">Del trazo limpio al sistema de avatares</h3>
+          </div>
+          <div class="azc-board-frame">
+            <img data-src="./Proyectos/Personajes%20de%20juego/proceso/02-anatomia-y-composicion.webp?v=3" alt="Proceso 02 App Gaming Ten" />
+          </div>
+          <p class="azc-board-desc">Geometría en línea pura, aplicación bicolor en menta y ciruela, y revisión a gran escala para garantizar lectura en miniatura.</p>
+        </div>
+      </div>
+
+      <!-- Escena 10: Proceso 03 — Sistema Bicolor & Smartphone -->
+      <div class="azc-scene" data-azc-idx="10">
+        <div class="azc-board-card">
+          <div class="azc-board-meta">
+            <span class="azc-board-step">03 / VALIDACIÓN &amp; PALETA</span>
+            <h3 class="azc-board-title">Síntesis formal probada en pantalla real</h3>
+          </div>
+          <div class="azc-board-frame">
+            <img data-src="./Proyectos/Personajes%20de%20juego/proceso/03-sistema-visual.webp?v=3" alt="Proceso 03 App Gaming Ten" />
+          </div>
+          <p class="azc-board-desc">Base elíptica de anclaje, squircle sin detalles frágiles y convivencia real junto a apps masivas en el escritorio móvil.</p>
+        </div>
+      </div>
+
+      <!-- Escena 11: Cierre & Entrada al Caso Detallado -->
+      <div class="azc-scene" data-azc-idx="11">
+        <div class="azc-finale">
+          <div class="azc-finale-poster azc-finale-poster--wide">
+            <img data-src="./Proyectos/Personajes%20de%20juego/Mesa%20de%20trabajo%201%20copia%203-2.webp" alt="App Gaming Ten — Mockup Select Player" />
+          </div>
+          <div class="azc-finale-copy">
+            <span class="azc-kicker" style="display:block;margin-bottom:10px;">BRANDING &amp; GAMING · APP TEN</span>
+            <h3>App Gaming <em>Ten</em> en detalle.</h3>
+            <p>Ahora podés abrir la vista clásica del caso para recorrer con calma las 6 piezas originales y sus 3 láminas de proceso, ampliar a pantalla completa y copiar su paleta menta y ciruela.</p>
+            <div class="azc-finale-actions">
+              <button type="button" id="ten-open-classic" class="azc-btn-primary">Ver proyecto en detalle →</button>
+              <button type="button" id="ten-finale-close" class="azc-btn-ghost">Cerrar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header class="azc-topbar">
+      <div class="azc-brand-pill"><span class="azc-brand-dot"></span><span>APP GAMING TEN · CINEMÁTICA 3D</span></div>
+      <div class="azc-top-actions">
+        <button type="button" id="ten-skip-classic" class="azc-top-skip">Ver caso clásico</button>
+        <button type="button" id="ten-close-btn" class="azc-top-close" aria-label="Cerrar presentación">×</button>
+      </div>
+    </header>
+
+    <div class="azc-hud" aria-label="Etapas de la cinemática App Gaming Ten">
+      <span id="ten-hud-step" class="azc-hud-step">01 / 12</span>
+      <div class="azc-hud-dots">
+        <button type="button" class="azc-hud-dot is-active" data-azc-goto="0" aria-label="Portada"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="1" aria-label="Select Player 7 personajes"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="2" aria-label="Ícono Oficial Ten"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="3" aria-label="Purohueso detalle"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="4" aria-label="Trazo puro B&amp;N"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="5" aria-label="Sistema bicolor"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="6" aria-label="Mockup UI Select Player"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="7" aria-label="Validación smartphone"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="8" aria-label="Proceso 01"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="9" aria-label="Proceso 02"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="10" aria-label="Proceso 03"></button>
+        <button type="button" class="azc-hud-dot" data-azc-goto="11" aria-label="Ver proyecto en detalle"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CINEMÁTICA 3D UNIVERSAL — ESCENARIO PROPIO PARA CADA UNO DE LOS 27 PROYECTOS
+       ========================================================================= -->
+  <div id="uni-cinematic" class="azc-overlay azc-overlay--uni" role="dialog" aria-modal="true" aria-label="Presentación cinemática del proyecto">
+    <div class="azc-progress-line" aria-hidden="true"><div id="uni-progress-fill" class="azc-progress-fill"></div></div>
+
+    <div class="azc-stage" aria-hidden="true">
+      <img id="uni-bg-atmo" class="azc-bg-atmo" alt="" />
+      <div id="uni-glow" class="uni-glow"></div>
+      <div id="uni-deco-a" class="uni-deco uni-deco--a"></div>
+      <div id="uni-deco-b" class="uni-deco uni-deco--b"></div>
+      <div class="azc-vignette"></div>
+      <div id="uni-embers" class="azc-embers">
+        <span class="azc-ember" style="--ex:10%;--es:4px;--ed:7.8s;--edel:-1.0s;--edrift:20px;"></span>
+        <span class="azc-ember" style="--ex:19%;--es:3px;--ed:6.8s;--edel:-3.2s;--edrift:-18px;"></span>
+        <span class="azc-ember" style="--ex:29%;--es:5px;--ed:8.5s;--edel:-2.0s;--edrift:24px;"></span>
+        <span class="azc-ember" style="--ex:39%;--es:3px;--ed:7.1s;--edel:-4.8s;--edrift:-16px;"></span>
+        <span class="azc-ember" style="--ex:49%;--es:4px;--ed:8.0s;--edel:-0.9s;--edrift:22px;"></span>
+        <span class="azc-ember" style="--ex:59%;--es:5px;--ed:9.0s;--edel:-5.1s;--edrift:-26px;"></span>
+        <span class="azc-ember" style="--ex:69%;--es:3px;--ed:6.7s;--edel:-2.6s;--edrift:18px;"></span>
+        <span class="azc-ember" style="--ex:79%;--es:4px;--ed:8.2s;--edel:-4.1s;--edrift:-20px;"></span>
+        <span class="azc-ember" style="--ex:88%;--es:3px;--ed:7.3s;--edel:-5.7s;--edrift:16px;"></span>
+        <span class="azc-ember" style="--ex:24%;--es:4px;--ed:8.4s;--edel:-1.8s;--edrift:20px;"></span>
+        <span class="azc-ember" style="--ex:64%;--es:3px;--ed:7.0s;--edel:-3.6s;--edrift:-15px;"></span>
+        <span class="azc-ember" style="--ex:83%;--es:4px;--ed:7.6s;--edel:-0.7s;--edrift:19px;"></span>
+      </div>
+    </div>
+
+    <div id="uni-scroller" class="azc-scroller" tabindex="0">
+      <div id="uni-spacer" class="azc-scroll-spacer" aria-hidden="true"></div>
+    </div>
+
+    <div id="uni-layers" class="azc-layers"></div>
+
+    <header class="azc-topbar">
+      <div class="azc-brand-pill"><span class="azc-brand-dot"></span><span id="uni-brand-text">PROYECTO · CINEMÁTICA 3D</span></div>
+      <div class="azc-top-actions">
+        <button type="button" id="uni-skip-classic" class="azc-top-skip">Ver caso clásico</button>
+        <button type="button" id="uni-close-btn" class="azc-top-close" aria-label="Cerrar presentación">×</button>
+      </div>
+    </header>
+
+    <div class="azc-hud" aria-label="Etapas de la cinemática del proyecto">
+      <span id="uni-hud-step" class="azc-hud-step">01 / 06</span>
+      <div id="uni-hud-dots" class="azc-hud-dots"></div>
+    </div>
+  </div>
 
   <!-- =========================================================================
        MODALES (PROYECTO, PANTALLA COMPLETA, CREDENCIAL, PREIMPRESIÓN) + TOAST
@@ -12896,6 +14877,10 @@
           'edu.c2Note': 'Diploma en curso · Próximamente disponible',
           'edu.scrollCue': 'Deslizá para ver las carreras ↓',
           'edu.hint': 'Deslizá para avanzar en 3D ↕',
+          'edu.outroKicker': '05 // CIERRE DE FORMACIÓN',
+          'edu.outroTitle': 'Base sólida en <span class="cor-hl cor-hl--lime">constante evolución</span><span class="cor-hl cor-hl--violet">.</span>',
+          'edu.outroSub': 'Cada etapa académica se respalda con certificaciones verificadas en comunicación visual, tipografía y estrategia digital.',
+          'edu.toCertsCue': 'Seguí bajando para ver las certificaciones ↓',
           'certs.kicker': '06 / CERTIFICACIONES',
           'certs.headStart': 'Certificaciones',
           'certs.headAccent': 'verificadas.',
@@ -13145,6 +15130,10 @@
           'edu.c2Note': 'Diploma in progress · Credential coming soon',
           'edu.scrollCue': 'Scroll down to view degrees ↓',
           'edu.hint': 'Scroll to travel in 3D ↕',
+          'edu.outroKicker': '05 // NEXT CHAPTER',
+          'edu.outroTitle': 'A strong foundation in <span class="cor-hl cor-hl--lime">constant evolution</span><span class="cor-hl cor-hl--violet">.</span>',
+          'edu.outroSub': 'Each academic milestone is backed by verified certifications in visual communication, typography, and digital strategy.',
+          'edu.toCertsCue': 'Keep scrolling for verified certifications ↓',
           'certs.kicker': '06 / CERTIFICATIONS',
           'certs.headStart': 'Verified',
           'certs.headAccent': 'certifications.',
@@ -15361,6 +17350,107 @@
             '<text x="85" y="58" text-anchor="middle" fill="#4CFB30" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="900">NET STORE</text>' +
             '<text x="85" y="76" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">BY LOCAL NETWORK</text>' +
           '</svg>'
+        },
+        {
+          id: 'oud-masculino',
+          num: '30',
+          category: 'social',
+          catLabel: { es: 'Social & Digital', en: 'Social & Digital' },
+          year: '2026',
+          title: 'OUD.MASCULINO · Perfumes Masculinos',
+          bg: 'linear-gradient(135deg, #0A0705 0%, #26160B 52%, #C9A46E 100%)',
+          palette: ['#C9A46E', '#0B0806', '#784824', '#F3EBE0'],
+          tools: ['ps', 'ai'],
+          cardPreviewIndices: [0, 6, 7, 8],
+          gallery: [
+            {
+              key: 'oud00',
+              label: { es: 'Portada · Fotografía Atmosférica & Sello OUD.MASCULINO', en: 'Cover · Atmospheric Macro & OUD.MASCULINO Seal' },
+              url: './Proyectos/OUD%20Masculino/Galli_02.webp'
+            },
+            {
+              key: 'oud-p1',
+              label: { es: 'Proceso 01 · Concepto & Tríptico Fijado de Feed 3×1', en: 'Process 01 · Concept & 3×1 Pinned Feed Triptych' },
+              url: './Proyectos/OUD%20Masculino/proceso/01-identidad-y-feed.webp'
+            },
+            {
+              key: 'oud-p2',
+              label: { es: 'Proceso 02 · Escenografía Olfativa: Cálidos vs. Frescos', en: 'Process 02 · Olfactory Staging: Warm vs. Fresh' },
+              url: './Proyectos/OUD%20Masculino/proceso/02-direccion-de-producto.webp'
+            },
+            {
+              key: 'oud-p3',
+              label: { es: 'Proceso 03 · Historia de Instagram — Gran Sorteo 9:16', en: 'Process 03 · Instagram Story — Raffle Campaign 9:16' },
+              url: './Proyectos/OUD%20Masculino/proceso/03-sistema-editorial-y-campana.webp?v=2'
+            },
+            {
+              key: 'oud01',
+              label: { es: 'Tríptico Fijado 01 · "Encontrá la fragancia Ideal para tu estilo"', en: 'Pinned Triptych 01 · "Find the Ideal Fragrance for Your Style"' },
+              url: './Proyectos/OUD%20Masculino/Galli_01.webp'
+            },
+            {
+              key: 'oud02',
+              label: { es: 'Tríptico Fijado 03 · "Descubrí nuestros modelos" (Asesoramiento)', en: 'Pinned Triptych 03 · "Discover Our Lineup" (Advisory)' },
+              url: './Proyectos/OUD%20Masculino/Galli_03.webp'
+            },
+            {
+              key: 'oud03',
+              label: { es: 'Catálogo · Khamrah Qahwa — Lattafa (100 ml)', en: 'Catalog · Khamrah Qahwa — Lattafa (100 ml)' },
+              url: './Proyectos/OUD%20Masculino/Post%20Khamrah.webp'
+            },
+            {
+              key: 'oud04',
+              label: { es: 'Catálogo · 9pm Elixir — Afnan (100 ml)', en: 'Catalog · 9pm Elixir — Afnan (100 ml)' },
+              url: './Proyectos/OUD%20Masculino/Post%209PM%20Elixir.webp'
+            },
+            {
+              key: 'oud05',
+              label: { es: 'Catálogo · Asad — Lattafa (50 ml)', en: 'Catalog · Asad — Lattafa (50 ml)' },
+              url: './Proyectos/OUD%20Masculino/Post%20Asad.webp'
+            },
+            {
+              key: 'oud06',
+              label: { es: 'Catálogo · CIIQ — Porfirio (100 ml)', en: 'Catalog · CIIQ — Porfirio (100 ml)' },
+              url: './Proyectos/OUD%20Masculino/Post%20CIIQ.webp'
+            },
+            {
+              key: 'oud07',
+              label: { es: 'Catálogo · Erba Pura — Xerjoff (50 ml)', en: 'Catalog · Erba Pura — Xerjoff (50 ml)' },
+              url: './Proyectos/OUD%20Masculino/Post%20Erba%20Pura.webp'
+            },
+            {
+              key: 'oud08',
+              label: { es: 'Catálogo · Hawas For Him Ice — Rasasi (100 ml)', en: 'Catalog · Hawas For Him Ice — Rasasi (100 ml)' },
+              url: './Proyectos/OUD%20Masculino/Post%20Hawas%20Ice.webp'
+            },
+            {
+              key: 'oud09',
+              label: { es: 'Catálogo · Hawas For Him Malibu — Rasasi (100 ml)', en: 'Catalog · Hawas For Him Malibu — Rasasi (100 ml)' },
+              url: './Proyectos/OUD%20Masculino/Post%20Hawas%20Malibu.webp'
+            },
+            {
+              key: 'oud10',
+              label: { es: 'Story Promocional · Gran Sorteo (Grilla 00–99)', en: 'Promotional Story · Grand Raffle (00–99 Grid)' },
+              url: './Proyectos/OUD%20Masculino/Sorteo%20Galli.webp'
+            }
+          ],
+          summary: {
+            es: 'Dirección visual, tríptico fijado 3×1, 7 flyers de catálogo con escenografía olfativa y story de sorteo para OUD.MASCULINO.',
+            en: 'Luxury visual direction, 3×1 pinned feed triptych, 7 olfactory-staged fragrance flyers, and raffle story for OUD.MASCULINO.'
+          },
+          desc: {
+            es: 'Sistema integral de dirección de arte y social media para OUD.MASCULINO (perfumería masculina de nicho y árabe). Incluye tríptico continuo fijado de 3 piezas en humo ámbar y bronce, 7 flyers de catálogo ambientados según las notas olfativas de cada perfume (Khamrah Qahwa, 9pm Elixir, Asad, CIIQ, Erba Pura, Hawas Ice y Hawas Malibu), gramática editorial en serif liviana e itálica luminosa con filete inferior fino y pieza vertical de Gran Sorteo.',
+            en: 'Comprehensive art direction and social media visual system for OUD.MASCULINO (niche and Arabian men’s fragrances). Features a seamless 3×1 pinned Instagram triptych in smoked amber and bronze, 7 catalog flyers staged around each scent’s olfactory notes (Khamrah Qahwa, 9pm Elixir, Asad, CIIQ, Erba Pura, Hawas Ice, and Hawas Malibu), refined light/italic editorial typography with signature hairline footers, and a 9:16 raffle campaign story.'
+          },
+          quote: {
+            es: 'OUD.MASCULINO: estética de alta perfumería donde cada fragancia habita su propia atmósfera sensorial. ✨🖤',
+            en: 'OUD.MASCULINO: niche fragrance art direction where every bottle lives in its own sensory atmosphere! ✨🖤'
+          },
+          svg: '<svg width="170" height="118" viewBox="0 0 170 118" fill="none" aria-hidden="true">' +
+            '<rect x="14" y="14" width="142" height="90" rx="16" fill="rgba(201,164,110,0.12)" stroke="rgba(201,164,110,0.48)"/>' +
+            '<text x="85" y="58" text-anchor="middle" fill="#C9A46E" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" letter-spacing="2">OUD</text>' +
+            '<text x="85" y="76" text-anchor="middle" fill="#F3EBE0" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" letter-spacing="1.6">MASCULINO</text>' +
+          '</svg>'
         }
       ];
 
@@ -17166,12 +19256,13 @@
         var BAY_COUNT = 16;
         var COR_W = 2.05;
         var COR_H = 1.24;
-        // Paradas de profundidad: 0.00 Título, 0.50 Licenciatura UNSTA, 0.94 Diplomatura Global Academy
-        var STOP_Z = [0.00, 0.50, 0.94];
+        // Paradas de profundidad: 0.00 Título, 0.28 Licenciatura UNSTA, 0.56 Diplomatura Global Academy, 0.80 Cierre hacia Certificaciones (0.80..1.00 apaga 3D y desvanece limpio)
+        var STOP_Z = [0.00, 0.28, 0.56, 0.80];
         var STAGE_COLORS = [
           [139, 92, 246],  // 00: Violeta estudio (Título)
           [168, 85, 247],  // 01: Violeta intenso (Licenciatura UNSTA)
-          [163, 230, 53]   // 02: Verde lima / esmeralda (Diplomatura Global Academy)
+          [163, 230, 53],  // 02: Verde lima / esmeralda (Diplomatura Global Academy)
+          [192, 132, 252]  // 03: Violeta luminoso (Cierre transición a Certificaciones)
         ];
 
         var motes = [];
@@ -17207,15 +19298,14 @@
         }
 
         function sampleStageRgb(p) {
-          var c0, c1, frac;
-          if (p <= STOP_Z[1]) {
-            frac = clamp01(p / Math.max(0.001, STOP_Z[1]));
-            c0 = STAGE_COLORS[0];
-            c1 = STAGE_COLORS[1];
-          } else {
-            frac = clamp01((p - STOP_Z[1]) / Math.max(0.001, STOP_Z[2] - STOP_Z[1]));
-            c0 = STAGE_COLORS[1];
-            c1 = STAGE_COLORS[2];
+          var c0 = STAGE_COLORS[0], c1 = STAGE_COLORS[1], frac = 0;
+          for (var s = 0; s < STOP_Z.length - 1; s++) {
+            if (p <= STOP_Z[s + 1] || s === STOP_Z.length - 2) {
+              frac = clamp01((p - STOP_Z[s]) / Math.max(0.001, STOP_Z[s + 1] - STOP_Z[s]));
+              c0 = STAGE_COLORS[s];
+              c1 = STAGE_COLORS[s + 1];
+              break;
+            }
           }
           return [
             Math.round(lerp(c0[0], c1[0], frac)),
@@ -17573,19 +19663,29 @@
           ctx.restore();
         }
 
+        var eduHudEl = document.getElementById('edu-corridor-hud');
+        var eduVigEl = stage.querySelector('.corridor-vignette');
+
         function updateEduLayersDepth(p, now) {
           var isMob = isMobileEduCorridor();
           var tSec = now * 0.001;
-          var sweetSpot = 0.065;
+          var sweetSpot = 0.048;
           var bestIdx = 0;
           var bestDist = 999;
+
+          // Al llegar al cierre (0.80..0.93) el pasillo 3D se apaga suavemente y la frase final se desvanece (0.91..0.99) antes de entrar a Certificaciones
+          var corFade = 1 - clamp01((p - 0.80) / 0.13);
+          var outroFade = 1 - clamp01((p - 0.91) / 0.08);
+          canvas.style.opacity = corFade.toFixed(3);
+          if (eduVigEl) eduVigEl.style.opacity = corFade.toFixed(3);
+          if (eduHudEl) eduHudEl.style.opacity = (corFade * 0.96).toFixed(3);
 
           for (var i = 0; i < layerNodes.length; i++) {
             var el = layerNodes[i];
             var stopZ = STOP_Z[i];
             var rawDz = stopZ - p;
-            // La última etapa (Global Academy) permanece firme y legible al final antes de entrar a Certificaciones
-            var dz = (i === layerNodes.length - 1 && rawDz < 0) ? 0 : rawDz;
+            var isFinal = (i === layerNodes.length - 1);
+            var dz = (isFinal && rawDz < 0) ? 0 : rawDz;
             var absDz = Math.abs(dz);
             if (Math.abs(rawDz) < bestDist) {
               bestDist = Math.abs(rawDz);
@@ -17593,24 +19693,30 @@
             }
 
             var scale, blurPx, opacity, ty;
-            if (absDz <= sweetSpot) {
+            if (isFinal && rawDz <= 0) {
+              var dis = 1 - outroFade;
+              scale = 1 + dis * 0.08;
+              blurPx = 0;
+              opacity = outroFade;
+              ty = -dis * 20;
+            } else if (absDz <= sweetSpot) {
               var micro = absDz / sweetSpot;
-              scale = 1 - micro * 0.015;
+              scale = 1 - micro * 0.014;
               blurPx = 0;
               opacity = 1;
               ty = 0;
             } else if (dz > 0) {
               var eff = dz - sweetSpot;
-              scale = 1 / (1 + eff * 2.55);
-              blurPx = isMob ? 0 : Math.min(16, Math.pow(eff / 0.38, 1.25) * 14.5);
-              opacity = eff > 0.44 ? 0 : Math.pow(Math.max(0, 1 - eff / 0.44), 1.40);
-              ty = -eff * 40;
+              scale = 1 / (1 + eff * 3.15);
+              blurPx = isMob ? 0 : Math.min(16, Math.pow(eff / 0.22, 1.24) * 14.5);
+              opacity = eff > 0.24 ? 0 : Math.pow(Math.max(0, 1 - eff / 0.24), 1.40);
+              ty = -eff * 42;
             } else {
               var effOut = absDz - sweetSpot;
-              scale = 1 + Math.pow(effOut / 0.36, 1.24) * 0.72;
-              blurPx = isMob ? 0 : Math.min(18, (effOut / 0.30) * 16);
-              opacity = Math.max(0, 1 - Math.pow(effOut / 0.34, 1.15));
-              ty = effOut * 26;
+              scale = 1 + Math.pow(effOut / 0.21, 1.22) * 0.68;
+              blurPx = isMob ? 0 : Math.min(18, (effOut / 0.19) * 16);
+              opacity = Math.max(0, 1 - Math.pow(effOut / 0.20, 1.18));
+              ty = effOut * 28;
             }
 
             var isActive = (opacity > 0.45 && absDz < 0.22);
@@ -19472,7 +21578,9 @@
           { project: 'pipa',     src: './Proyectos/covers/ring/poster-pipa.webp' },
           { project: 'fanzine',  src: './Proyectos/covers/ring/fanzine-fashion-revolution.webp' },
           { project: 'horco',    src: './Proyectos/covers/ring/reserva-horco-molle.webp' },
-          { project: 'jtimport', src: './Proyectos/covers/ring/jt-import.webp' }
+          { project: 'jtimport', src: './Proyectos/covers/ring/jt-import.webp' },
+          { project: 'oud',      src: './Proyectos/covers/ring/oud-masculino.webp' },
+          { project: 'oud',      src: './Proyectos/OUD%20Masculino/Post%20Khamrah.webp' }
         ];
 
         // Cortes visuales ocasionales entre proyectos: palabras glitcheadas e íconos de diseño gráfico
@@ -23265,11 +25373,1096 @@
       }
 
       /* -----------------------------------------------------------------------
-         10. MODALES DE PROYECTOS Y CREDENCIALES
+         10. MODALES DE PROYECTOS, CINEMÁTICAS 3D Y CREDENCIALES
          ----------------------------------------------------------------------- */
-      function openProjectModal(proj, slideIdx) {
-        state.activeProject = proj;
+      function createProjectCinematic(cfg) {
+        var overlay = null;
+        var scroller = null;
+        var bgAtmo = null;
+        var progressFill = null;
+        var hudStep = null;
+        var hudDots = [];
+        var scenes = [];
+        var isOpen = false;
+        var imgsLoaded = false;
+        var activeProj = null;
+        var targetP = 0;
+        var camP = 0;
+        var rafId = null;
+        var STOPS = [];
+        var stepSpan = 0.20;
+        var lastBestIdx = -1;
+        var closeTimer = null;
+        var bound = false;
+        var extras = {};
+
+        function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+        function pad2(n) { return n < 10 ? ('0' + n) : String(n); }
+
+        function bindOnce() {
+          if (bound) return;
+          overlay = document.getElementById(cfg.overlayId);
+          scroller = document.getElementById(cfg.scrollerId);
+          bgAtmo = document.getElementById(cfg.bgId);
+          progressFill = document.getElementById(cfg.progressId);
+          hudStep = document.getElementById(cfg.hudStepId);
+          if (!overlay || !scroller) return;
+          if (cfg.bindExtras) extras = cfg.bindExtras(overlay) || {};
+          hudDots = Array.prototype.slice.call(overlay.querySelectorAll('.azc-hud-dot[data-azc-goto]'));
+          scenes = Array.prototype.slice.call(overlay.querySelectorAll('.azc-scene[data-azc-idx]'));
+          var cnt = Math.max(2, scenes.length);
+          stepSpan = 1 / (cnt - 1);
+          STOPS = [];
+          for (var si = 0; si < cnt; si++) STOPS.push(si * stepSpan);
+          var spacer = scroller.querySelector('.azc-scroll-spacer');
+          if (spacer) spacer.style.height = (cnt * 105) + 'vh';
+
+          scroller.addEventListener('scroll', function () {
+            if (!isOpen) return;
+            var maxS = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+            targetP = clamp01(scroller.scrollTop / maxS);
+            wake();
+          }, { passive: true });
+
+          overlay.addEventListener('wheel', function (e) {
+            if (!isOpen || e.target === scroller || scroller.contains(e.target)) return;
+            scroller.scrollTop += e.deltaY;
+          }, { passive: true });
+
+          hudDots.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              var idx = Number(btn.getAttribute('data-azc-goto')) || 0;
+              var maxS = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+              scroller.scrollTo({ top: Math.round((STOPS[idx] || 0) * maxS), behavior: 'smooth' });
+            });
+          });
+
+          var closeBtn = document.getElementById(cfg.closeId);
+          var finaleClose = document.getElementById(cfg.finaleCloseId);
+          var skipBtn = document.getElementById(cfg.skipId);
+          var openClassicBtn = document.getElementById(cfg.openClassicId);
+
+          if (closeBtn) closeBtn.addEventListener('click', function () { close(false); });
+          if (finaleClose) finaleClose.addEventListener('click', function () { close(false); });
+          if (skipBtn) skipBtn.addEventListener('click', function () {
+            var p = activeProj;
+            close(true);
+            if (p) openProjectModal(p, 0, { skipCinematic: true });
+          });
+          if (openClassicBtn) openClassicBtn.addEventListener('click', function () {
+            var p = activeProj;
+            close(true);
+            if (p) openProjectModal(p, 0, { skipCinematic: true });
+          });
+
+          bound = true;
+        }
+
+        function ensureImages() {
+          if (imgsLoaded || !overlay) return;
+          imgsLoaded = true;
+          overlay.querySelectorAll('img[data-src]').forEach(function (im) {
+            im.setAttribute('src', im.getAttribute('data-src'));
+          });
+        }
+
+        function renderFrame(p) {
+          if (progressFill) progressFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+          if (bgAtmo) {
+            var bgScale = 1.06 + p * 0.24;
+            var bgY = -p * 24;
+            bgAtmo.style.transform = 'translate3d(0,' + bgY.toFixed(1) + 'px,0) scale(' + bgScale.toFixed(4) + ')';
+          }
+          if (cfg.renderEnv) cfg.renderEnv(p, extras);
+
+          var bestIdx = 0;
+          var bestDist = 99;
+          // Curva dinámica estrictamente excluyente (0.21 + 0.26 = 0.47 < 0.50 -> CERO transparencia fantasma sin importar cuántas escenas haya!)
+          var sweet = stepSpan * 0.21;
+          var fadeIn = stepSpan * 0.26;
+          var fadeOut = stepSpan * 0.25;
+          for (var i = 0; i < scenes.length; i++) {
+            var el = scenes[i];
+            var dz = STOPS[i] - p;
+            var absDz = Math.abs(dz);
+            if (absDz < bestDist) { bestDist = absDz; bestIdx = i; }
+
+            var scale, opacity, ty;
+            if (absDz <= sweet) {
+              scale = 1;
+              opacity = 1;
+              ty = 0;
+            } else if (dz > 0) {
+              var eff = dz - sweet;
+              var normIn = eff / fadeIn;
+              scale = 1 / (1 + normIn * 0.22);
+              opacity = normIn >= 1 ? 0 : Math.pow(Math.max(0, 1 - normIn), 1.45);
+              ty = normIn * 24;
+            } else {
+              var effOut = absDz - sweet;
+              var normOut = effOut / fadeOut;
+              scale = 1 + Math.min(0.24, normOut * 0.16);
+              opacity = normOut >= 1 ? 0 : Math.pow(Math.max(0, 1 - normOut), 1.40);
+              ty = -normOut * 20;
+            }
+
+            el.classList.toggle('is-active', opacity > 0.55);
+            if (opacity < 0.008) {
+              el.style.opacity = '0';
+              el.style.visibility = 'hidden';
+            } else {
+              el.style.visibility = 'visible';
+              el.style.opacity = opacity.toFixed(3);
+              el.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ')';
+            }
+          }
+
+          if (bestIdx !== lastBestIdx) {
+            lastBestIdx = bestIdx;
+            if (hudStep) hudStep.textContent = pad2(bestIdx + 1) + ' / ' + pad2(STOPS.length);
+            for (var d = 0; d < hudDots.length; d++) {
+              hudDots[d].classList.toggle('is-active', d === bestIdx);
+            }
+          }
+        }
+
+        function tick() {
+          if (!isOpen) { rafId = null; return; }
+          var diff = targetP - camP;
+          if (Math.abs(diff) < 0.0005) {
+            camP = targetP;
+            renderFrame(camP);
+            rafId = null;
+            return;
+          }
+          camP += diff * 0.16;
+          renderFrame(camP);
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function wake() {
+          if (rafId === null && isOpen) rafId = requestAnimationFrame(tick);
+        }
+
+        function open(proj) {
+          bindOnce();
+          if (!overlay || !scroller) {
+            openProjectModal(proj, 0, { skipCinematic: true });
+            return;
+          }
+          if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+          ensureImages();
+          activeProj = proj;
+          isOpen = true;
+          targetP = 0;
+          camP = 0;
+          lastBestIdx = -1;
+          overlay.classList.add('is-mounted');
+          overlay.classList.remove('is-open');
+          scroller.scrollTop = 0;
+          document.documentElement.style.overflow = 'hidden';
+          if (typeof syncWorkOrbitRender === 'function') syncWorkOrbitRender(true);
+          renderFrame(0);
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              if (!isOpen || !overlay) return;
+              overlay.classList.add('is-open');
+              try { scroller.focus({ preventScroll: true }); } catch (e) {}
+            });
+          });
+        }
+
+        function close(handOffToModal) {
+          if (!isOpen) return;
+          isOpen = false;
+          if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+          activeProj = null;
+          if (overlay) overlay.classList.remove('is-open');
+          if (handOffToModal) {
+            if (overlay) overlay.classList.remove('is-mounted');
+          } else {
+            closeTimer = setTimeout(function () {
+              if (!isOpen && overlay) overlay.classList.remove('is-mounted');
+              closeTimer = null;
+            }, 460);
+            document.documentElement.style.overflow = '';
+            if (typeof syncWorkOrbitRender === 'function') syncWorkOrbitRender(false);
+          }
+        }
+
+        return { open: open, close: close, isOpen: function () { return isOpen; } };
+      }
+
+      var aztecaCineCtrl = createProjectCinematic({
+        overlayId: 'azteca-cinematic',
+        scrollerId: 'azc-scroller',
+        bgId: 'azc-bg-atmo',
+        progressId: 'azc-progress-fill',
+        hudStepId: 'azc-hud-step',
+        closeId: 'azc-close-btn',
+        finaleCloseId: 'azc-finale-close',
+        skipId: 'azc-skip-classic',
+        openClassicId: 'azc-open-classic',
+        bindExtras: function () {
+          return {
+            glowAmber: document.getElementById('azc-glow-amber'),
+            glowTurq: document.getElementById('azc-glow-turq'),
+            sunstone: document.getElementById('azc-sunstone'),
+            colL: document.getElementById('azc-col-left'),
+            colR: document.getElementById('azc-col-right')
+          };
+        },
+        renderEnv: function (p, ex) {
+          if (ex.sunstone) {
+            var rot = p * 54;
+            var sScale = 0.86 + p * 0.34;
+            var sOp = 0.24 - Math.abs(p - 0.42) * 0.14;
+            ex.sunstone.style.transform = 'translate3d(0,0,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sScale.toFixed(4) + ')';
+            ex.sunstone.style.opacity = Math.max(0.08, sOp).toFixed(3);
+          }
+          var colPart = Math.sin(Math.min(1, p * 1.15) * Math.PI * 0.88);
+          var colTx = colPart * 58;
+          var colScale = 1.0 + colPart * 0.14;
+          if (ex.colL) ex.colL.style.transform = 'translate3d(' + (-colTx).toFixed(1) + 'px,0,0) scale(' + colScale.toFixed(4) + ')';
+          if (ex.colR) ex.colR.style.transform = 'translate3d(' + colTx.toFixed(1) + 'px,0,0) scale(' + colScale.toFixed(4) + ')';
+          if (ex.glowTurq) {
+            var turqDist = Math.abs(p - 0.80);
+            ex.glowTurq.style.opacity = (turqDist < 0.22 ? (1 - turqDist / 0.22) * 0.92 : 0).toFixed(3);
+          }
+          if (ex.glowAmber) ex.glowAmber.style.opacity = (0.78 + Math.sin(p * Math.PI) * 0.22).toFixed(3);
+        }
+      });
+
+      var shaggyCineCtrl = createProjectCinematic({
+        overlayId: 'shaggy-cinematic',
+        scrollerId: 'shg-scroller',
+        bgId: 'shg-bg-atmo',
+        progressId: 'shg-progress-fill',
+        hudStepId: 'shg-hud-step',
+        closeId: 'shg-close-btn',
+        finaleCloseId: 'shg-finale-close',
+        skipId: 'shg-skip-classic',
+        openClassicId: 'shg-open-classic',
+        bindExtras: function () {
+          return {
+            glowGreen: document.getElementById('shg-glow-green'),
+            smokeL: document.getElementById('shg-smoke-left'),
+            smokeR: document.getElementById('shg-smoke-right')
+          };
+        },
+        renderEnv: function (p, ex) {
+          // Nubes de humo verde neón expandiéndose y deslizándose en profundidad 3D al avanzar
+          var wave = Math.sin(p * Math.PI);
+          var driftX = wave * 72 + p * 26;
+          var driftY = -p * 42;
+          var smScale = 1.02 + wave * 0.22;
+          if (ex.smokeL) ex.smokeL.style.transform = 'translate3d(' + (-driftX).toFixed(1) + 'px,' + driftY.toFixed(1) + 'px,0) scale(' + smScale.toFixed(4) + ')';
+          if (ex.smokeR) ex.smokeR.style.transform = 'translate3d(' + driftX.toFixed(1) + 'px,' + (driftY * 0.85).toFixed(1) + 'px,0) scale(' + (smScale * 1.04).toFixed(4) + ')';
+          if (ex.glowGreen) ex.glowGreen.style.opacity = (0.76 + Math.sin(p * Math.PI * 1.4) * 0.24).toFixed(3);
+        }
+      });
+
+      var tenCineCtrl = createProjectCinematic({
+        overlayId: 'ten-cinematic',
+        scrollerId: 'ten-scroller',
+        bgId: 'ten-bg-atmo',
+        progressId: 'ten-progress-fill',
+        hudStepId: 'ten-hud-step',
+        closeId: 'ten-close-btn',
+        finaleCloseId: 'ten-finale-close',
+        skipId: 'ten-skip-classic',
+        openClassicId: 'ten-open-classic',
+        bindExtras: function () {
+          var grid = document.getElementById('ten-roster-grid');
+          var readout = document.getElementById('ten-roster-readout');
+          if (grid && readout && !grid._tenBound) {
+            grid._tenBound = true;
+            function selectCard(card) {
+              if (!card) return;
+              grid.querySelectorAll('.ten-char-card.is-selected').forEach(function (el) {
+                el.classList.remove('is-selected');
+              });
+              card.classList.add('is-selected');
+              var slot = card.getAttribute('data-slot') || '';
+              var name = card.getAttribute('data-name') || '';
+              var trait = card.getAttribute('data-trait') || '';
+              readout.innerHTML = '<b>' + slot + ' · ' + name + '</b><span>— ' + trait + '</span>';
+            }
+            grid.addEventListener('click', function (e) {
+              var card = e.target.closest('.ten-char-card');
+              if (card) selectCard(card);
+            });
+            grid.addEventListener('mouseenter', function (e) {
+              var card = e.target.closest('.ten-char-card');
+              if (card) selectCard(card);
+            }, true);
+          }
+          return {
+            glowMint: document.getElementById('ten-glow-mint'),
+            flankL: document.getElementById('ten-flank-left'),
+            flankR: document.getElementById('ten-flank-right')
+          };
+        },
+        renderEnv: function (p, ex) {
+          // Flancos con personajes vectoriales flotando suavemente en profundidad 3D
+          var wave = Math.sin(p * Math.PI);
+          var driftX = wave * 42;
+          var driftY = Math.sin(p * Math.PI * 2.2) * 26;
+          var rot = (p - 0.5) * 14;
+          var fScale = 0.94 + wave * 0.14;
+          // Atenuar levemente en la escena SELECT PLAYER (p ≈ 0.09) para que el roster de 7 brille limpio
+          var rosterDist = Math.abs(p - 0.091);
+          var fOp = rosterDist < 0.08 ? (0.14 + (rosterDist / 0.08) * 0.28) : 0.42;
+          if (ex.flankL) {
+            ex.flankL.style.transform = 'translate3d(' + (-driftX).toFixed(1) + 'px,' + driftY.toFixed(1) + 'px,0) rotate(' + (-rot).toFixed(2) + 'deg) scale(' + fScale.toFixed(4) + ')';
+            ex.flankL.style.opacity = fOp.toFixed(3);
+          }
+          if (ex.flankR) {
+            ex.flankR.style.transform = 'translate3d(' + driftX.toFixed(1) + 'px,' + (-driftY).toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + fScale.toFixed(4) + ')';
+            ex.flankR.style.opacity = fOp.toFixed(3);
+          }
+          if (ex.glowMint) ex.glowMint.style.opacity = (0.74 + Math.sin(p * Math.PI * 1.5) * 0.26).toFixed(3);
+        }
+      });
+
+      var UNI_THEMES = {
+        'chachin': {
+          mode: 'light', bg: '#EAEAEA', accent: '#00E699', accent2: '#00B884', inkAccent: '#00885B', btnInk: '#04120D',
+          font: 'bold', deco: 'brackets', particle: 'pixels',
+          logo: './Marcas/CHACHIN%20LOGO%20V1@4x.webp', logoMode: 'native',
+          kicker: 'BRANDING RETAIL · IDENTIDAD & COMUNICACIÓN',
+          heroSub: 'Identidad urbana de alto contraste en verde flúor y negro puro para destacar el drugstore tanto en local como en redes.',
+          cue: 'Deslizá para entrar al sistema de marca ↓',
+          shortLabel: 'CHACHÍN DRUGSTORE'
+        },
+        'esencia-andina': {
+          mode: 'dark', bg: '#200709', accent: '#D9C6BA', accent2: '#871E12', btnInk: '#1A0704',
+          font: 'serif', deco: 'diamonds', particle: 'dust',
+          kicker: 'IDENTIDAD VISUAL · RAÍZ & TERRITORIO',
+          heroTitle: 'Esencia <em>Andina</em>',
+          heroSub: 'Cuero borgoña profundo, relieves artesanales y tipografía geométrica andina que traducen el origen en una marca contemporánea.',
+          cue: 'Deslizá para recorrer la identidad andina ↓',
+          shortLabel: 'ESENCIA ANDINA'
+        },
+        'cafe-black': {
+          mode: 'dark', bg: '#0D0907', accent: '#D8B594', accent2: '#9E2E1A', btnInk: '#140C07',
+          font: 'serif', deco: 'ribbons', particle: 'dust',
+          logo: './Proyectos/covers/cine/logo-cafe-black.webp', logoMode: 'native',
+          kicker: 'IDENTIDAD VISUAL · CAFÉ DE ESPECIALIDAD',
+          heroSub: 'Granos tostados, minimalismo oscuro y la línea ondulada de aroma aplicados a vasos, papelería y experiencia de barra.',
+          cue: 'Deslizá para descubrir el sistema Café Black ↓',
+          shortLabel: 'CAFÉ BLACK'
+        },
+        'pack-snacki': {
+          mode: 'dark', bg: '#0B0614', accent: '#E86F2C', accent2: '#18A849', btnInk: '#140903',
+          font: 'bold', deco: 'rings', particle: 'stars',
+          logo: './Proyectos/covers/cine/logo-pack-snacki.webp', logoMode: 'native',
+          kicker: 'PACKAGING · "DE OTRO PLANETA"',
+          heroSub: 'Línea de 3 sabores (Cheddar, Extra Hot y Clásico) con mundos planetarios en góndola y lectura inmediata a distancia.',
+          cue: 'Deslizá para despegar en la órbita Snacki ↓',
+          shortLabel: 'PACKAGING SNACKI'
+        },
+        'suplemento-wembley': {
+          mode: 'light', bg: '#E6E2DA', accent: '#A61F28', accent2: '#7D151D', inkAccent: '#A61F28', btnInk: '#FFFFFF',
+          font: 'serif', deco: 'curtains', particle: 'dust',
+          logo: './Proyectos/covers/cine/logo-suplemento-wembley.webp', logoMode: 'native',
+          kicker: 'DISEÑO EDITORIAL · SUPLEMENTO DEPORTIVO',
+          heroSub: 'Maquetación periodística impresa sobre papel diario con retícula de columnas, infografías tácticas y jerarquía de portada.',
+          cue: 'Deslizá para abrir las páginas de Wembley ↓',
+          shortLabel: 'SUPLEMENTO WEMBLEY'
+        },
+        'cerveza-goat': {
+          mode: 'dark', bg: '#0B0806', accent: '#C88D22', accent2: '#8C1D18', btnInk: '#170B04',
+          font: 'serif', deco: 'diamonds', particle: 'sparks',
+          logo: './Proyectos/covers/cine/logo-cerveza-goat.webp', logoMode: 'native',
+          kicker: 'PACKAGING & LATAS · CERVEZA ARTESANAL',
+          heroSub: 'Identidad náutica oscura con el galeón de fondo, condensación real y gráfica continua para IPA, Amber Ale y Brown Ale.',
+          cue: 'Deslizá para recorrer la familia GOAT ↓',
+          shortLabel: 'CERVEZA GOAT',
+          curatedArt: [0, 1, 2, 4, 8, 12]
+        },
+        'ecoride': {
+          mode: 'dark', bg: '#10132A', accent: '#66B873', accent2: '#344697', btnInk: '#06120B',
+          font: 'bold', deco: 'ribbons', particle: 'waves',
+          logo: './Proyectos/covers/cine/logo-ecoride.webp', logoMode: 'native',
+          kicker: 'BRANDING & MOVILIDAD URBANA ELÉCTRICA',
+          heroSub: 'Identidad limpia y aerodinámica pensada para la ciudad contemporánea: manual de uso, señalética y sistema de ondas.',
+          cue: 'Deslizá para activar el recorrido EcoRide ↓',
+          shortLabel: 'ECORIDE'
+        },
+        'camiseta-la-manada': {
+          mode: 'dark', bg: '#050C14', accent: '#1DA1D2', accent2: '#C8A96A', btnInk: '#04121A',
+          font: 'bold', deco: 'curtains', particle: 'sparks',
+          logo: './Proyectos/covers/cine/logo-camiseta-la-manada.webp', logoMode: 'native',
+          heroTitle: 'Camisetas <em>2024/25</em>',
+          heroSub: 'Presentación de indumentaria entre bosque nocturno brumoso, manada de lobos en rim-light cian y detalles dorados.',
+          cue: 'Deslizá para adentrarte en el bosque ↓',
+          shortLabel: 'LA MANADA'
+        },
+        'elepants': {
+          mode: 'dark', bg: '#140810', accent: '#DF3C8D', accent2: '#8A2457', btnInk: '#FFFFFF',
+          font: 'bold', deco: 'ribbons', particle: 'pixels',
+          logo: './Proyectos/covers/cine/logo-elepants.webp', logoMode: 'native',
+          kicker: 'REDISEÑO DE MARCA · INDUMENTARIA',
+          heroSub: 'Renovación integral de marca con espíritu joven y descontracturado, magenta protagonista y aplicaciones textiles.',
+          cue: 'Deslizá para ver el rediseño completo ↓',
+          shortLabel: 'ELEPANTS',
+          curatedArt: [0, 1, 2, 4, 6, 8, 10, 12]
+        },
+        'harumi-editorial': {
+          mode: 'light', bg: '#F4F1EA', accent: '#B5923D', accent2: '#7D5C38', inkAccent: '#8B6B24', btnInk: '#FFFFFF',
+          font: 'serif', deco: 'ribbons', particle: 'dust',
+          kicker: 'CATÁLOGO EDITORIAL · PORFOLIO 2023',
+          heroTitle: 'HARUMI',
+          heroSub: 'Papel marfil, frascos botánicos y composición editorial sobria con aire blanco medido y acentos dorados.',
+          cue: 'Deslizá para hojear el catálogo Harumi ↓',
+          shortLabel: 'CATÁLOGO HARUMI',
+          curatedArt: [0, 1, 2, 4, 6, 9, 12, 15]
+        },
+        'poster-pipa': {
+          mode: 'dark', bg: '#09182E', accent: '#E0AC3A', accent2: '#C84B2A', btnInk: '#140B03',
+          font: 'serif', deco: 'curtains', particle: 'dust',
+          logo: './Proyectos/covers/cine/logo-poster-pipa.webp', logoMode: 'native',
+          kicker: 'AFICHES DE CINE · UNA PELÍCULA DE ALEJANDRO MONTIEL',
+          heroSub: 'Cielo del norte argentino, nubes y cerros de la Quebrada como atmósfera real para la serie de afiches conceptuales de PIPA.',
+          cue: 'Deslizá para entrar en escena ↓',
+          shortLabel: 'PELÍCULA PIPA'
+        },
+        'pack-mates': {
+          mode: 'dark', bg: '#1D140E', accent: '#C89862', accent2: '#6B4828', btnInk: '#140B05',
+          font: 'tech', deco: 'diamonds', particle: 'dust',
+          logo: './Proyectos/covers/cine/logo-pack-mates.webp', logoMode: 'native',
+          kicker: 'PACKAGING & TROQUELADO · #MATEBIENTUCUMANO',
+          heroSub: 'Cerros tucumanos, guardas geométricas andinas, plano de troquelado técnico y artes finales listos para imprenta.',
+          cue: 'Deslizá para desplegar el troquelado ↓',
+          shortLabel: 'TUCUMATES'
+        },
+        'walnuss': {
+          mode: 'dark', bg: '#101A1D', accent: '#E32626', accent2: '#A35B2B', btnInk: '#FFFFFF',
+          font: 'serif', deco: 'rings', particle: 'sparks',
+          logo: './Proyectos/covers/cine/logo-walnuss.webp', logoMode: 'native',
+          kicker: 'BRANDING CERVECERO · TEMPORADA DE VERANO',
+          heroSub: 'Identidad refrescante que conecta marrón artesanal, azul cadete y verde vitalidad con espíritu de festival.',
+          cue: 'Deslizá para recorrer la marca Walnuss ↓',
+          shortLabel: 'WALNUSS'
+        },
+        'flamenco-arg': {
+          mode: 'dark', bg: '#0E0305', accent: '#F2A39B', accent2: '#7A1520', btnInk: '#1A0508',
+          font: 'serif', deco: 'curtains', particle: 'dust',
+          kicker: 'TEATRO MERCEDES SOSA · AFICHE & MUPI',
+          heroTitle: 'FLAMENCO<em>ARG</em>',
+          heroSub: 'Acuarela carmesí y tinta negra expresiva llevadas al escenario: afiche principal, vía pública y díptico de sala.',
+          cue: 'Deslizá para abrir el telón ↓',
+          shortLabel: 'FLAMENCOARG'
+        },
+        'fanzine-fashion-revolution': {
+          mode: 'light', bg: '#E6E9EA', accent: '#D92B36', accent2: '#141414', inkAccent: '#C41E29', btnInk: '#FFFFFF',
+          font: 'tech', deco: 'brackets', particle: 'pixels',
+          logo: './Proyectos/covers/cine/logo-fanzine-fashion-revolution.webp', logoMode: 'native',
+          kicker: 'EDITORIAL INDEPENDIENTE · EL PRECIO DE LA MODA',
+          heroSub: 'Fanzine impreso sobre papel intervenido con estética cruda, collage fotográfico y denuncia visual en rojo señal.',
+          cue: 'Deslizá para recorrer el fanzine ↓',
+          shortLabel: 'FASHION REVOLUTION'
+        },
+        'clips-pack': {
+          mode: 'dark', bg: '#161E4A', accent: '#F1860C', accent2: '#3B52B8', btnInk: '#160B02',
+          font: 'bold', deco: 'brackets', particle: 'pixels',
+          logo: './Proyectos/covers/cine/logo-clips-pack.webp', logoMode: 'native',
+          kicker: 'PACKAGING DOYPACK · GANCHOS SUJETADORES N°650',
+          heroSub: 'Trama geométrica en azul marino, acento naranja de alto impacto y cinco niveles de lectura rápida listos para imprenta.',
+          cue: 'Deslizá para explorar el packaging ↓',
+          shortLabel: 'DBT CLIPS!'
+        },
+        'jt-import': {
+          mode: 'dark', bg: '#07030D', accent: '#A855F7', accent2: '#2374AB', btnInk: '#FFFFFF',
+          font: 'tech', deco: 'rings', particle: 'pixels',
+          logo: './Marcas/J%26T.webp', logoMode: 'native',
+          kicker: 'CAMPAÑA SOCIAL TECH · IMPORTAMOS CALIDAD',
+          heroSub: 'Estética ultravioleta con esferas luminosas y tarjetas translúcidas para lanzamientos, placas fijadas y catálogo tech.',
+          cue: 'Deslizá para recorrer la campaña J&T ↓',
+          shortLabel: 'J&T IMPORT'
+        },
+        'gorillaz-editorial': {
+          mode: 'light', bg: '#F7F5F8', accent: '#E6007E', accent2: '#3FA9F5', inkAccent: '#D40072', btnInk: '#FFFFFF',
+          font: 'bold', deco: 'curtains', particle: 'pixels',
+          logo: './Proyectos/covers/cine/logo-gorillaz-editorial.webp', logoMode: 'native',
+          kicker: 'DOSSIER EDITORIAL · MÚSICA & CULTURA VIRTUAL',
+          heroSub: 'Doble página explosiva en papel claro, lettering graffiti magenta y acentos cian con ilustraciones y crónicas en vivo.',
+          cue: 'Deslizá para recorrer el dossier ↓',
+          shortLabel: 'DOSSIER GORILLAZ'
+        },
+        'valu': {
+          mode: 'dark', bg: '#16071D', accent: '#E3CCA6', accent2: '#9E7F9B', btnInk: '#1A0B20',
+          font: 'serif', deco: 'ribbons', particle: 'dust',
+          logo: './Marcas/Logotipo%20Valu%20Blanco@4x-8.webp', logoMode: 'native',
+          kicker: 'PROYECTO INTEGRADOR · 45 LÁMINAS DE MARCA',
+          heroSub: 'Identidad integral en morado profundo y champagne dorado: estrategia, monograma V, sistema tipográfico y dossier completo de Instagram.',
+          cue: 'Deslizá para recorrer lo más destacado de Valu ↓',
+          shortLabel: 'VALU NAILS',
+          curatedArt: [0, 12, 13, 14, 18, 23, 40, 41, 43]
+        },
+        'local-network': {
+          mode: 'dark', bg: '#0E1012', accent: '#A6F026', accent2: '#4D7317', btnInk: '#091103',
+          font: 'tech', deco: 'rings', particle: 'waves',
+          logo: './Marcas/Local%20Network.webp', logoMode: 'native',
+          kicker: 'CONECTIVIDAD & STARLINK · LIBERTAD DIGITAL',
+          heroSub: 'Tramas de ondas verdes sobre grafito mate para instalaciones Starlink, redes LAN domésticas y soporte Wi-Fi.',
+          cue: 'Deslizá para sintonizar la campaña ↓',
+          shortLabel: 'LOCAL NETWORK'
+        },
+        'reserva-horco-molle': {
+          mode: 'dark', bg: '#1B3410', accent: '#D4DC6B', accent2: '#E6AD3E', btnInk: '#13240B',
+          font: 'bold', deco: 'ribbons', particle: 'leaves',
+          logo: './Proyectos/covers/cine/logo-reserva-horco-molle.webp', logoMode: 'native',
+          kicker: 'COMUNICACIÓN AMBIENTAL · VENÍ A CONOCER NUESTROS ANIMALES',
+          heroSub: 'Ilustración de fauna autóctona sobre copas verdes y ramas de la reserva tucumana con código QR y lectura amigable.',
+          cue: 'Deslizá para adentrarte en la reserva ↓',
+          shortLabel: 'HORCO MOLLE'
+        },
+        'afiche-messi': {
+          mode: 'dark', bg: '#1A060B', accent: '#D8AB4E', accent2: '#8C1D38', btnInk: '#16070B',
+          font: 'serif', deco: 'diamonds', particle: 'dust',
+          logo: './Proyectos/covers/cine/logo-afiche-messi.webp', logoMode: 'native',
+          heroTitle: 'Edición Especial · <em>Lionel Messi</em>',
+          heroSub: 'Papel tapiz barroco borgoña, marco ovalado dorado y retrato pictórico clásico en tributo a la edición limitada de Messi.',
+          cue: 'Deslizá para descubrir la edición especial ↓',
+          shortLabel: 'BUDWEISER × MESSI'
+        },
+        'revista-alan': {
+          mode: 'dark', bg: '#070916', accent: '#00E5FF', accent2: '#FF1FA8', btnInk: '#051017',
+          font: 'tech', deco: 'brackets', particle: 'pixels',
+          logo: './Proyectos/covers/cine/logo-revista-alan.webp', logoMode: 'native',
+          kicker: 'TECNOLOGÍA EMERGENTE Y SOCIEDAD · TAPAS DE REVISTA',
+          heroSub: 'Haces de luz neón fucsia y cian, marcos holográficos y cabezal editorial de alto contraste para portadas de cultura digital.',
+          cue: 'Deslizá para recorrer las tapas de Alan ↓',
+          shortLabel: 'REVISTA ALAN'
+        },
+        'radio-activa': {
+          mode: 'light', bg: '#FFFFFF', accent: '#F8D019', accent2: '#141414', inkAccent: '#141414', btnInk: '#141414',
+          font: 'bold', deco: 'radiation', particle: 'waves',
+          logo: './Proyectos/covers/cine/logo-radio-activa.webp', logoMode: 'native',
+          kicker: 'REDISEÑO DE IDENTIDAD · FM 103.1',
+          heroSub: 'Ondas de radiación amarillas en expansión sobre blanco puro acompañando el rediseño tridimensional del emblema de la radio.',
+          cue: 'Deslizá para sintonizar FM 103.1 ↓',
+          shortLabel: 'RADIO ACTIVA'
+        },
+        'publicidad-web-tbs': {
+          mode: 'light', bg: '#FFE100', accent: '#141418', accent2: '#2B6CB0', inkAccent: '#141418', btnInk: '#FFE100',
+          font: 'bold', deco: 'brackets', particle: 'sparks',
+          logo: './Proyectos/covers/cine/logo-publicidad-web-tbs.webp', logoMode: 'native',
+          heroTitle: 'BOTELLAS TÉRMICAS',
+          heroSub: 'Amarillo señal con curvas topográficas y espíritu outdoor de montaña en banners display creados para frenar la vista al instante.',
+          cue: 'Deslizá para recorrer los formatos web ↓',
+          shortLabel: 'CAMPAÑA TBS'
+        },
+        'net-store': {
+          mode: 'dark', bg: '#050805', accent: '#4CFB30', accent2: '#1F6B17', btnInk: '#041204',
+          font: 'tech', deco: 'brackets', particle: 'pixels',
+          logo: './Marcas/NetStore@4x-8.webp', logoMode: 'native',
+          kicker: 'SISTEMA DE MARCA · BY LOCAL NETWORK',
+          heroSub: 'Identidad geométrica en verde terminal y carbón para software comercial, construida en versiones horizontal, vertical y grilla exacta.',
+          cue: 'Deslizá para desplegar el sistema Net Store ↓',
+          shortLabel: 'NET STORE',
+          curatedArt: [0, 1, 2, 4, 7, 10]
+        },
+        'oud-masculino': {
+          mode: 'dark', bg: '#0A0604', accent: '#C9A46E', accent2: '#784824', btnInk: '#120A05',
+          font: 'serif', deco: 'ribbons', particle: 'dust',
+          logo: './Marcas/oud.webp', logoMode: 'native',
+          heroTitle: 'OUD.<em>MASCULINO</em>',
+          heroSub: 'Rocas volcánicas oscuras y humo cálido aromático que unifican el tríptico fijado, catálogo de fragancias y story de Gran Sorteo.',
+          cue: 'Deslizá para entrar en la atmósfera OUD ↓',
+          shortLabel: 'OUD.MASCULINO',
+          curatedArt: [0, 1, 2, 3, 6, 10]
+        }
+      };
+
+      function hexToRgbStr(hex) {
+        var h = String(hex || '#C9A46E').replace('#', '');
+        if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+        var n = parseInt(h, 16);
+        if (isNaN(n)) return '201, 164, 110';
+        return ((n >> 16) & 255) + ', ' + ((n >> 8) & 255) + ', ' + (n & 255);
+      }
+
+      function getUniDecoSvg(motif) {
+        if (motif === 'radiation') {
+          function wavyRing(r, lobes, amp) {
+            var d = '';
+            for (var i = 0; i <= 72; i++) {
+              var a = (i / 72) * Math.PI * 2;
+              var rr = r + Math.sin(a * lobes) * amp;
+              var x = (220 + Math.cos(a) * rr).toFixed(1);
+              var y = (220 + Math.sin(a) * rr).toFixed(1);
+              d += (i === 0 ? 'M' : 'L') + x + ' ' + y + ' ';
+            }
+            return d + 'Z';
+          }
+          return '<svg viewBox="0 0 440 440" fill="none">' +
+            '<path d="' + wavyRing(115, 8, 9) + '" stroke="currentColor" stroke-width="4" opacity="0.88"/>' +
+            '<path d="' + wavyRing(162, 8, 12) + '" stroke="currentColor" stroke-width="5.5" opacity="0.68"/>' +
+            '<path d="' + wavyRing(206, 8, 14) + '" stroke="currentColor" stroke-width="6.5" opacity="0.45"/>' +
+          '</svg>';
+        }
+        if (motif === 'rings') {
+          return '<svg viewBox="0 0 220 220" fill="none">' +
+            '<circle cx="110" cy="110" r="96" stroke="currentColor" stroke-width="1.2" stroke-dasharray="6 8" opacity="0.65"/>' +
+            '<circle cx="110" cy="110" r="70" stroke="currentColor" stroke-width="1.6" opacity="0.85"/>' +
+            '<circle cx="110" cy="110" r="42" stroke="currentColor" stroke-width="1" opacity="0.45"/>' +
+            '<line x1="110" y1="6" x2="110" y2="22" stroke="currentColor" stroke-width="2"/>' +
+            '<line x1="110" y1="198" x2="110" y2="214" stroke="currentColor" stroke-width="2"/>' +
+          '</svg>';
+        }
+        if (motif === 'brackets') {
+          return '<svg viewBox="0 0 220 220" fill="none">' +
+            '<path d="M44 26 H16 V64 M176 26 H204 V64 M44 194 H16 V156 M176 194 H204 V156" stroke="currentColor" stroke-width="2.2"/>' +
+            '<rect x="52" y="52" width="116" height="116" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.55"/>' +
+            '<line x1="110" y1="92" x2="110" y2="128" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>' +
+            '<line x1="92" y1="110" x2="128" y2="110" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>' +
+          '</svg>';
+        }
+        if (motif === 'curtains') {
+          return '<svg viewBox="0 0 220 220" fill="none">' +
+            '<line x1="56" y1="10" x2="56" y2="210" stroke="currentColor" stroke-width="2" opacity="0.72"/>' +
+            '<line x1="88" y1="24" x2="88" y2="196" stroke="currentColor" stroke-width="1.2" opacity="0.46"/>' +
+            '<line x1="120" y1="42" x2="120" y2="178" stroke="currentColor" stroke-width="1" opacity="0.32"/>' +
+            '<path d="M36 110 L176 110" stroke="currentColor" stroke-width="1" stroke-dasharray="3 7" opacity="0.55"/>' +
+          '</svg>';
+        }
+        if (motif === 'diamonds') {
+          return '<svg viewBox="0 0 220 220" fill="none">' +
+            '<polygon points="110,14 206,110 110,206 14,110" stroke="currentColor" stroke-width="1.6" opacity="0.78"/>' +
+            '<polygon points="110,48 172,110 110,172 48,110" stroke="currentColor" stroke-width="1.1" stroke-dasharray="5 5" opacity="0.55"/>' +
+            '<polygon points="110,82 138,110 110,138 82,110" stroke="currentColor" stroke-width="1.5" opacity="0.82"/>' +
+          '</svg>';
+        }
+        // 'ribbons' default
+        return '<svg viewBox="0 0 220 220" fill="none">' +
+          '<path d="M24 176 C 48 68, 134 152, 196 44" stroke="currentColor" stroke-width="2" opacity="0.78"/>' +
+          '<path d="M16 146 C 58 38, 144 128, 204 20" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.48"/>' +
+          '<circle cx="110" cy="110" r="82" stroke="currentColor" stroke-width="1" opacity="0.35"/>' +
+        '</svg>';
+      }
+
+      function createUniversalCinematic() {
+        var overlay = null, scroller = null, spacer = null, layersEl = null, bgAtmo = null, glowEl = null;
+        var decoA = null, decoB = null, progressFill = null, hudStep = null, hudDotsWrap = null, brandText = null;
+        var scenes = [], hudDots = [], STOPS = [0, 1], stepSpan = 1;
+        var isOpen = false, activeProj = null, activeDeco = 'rings';
+        var targetP = 0, camP = 0, rafId = null, lastBestIdx = -1, bound = false, closeTimer = null;
+
+        function pad2(n) { return n < 10 ? ('0' + n) : String(n); }
+
+        function bindOnce() {
+          if (bound) return;
+          overlay = document.getElementById('uni-cinematic');
+          scroller = document.getElementById('uni-scroller');
+          spacer = document.getElementById('uni-spacer');
+          layersEl = document.getElementById('uni-layers');
+          bgAtmo = document.getElementById('uni-bg-atmo');
+          glowEl = document.getElementById('uni-glow');
+          decoA = document.getElementById('uni-deco-a');
+          decoB = document.getElementById('uni-deco-b');
+          progressFill = document.getElementById('uni-progress-fill');
+          hudStep = document.getElementById('uni-hud-step');
+          hudDotsWrap = document.getElementById('uni-hud-dots');
+          brandText = document.getElementById('uni-brand-text');
+          if (!overlay || !scroller) return;
+          bound = true;
+
+          var closeBtn = document.getElementById('uni-close-btn');
+          var skipBtn = document.getElementById('uni-skip-classic');
+
+          if (closeBtn) closeBtn.addEventListener('click', function () { close(false); });
+          if (skipBtn) skipBtn.addEventListener('click', function () {
+            var p = activeProj;
+            close(true);
+            if (p) openProjectModal(p, 0, { skipCinematic: true });
+          });
+
+          // Delegación de eventos para los botones del Finale (generados dinámicamente por proyecto)
+          layersEl.addEventListener('click', function (e) {
+            if (e.target.closest('#uni-open-classic')) {
+              var p = activeProj;
+              close(true);
+              if (p) openProjectModal(p, 0, { skipCinematic: true });
+            } else if (e.target.closest('#uni-finale-close')) {
+              close(false);
+            }
+          });
+
+          hudDotsWrap.addEventListener('click', function (e) {
+            var dot = e.target.closest('.azc-hud-dot');
+            if (!dot) return;
+            var idx = Number(dot.getAttribute('data-azc-goto') || 0);
+            var maxScroll = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+            scroller.scrollTo({ top: Math.round((STOPS[idx] || 0) * maxScroll), behavior: 'smooth' });
+          });
+
+          scroller.addEventListener('scroll', function () {
+            var maxScroll = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+            targetP = Math.max(0, Math.min(1, scroller.scrollTop / maxScroll));
+            wake();
+          }, { passive: true });
+
+          overlay.addEventListener('wheel', function (e) {
+            if (!isOpen) return;
+            if (e.target !== scroller && !scroller.contains(e.target)) {
+              scroller.scrollTop += e.deltaY;
+              e.preventDefault();
+            }
+          }, { passive: false });
+
+          document.addEventListener('keydown', function (e) {
+            if (!isOpen) return;
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              close(false);
+            } else if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+              e.preventDefault();
+              var nextIdx = Math.min(STOPS.length - 1, Math.max(0, lastBestIdx) + 1);
+              var maxS = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+              scroller.scrollTo({ top: Math.round(STOPS[nextIdx] * maxS), behavior: 'smooth' });
+            } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+              e.preventDefault();
+              var prevIdx = Math.max(0, Math.max(0, lastBestIdx) - 1);
+              var maxS2 = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+              scroller.scrollTo({ top: Math.round(STOPS[prevIdx] * maxS2), behavior: 'smooth' });
+            }
+          });
+        }
+
+        function renderFrame(p) {
+          if (progressFill) progressFill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+          if (bgAtmo) {
+            var bgScale = 1.06 + p * 0.22;
+            var bgY = -p * 24;
+            bgAtmo.style.transform = 'translate3d(0,' + bgY.toFixed(1) + 'px,0) scale(' + bgScale.toFixed(4) + ')';
+          }
+          if (glowEl) {
+            glowEl.style.opacity = (0.72 + Math.sin(p * Math.PI * 1.4) * 0.28).toFixed(3);
+          }
+          // Movimiento 3D propio según el motivo arquitectónico del proyecto
+          var wave = Math.sin(p * Math.PI);
+          if (decoA && decoB) {
+            if (activeDeco === 'radiation') {
+              var radSc = 0.92 + p * 0.34;
+              var radRot = p * 48;
+              decoA.style.transform = 'translate3d(0,0,0) rotate(' + radRot.toFixed(2) + 'deg) scale(' + radSc.toFixed(4) + ')';
+            } else if (activeDeco === 'rings' || activeDeco === 'diamonds') {
+              var rot = p * 84;
+              var tx = wave * 42;
+              var sc = 0.92 + wave * 0.18;
+              decoA.style.transform = 'translate3d(' + (-tx).toFixed(1) + 'px,' + (wave * -22).toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+              decoB.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + (wave * 22).toFixed(1) + 'px,0) rotate(' + (-rot).toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+            } else if (activeDeco === 'curtains' || activeDeco === 'brackets') {
+              var spread = wave * 64;
+              var sc2 = 0.94 + wave * 0.16;
+              decoA.style.transform = 'translate3d(' + (-spread).toFixed(1) + 'px,0,0) scale(' + sc2.toFixed(4) + ')';
+              decoB.style.transform = 'translate3d(' + spread.toFixed(1) + 'px,0,0) scale(' + sc2.toFixed(4) + ')';
+            } else {
+              var swayY = Math.sin(p * Math.PI * 2) * 32;
+              var swayR = (p - 0.5) * 24;
+              decoA.style.transform = 'translate3d(' + (-wave * 34).toFixed(1) + 'px,' + swayY.toFixed(1) + 'px,0) rotate(' + (-swayR).toFixed(2) + 'deg)';
+              decoB.style.transform = 'translate3d(' + (wave * 34).toFixed(1) + 'px,' + (-swayY).toFixed(1) + 'px,0) rotate(' + swayR.toFixed(2) + 'deg)';
+            }
+          }
+
+          var bestIdx = 0, bestDist = 99;
+          var sweet = stepSpan * 0.21;
+          var fadeIn = stepSpan * 0.26;
+          var fadeOut = stepSpan * 0.25;
+          for (var i = 0; i < scenes.length; i++) {
+            var el = scenes[i];
+            var dz = STOPS[i] - p;
+            var absDz = Math.abs(dz);
+            if (absDz < bestDist) { bestDist = absDz; bestIdx = i; }
+
+            var scale, opacity, ty;
+            if (absDz <= sweet) {
+              scale = 1; opacity = 1; ty = 0;
+            } else if (dz > 0) {
+              var normIn = (dz - sweet) / fadeIn;
+              scale = 1 / (1 + normIn * 0.22);
+              opacity = normIn >= 1 ? 0 : Math.pow(Math.max(0, 1 - normIn), 1.45);
+              ty = normIn * 24;
+            } else {
+              var normOut = (absDz - sweet) / fadeOut;
+              scale = 1 + Math.min(0.24, normOut * 0.16);
+              opacity = normOut >= 1 ? 0 : Math.pow(Math.max(0, 1 - normOut), 1.40);
+              ty = -normOut * 20;
+            }
+            el.classList.toggle('is-active', opacity > 0.55);
+            if (opacity < 0.008) {
+              el.style.opacity = '0';
+              el.style.visibility = 'hidden';
+            } else {
+              el.style.visibility = 'visible';
+              el.style.opacity = opacity.toFixed(3);
+              el.style.transform = 'translate3d(0,' + ty.toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ')';
+            }
+          }
+          if (bestIdx !== lastBestIdx) {
+            lastBestIdx = bestIdx;
+            if (hudStep) hudStep.textContent = pad2(bestIdx + 1) + ' / ' + pad2(STOPS.length);
+            for (var d = 0; d < hudDots.length; d++) {
+              hudDots[d].classList.toggle('is-active', d === bestIdx);
+            }
+          }
+        }
+
+        function tick() {
+          if (!isOpen) { rafId = null; return; }
+          var diff = targetP - camP;
+          if (Math.abs(diff) < 0.0005) {
+            camP = targetP;
+            renderFrame(camP);
+            rafId = null;
+            return;
+          }
+          camP += diff * 0.16;
+          renderFrame(camP);
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function wake() {
+          if (rafId === null && isOpen) rafId = requestAnimationFrame(tick);
+        }
+
+        function buildProjectMarkup(proj, theme) {
+          var gallery = getLoadedGalleryItems(proj);
+          var artSlides = [];
+          var procSlides = [];
+          gallery.forEach(function (item) {
+            if (item && item.url && item.url.indexOf('/proceso/') !== -1) procSlides.push(item);
+            else if (item && item.url) artSlides.push(item);
+          });
+
+          var selectedArt = artSlides;
+          if (theme.curatedArt && theme.curatedArt.length) {
+            selectedArt = [];
+            theme.curatedArt.forEach(function (idx) {
+              if (artSlides[idx]) selectedArt.push(artSlides[idx]);
+            });
+            if (!selectedArt.length) selectedArt = artSlides.slice(0, 7);
+          } else if (artSlides.length > 9) {
+            selectedArt = artSlides.slice(0, 8);
+          }
+
+          var heroMediaHtml = '';
+          if (theme.logo) {
+            var lCls = 'uni-hero-logo' + (theme.logoMode === 'white' ? ' uni-hero-logo--white' : '');
+            heroMediaHtml += '<img class="' + lCls + '" src="' + theme.logo + '" alt="' + escapeHtml(proj.title) + '" decoding="async" />';
+          }
+          if (theme.heroTitle || !theme.logo) {
+            var titleHtml = theme.heroTitle || escapeHtml(proj.title.split('·')[0].trim());
+            heroMediaHtml += '<h2 class="uni-hero-title">' + titleHtml + '</h2>';
+          }
+
+          var scenesHtml = [];
+          var dotLabels = ['Portada'];
+
+          // Escena 0: Portada propia del mundo del proyecto
+          scenesHtml.push(
+            '<div class="azc-scene" data-azc-idx="0">' +
+              '<span class="azc-kicker">' + escapeHtml(theme.kicker || (proj.catLabel.es + ' · ' + proj.year)) + '</span>' +
+              heroMediaHtml +
+              '<div class="uni-hero-rule" aria-hidden="true"></div>' +
+              '<p class="azc-hero-sub">' + escapeHtml(theme.heroSub || (proj.summary && proj.summary.es) || '') + '</p>' +
+              '<div class="azc-scroll-cue">' +
+                '<span class="azc-wheel-icon" aria-hidden="true"></span>' +
+                '<span class="azc-cue-desktop">' + escapeHtml(theme.cue || 'Deslizá con la ruedita para recorrer el proyecto ↓') + '</span>' +
+                '<span class="azc-cue-mobile">Deslizá con el dedo para explorar el proyecto ↑</span>' +
+              '</div>' +
+            '</div>'
+          );
+
+          // Escenas de piezas originales en gran tamaño (adaptativas a vertical, cuadrado y horizontal)
+          var artTotal = selectedArt.length;
+          selectedArt.forEach(function (item, i) {
+            var idx = scenesHtml.length;
+            var lbl = (item.label && item.label.es) || ('Pieza ' + pad2(i + 1));
+            dotLabels.push(lbl);
+            scenesHtml.push(
+              '<div class="azc-scene" data-azc-idx="' + idx + '">' +
+                '<div class="azc-flyer-showcase">' +
+                  '<div class="uni-piece-frame">' +
+                    '<img src="' + item.url + '" alt="' + escapeHtml(lbl) + '" decoding="async" />' +
+                  '</div>' +
+                  '<span class="azc-flyer-caption">PIEZA ' + pad2(i + 1) + ' / ' + pad2(artTotal) + ' · ' + escapeHtml(lbl.toUpperCase()) + '</span>' +
+                '</div>' +
+              '</div>'
+            );
+          });
+
+          // Escenas de láminas de proceso creativo (cuando el proyecto tiene proceso editorial)
+          var procTotal = procSlides.length;
+          procSlides.forEach(function (item, i) {
+            var idx = scenesHtml.length;
+            var rawLbl = (item.label && item.label.es) || ('Proceso ' + pad2(i + 1));
+            var cleanTitle = rawLbl.replace(/^Proceso\s*\d+\s*[·\-:]\s*/i, '').trim() || rawLbl;
+            dotLabels.push('Proceso ' + pad2(i + 1));
+            scenesHtml.push(
+              '<div class="azc-scene" data-azc-idx="' + idx + '">' +
+                '<div class="azc-board-card">' +
+                  '<div class="azc-board-meta">' +
+                    '<span class="azc-board-step">' + pad2(i + 1) + ' / ' + pad2(procTotal) + ' · PROCESO CREATIVO</span>' +
+                    '<h3 class="azc-board-title">' + escapeHtml(cleanTitle) + '</h3>' +
+                  '</div>' +
+                  '<div class="azc-board-frame">' +
+                    '<img src="' + item.url + '" alt="' + escapeHtml(rawLbl) + '" decoding="async" />' +
+                  '</div>' +
+                '</div>' +
+              '</div>'
+            );
+          });
+
+          // Escena final: Cierre & entrada al caso detallado clásico con TODAS las láminas
+          var finIdx = scenesHtml.length;
+          var heroPosterUrl = (artSlides[0] && artSlides[0].url) || (gallery[0] && gallery[0].url) || '';
+          var totalSlides = gallery.length;
+          var btnLabel = totalSlides > (artTotal + procTotal)
+            ? ('Ver las ' + totalSlides + ' láminas en detalle →')
+            : 'Ver proyecto en detalle →';
+          var shortTitle = proj.title.split('·')[0].trim();
+          dotLabels.push('Ver proyecto en detalle');
+          scenesHtml.push(
+            '<div class="azc-scene" data-azc-idx="' + finIdx + '">' +
+              '<div class="azc-finale">' +
+                '<div class="azc-finale-poster azc-finale-poster--auto">' +
+                  '<img src="' + heroPosterUrl + '" alt="' + escapeHtml(proj.title) + '" decoding="async" />' +
+                '</div>' +
+                '<div class="azc-finale-copy">' +
+                  '<span class="azc-kicker" style="display:block;margin-bottom:10px;">' + escapeHtml((proj.catLabel.es || 'PROYECTO').toUpperCase() + ' · ' + totalSlides + ' PIEZAS') + '</span>' +
+                  '<h3>' + escapeHtml(shortTitle) + ' <em>en detalle.</em></h3>' +
+                  '<p>' + escapeHtml((proj.summary && proj.summary.es) || 'Abrí la vista completa del proyecto para recorrer cada lámina con calma, ampliar a pantalla completa y copiar su paleta oficial.') + '</p>' +
+                  '<div class="azc-finale-actions">' +
+                    '<button type="button" id="uni-open-classic" class="azc-btn-primary">' + escapeHtml(btnLabel) + '</button>' +
+                    '<button type="button" id="uni-finale-close" class="azc-btn-ghost">Cerrar</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+
+          layersEl.innerHTML = scenesHtml.join('');
+          hudDotsWrap.innerHTML = dotLabels.map(function (lbl, idx) {
+            return '<button type="button" class="azc-hud-dot' + (idx === 0 ? ' is-active' : '') + '" data-azc-goto="' + idx + '" aria-label="' + escapeHtml(lbl) + '"></button>';
+          }).join('');
+        }
+
+        function open(proj) {
+          bindOnce();
+          if (!overlay || !scroller || !proj) {
+            if (proj) openProjectModal(proj, 0, { skipCinematic: true });
+            return;
+          }
+          if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+
+          var pal = proj.palette || ['#C9A46E', '#141414', '#FFFFFF', '#784824'];
+          var theme = UNI_THEMES[proj.id] || {
+            bg: '#0A0A0E',
+            accent: pal[0] || '#C9A46E',
+            accent2: pal[1] || '#784824',
+            btnInk: '#0A0A0E',
+            font: 'bold',
+            deco: 'rings',
+            particle: 'sparks',
+            shortLabel: proj.title.split('·')[0].trim().toUpperCase()
+          };
+
+          overlay.style.setProperty('--uni-bg', theme.bg);
+          overlay.style.setProperty('--uni-accent', theme.accent);
+          overlay.style.setProperty('--uni-accent2', theme.accent2);
+          overlay.style.setProperty('--uni-ink-accent', theme.inkAccent || theme.accent);
+          overlay.style.setProperty('--uni-accent-rgb', hexToRgbStr(theme.accent));
+          overlay.style.setProperty('--uni-accent2-rgb', hexToRgbStr(theme.accent2));
+          overlay.style.setProperty('--uni-btn-ink', theme.btnInk || '#0A0A0E');
+          overlay.setAttribute('data-mode', theme.mode || 'dark');
+          overlay.setAttribute('data-font', theme.font || 'bold');
+          overlay.setAttribute('data-deco', theme.deco || 'rings');
+          overlay.setAttribute('data-particle', theme.particle || 'sparks');
+          activeDeco = theme.deco || 'rings';
+
+          if (bgAtmo) bgAtmo.src = './Proyectos/covers/cine/' + encodeURIComponent(proj.id) + '.webp?v=2';
+          if (brandText) brandText.textContent = (theme.shortLabel || proj.title.toUpperCase()) + ' · CINEMÁTICA 3D';
+
+          var decoSvg = getUniDecoSvg(activeDeco);
+          if (decoA) decoA.innerHTML = decoSvg;
+          if (decoB) decoB.innerHTML = activeDeco === 'radiation' ? '' : decoSvg;
+
+          var embers = overlay.querySelectorAll('#uni-embers .azc-ember');
+          for (var eIdx = 0; eIdx < embers.length; eIdx++) {
+            embers[eIdx].style.setProperty('--ec', (eIdx % 3 === 0) ? theme.accent2 : theme.accent);
+          }
+
+          buildProjectMarkup(proj, theme);
+          scenes = Array.prototype.slice.call(layersEl.querySelectorAll('.azc-scene'));
+          hudDots = Array.prototype.slice.call(hudDotsWrap.querySelectorAll('.azc-hud-dot'));
+          var cnt = Math.max(2, scenes.length);
+          STOPS = [];
+          for (var s = 0; s < cnt; s++) STOPS.push(s / (cnt - 1));
+          stepSpan = 1 / (cnt - 1);
+          if (spacer) spacer.style.height = (cnt * 102) + 'vh';
+
+          activeProj = proj;
+          isOpen = true;
+          targetP = 0;
+          camP = 0;
+          lastBestIdx = -1;
+          overlay.classList.add('is-mounted');
+          overlay.classList.remove('is-open');
+          scroller.scrollTop = 0;
+          document.documentElement.style.overflow = 'hidden';
+          if (typeof syncWorkOrbitRender === 'function') syncWorkOrbitRender(true);
+          renderFrame(0);
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              if (!isOpen || !overlay) return;
+              overlay.classList.add('is-open');
+              try { scroller.focus({ preventScroll: true }); } catch (e) {}
+            });
+          });
+        }
+
+        function close(handOffToModal) {
+          if (!isOpen) return;
+          isOpen = false;
+          if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+          activeProj = null;
+          if (overlay) overlay.classList.remove('is-open');
+          if (handOffToModal) {
+            if (overlay) overlay.classList.remove('is-mounted');
+          } else {
+            closeTimer = setTimeout(function () {
+              if (!isOpen && overlay) overlay.classList.remove('is-mounted');
+              closeTimer = null;
+            }, 460);
+            document.documentElement.style.overflow = '';
+            if (typeof syncWorkOrbitRender === 'function') syncWorkOrbitRender(false);
+          }
+        }
+
+        return { open: open, close: close, isOpen: function () { return isOpen; } };
+      }
+
+      var uniCineCtrl = createUniversalCinematic();
+
+      var PROJECT_CINEMATICS = {
+        'fiesta-azteca': aztecaCineCtrl,
+        'aniversario-shaggy': shaggyCineCtrl,
+        'personajes-ten': tenCineCtrl,
+        '__universal': uniCineCtrl
+      };
+
+      function openProjectModal(proj, slideIdx, opts) {
         var modal = document.getElementById('project-modal');
+        var cineCtrl = proj && (PROJECT_CINEMATICS[proj.id] || PROJECT_CINEMATICS.__universal);
+        if (cineCtrl && !(opts && opts.skipCinematic) && (!modal || !modal.classList.contains('is-open'))) {
+          cineCtrl.open(proj);
+          return;
+        }
+        state.activeProject = proj;
         var vis = document.getElementById('pm-visual');
         var thumbs = document.getElementById('pm-thumbs');
         var meta = document.getElementById('pm-meta');
@@ -23597,6 +26790,11 @@
         var cmCopy = document.getElementById('cm-copy-btn');
 
         function closeAll() {
+          if (PROJECT_CINEMATICS) {
+            Object.keys(PROJECT_CINEMATICS).forEach(function (k) {
+              if (PROJECT_CINEMATICS[k] && PROJECT_CINEMATICS[k].isOpen()) PROJECT_CINEMATICS[k].close(false);
+            });
+          }
           closeProjectFullscreen();
           if (pm) pm.classList.remove('is-open');
           if (cm) cm.classList.remove('is-open');
@@ -24168,6 +27366,12 @@
       // Marcas reales cargadas desde ./Marcas/ (sumá nuevos objetos aquí cuando agregues más PNG/WebP)
       // mode: 'white' (PNG ya blanco), 'invert' (vector plano color -> blanco puro), 'tone' / 'tone-bright' (preserva sombras/trazos en monocromo plata y revela color al hover)
       var BRAND_LOGOS = [
+        {
+          name: 'OUD.MASCULINO',
+          img: './Marcas/oud.webp',
+          mode: 'tone-bright',
+          maxH: 72
+        },
         {
           name: 'Net Store by Local Network',
           img: './Marcas/NetStore@4x-8.webp',
